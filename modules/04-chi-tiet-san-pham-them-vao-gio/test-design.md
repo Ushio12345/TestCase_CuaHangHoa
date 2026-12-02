@@ -1,0 +1,106 @@
+# Xem chi tiết sản phẩm và thêm vào giỏ hàng
+
+> Nguồn: SRS v3 4.1.4, Ma trận phân quyền, Định dạng tiền tệ · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ. 35 câu qa-log đã chốt – không còn node `[Cần xác nhận BA/PO]`.
+> Mỗi node ứng với 1 TC (ID trong ngoặc). "Nội dung không cố định" = SRS chưa có mã, BA/PO yêu cầu thông báo phù hợp. Không có lỗi cố ý trong Phụ lục gắn với 4.1.4; TC_80 đối chiếu lỗi cố ý số 3.
+
+- Function
+  - Vào trang chi tiết sản phẩm
+    - Bấm ảnh thẻ hoa ở /hoa → /hoa/[ma_hoa] (TC_01)
+    - Bấm tên thẻ hoa ở trang chủ / → /hoa/[ma_hoa] (TC_02)
+    - Bấm tên hoa ở kết quả /tim-kiem → /hoa/[ma_hoa] (TC_03)
+    - Bấm "Chi tiết" ở /tim-kiem-nang-cao → /hoa/[ma_hoa] (TC_04)
+    - Bấm hoa trong "Hoa đặc biệt" → /hoa/[ma_hoa] (TC_05)
+    - Gõ URL /hoa/[ma_hoa] trực tiếp → trang chi tiết (TC_06)
+  - Hiển thị thông tin chi tiết sản phẩm
+    - Hoa đủ trường → thông tin khớp CSDL, bố cục như /hoa/17 (TC_07)
+    - Mô tả NULL → "Hiện không có mô tả cho sản phẩm này..." (TC_08)
+    - Ảnh NULL → alt = tên hoa (TC_09)
+    - Mô tả dài 250 ký tự → hiển thị hết (TC_10)
+    - Hoa không có loại → Danh mục không tô, loại = "Không rõ" (TC_11)
+    - Ngày đăng < 10 → có số 0 đầu (06/10/2026 09:05:03) (TC_12)
+    - Ngày đăng buổi chiều → giờ 24 (18:05:03) (TC_13)
+  - Trang 404 khi hoa bị ẩn, bị xóa hoặc không tồn tại
+    - Hoa Ẩn (trang_thai = 0) → 404 (TC_14)
+    - Hoa đã xóa → 404 (TC_15)
+    - ma_hoa không tồn tại → 404 (TC_16)
+  - Thêm sản phẩm vào giỏ hàng thành công
+    - Giỏ trống, SL mặc định 1 → popup "Thành công", badge 1, ở lại trang, Local Storage (TC_17)
+    - Chọn SL 5 bằng (+) → giỏ SL 5, ô SL về 1 (TC_18)
+    - Gõ SL 10 → giỏ SL 10 (TC_19)
+    - Thêm hoa đã có trong giỏ → cộng dồn, badge không tăng (TC_20)
+    - Thêm hoa khác → badge tăng 1 (TC_21)
+    - Giỏ SL 98 + 1 → 99 (max) thành công (TC_22)
+  - Giới hạn số lượng và số sản phẩm khác nhau trong giỏ
+    - Giỏ SL 98 + 5 → không thêm, giữ 98, thông báo (TC_23)
+    - Giỏ SL 99 + 1 → không thêm, giữ 99, thông báo (TC_24)
+    - Giỏ 19 sản phẩm + sản phẩm thứ 20 → thành công, badge 20 (TC_25)
+    - Giỏ 20 sản phẩm + sản phẩm thứ 21 → "Giỏ hàng đã đầy…" (TC_26)
+    - Giỏ 20 sản phẩm + sản phẩm đã có → cộng dồn, không báo đầy (TC_27)
+  - Nút tăng (+) / giảm (−) số lượng
+    - Bấm (+) từ 1 → 2, (−) enable (TC_28)
+    - Bấm (−) từ 2 → 1, (−) disable (TC_29)
+    - SL = 1 → bấm (−) không đổi (TC_30)
+    - SL 98 bấm (+) → 99, (+) disable (TC_31)
+    - SL 99 bấm (+) → không đổi (TC_32)
+    - SL 99 bấm (−) → 98, (+) enable lại (TC_33)
+- Validation
+  - Kiểm tra ô Số lượng
+    - 0 (min − 1) → chặn, ô = 1 (TC_34)
+    - Số âm (-1) → chặn, ô = 1 (TC_35)
+    - 2 (min + 1) → hợp lệ (TC_36)
+    - 98 (max − 1) → hợp lệ (TC_37)
+    - 99 (max) → hợp lệ (TC_38)
+    - 100 (max + 1) → ô về 1 (TC_39)
+    - Để trống rồi bấm thêm → thêm SL 1 (TC_40)
+    - Chữ (abc) → chặn (TC_41)
+    - Ký tự đặc biệt (@#$) → chặn (TC_42)
+    - Số thập phân (1.5) → chặn dấu "." (TC_43)
+    - Khoảng trắng → chặn (TC_44)
+    - Dán chữ (abc) → chặn (TC_45)
+    - Dán 1000 (vượt max) → ô về 1 (TC_46)
+  - Kiểm tra tham số mã hoa trên URL
+    - id là chữ (abc) → 404 (TC_47)
+    - id = 0 → 404 (TC_48)
+    - id âm (-1) → 404 (TC_49)
+- UI
+  - Giao diện mặc định
+    - Bố cục trang chi tiết như /hoa/17 (TC_50)
+    - Giá dạng 150.000đ (TC_51)
+    - Ô Số lượng mặc định 1, (−) disable, (+) enable (TC_52)
+    - Tên nút "Thêm vào giỏ hàng" (TC_53)
+    - Popup thêm thành công (TC_54)
+  - Behavior
+    - Tab / Shift+Tab: focus (−) → ô SL → (+) → nút thêm; Enter thêm (TC_55)
+    - Spam "Thêm vào giỏ hàng" 5 lần → SL cộng 5, badge 1 (TC_56)
+    - Bấm (+) liên tục → dừng ở 99 (TC_57)
+    - Hover nút (+), "Thêm vào giỏ hàng"; (−) disable không hiệu ứng (TC_58)
+    - Cuộn trang có mô tả dài → mượt, header cố định (TC_59)
+    - F5 sau khi thêm → giỏ, badge giữ nguyên; ô SL = 1 (TC_60)
+    - Back / Forward; mở thẻ hoa ở tab mới (TC_61)
+    - Zoom 50% – 200% → bố cục không vỡ (TC_62)
+    - Đang xử lý thêm → nút khóa, bấm thêm không cộng thêm (TC_63)
+    - Kéo thả: không áp dụng (trang không có thao tác kéo thả)
+    - Bàn phím Esc / Enter trong ô Số lượng: SRS / BA/PO không quy định – không viết TC
+  - Responsive
+    - Tablet 768px (TC_64)
+    - Mobile 375px (TC_65)
+- Phân quyền
+  - Xem chi tiết và thêm vào giỏ theo từng tác nhân
+    - Khách vãng lai: xem + thêm, giỏ ở Local Storage (TC_66)
+    - Thành viên: xem + thêm, giỏ theo tài khoản (TC_67)
+    - Thành viên B không thấy giỏ của Thành viên A (TC_68)
+    - Quản trị viên: xem được trang chi tiết (TC_69)
+    - Quản trị viên: thêm vào giỏ như khách (Local Storage) (TC_70)
+- Ảnh hưởng
+  - Chức năng liên quan khi thêm vào giỏ và khi dữ liệu hoa thay đổi
+    - Giỏ hàng hiển thị đúng sau khi thêm (TC_71)
+    - Thêm từ thẻ (SL 1) rồi thêm ở chi tiết (SL 2) → cộng dồn 3 (TC_72)
+    - Admin sửa tên, giá → trang chi tiết hiển thị giá trị mới (TC_73)
+    - Admin đổi loại hoa → Danh mục tô loại mới (TC_74)
+    - Admin ẩn hoa khi đang mở → bấm thêm: không thêm, thông báo (TC_75)
+    - Admin xóa hoa khi đang mở → bấm thêm: không thêm, thông báo (TC_76)
+    - Admin đổi giá khi đang mở → thêm với giá mới, "Giá đã được cập nhật" (TC_77)
+    - Khách thêm rồi đăng nhập → gộp giỏ (sản phẩm khác) (TC_78)
+    - Khách thêm rồi đăng nhập → gộp giỏ (sản phẩm trùng cộng SL) (TC_79)
+    - Đang xem /hoa/[id] → đăng nhập → quay lại /hoa/[id] (TC_80)
+    - Thành viên thêm vào giỏ → Thanh toán (TC_81)

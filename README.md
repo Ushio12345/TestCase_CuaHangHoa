@@ -2,7 +2,7 @@
 
 > Dự án thực hành kiểm thử phần mềm thủ công trên hệ thống bán hoa trực tuyến **Floral Charm**: phân tích SRS, đặt câu hỏi làm rõ yêu cầu, thiết kế Test Design (mindmap), viết Test Case, thực thi và báo cáo lỗi.
 
-![Status](https://img.shields.io/badge/status-in%20progress-yellow) ![Type](https://img.shields.io/badge/testing-manual-blue) ![Modules](https://img.shields.io/badge/modules-4%2F16%20done-green) ![Test Cases](https://img.shields.io/badge/test%20cases-899-blue)
+![Status](https://img.shields.io/badge/status-in%20progress-yellow) ![Type](https://img.shields.io/badge/testing-manual-blue) ![Modules](https://img.shields.io/badge/modules-5%2F16%20done-green) ![Test Cases](https://img.shields.io/badge/test%20cases-980-blue)
 
 ---
 
@@ -43,7 +43,7 @@
 | 01  | [Giỏ hàng](modules/01-gio-hang/README.md) (`/gio-hang`) | [Mindmap](modules/01-gio-hang/test-design.md) | [Google Sheets](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=746828903#gid=746828903) | 109   | ✅         |
 | 02  | [Xem trang chủ & lọc hoa](modules/02-xem-trang-chu-loc-hoa/README.md) – Trang chủ (`/`) · Danh sách & lọc hoa (`/hoa`) | [Mindmap](modules/02-xem-trang-chu-loc-hoa/test-design.md) | [Excel](modules/02-xem-trang-chu-loc-hoa/test-cases.xlsx) (02.1 · 02.2) | 107   | ✅         |
 | 03  | [Tìm kiếm nâng cao](modules/03-tim-kiem-nang-cao/README.md) (`/tim-kiem-nang-cao`) | [Mindmap](modules/03-tim-kiem-nang-cao/test-design.md) | [Excel](modules/03-tim-kiem-nang-cao/test-cases.xlsx) | 117   | 🟡         |
-| 04  | Chi tiết sản phẩm & thêm vào giỏ (`/hoa/[id]`)          | –                                             | –                                                                                                                                     | –     | ⬜         |
+| 04  | [Chi tiết sản phẩm & thêm vào giỏ](modules/04-chi-tiet-san-pham-them-vao-gio/README.md) (`/hoa/[id]`) | [Mindmap](modules/04-chi-tiet-san-pham-them-vao-gio/test-design.md) | [Excel](modules/04-chi-tiet-san-pham-them-vao-gio/test-cases.xlsx) | 81    | ✅         |
 | 05  | [Đăng ký tài khoản](modules/05-dang-ky-tai-khoan/README.md) (`/dang-ky`) | [Mindmap](modules/05-dang-ky-tai-khoan/test-design.md) | [Excel](modules/05-dang-ky-tai-khoan/test-cases.xlsx) | 127   | ✅         |
 | 06  | [Đăng nhập khách hàng](modules/06-dang-nhap-khach-hang/README.md) (`/dang-nhap`) | [Mindmap](modules/06-dang-nhap-khach-hang/test-design.md) | [Excel](modules/06-dang-nhap-khach-hang/test-cases.xlsx) | 94    | ✅         |
 | 07  | Thanh toán & đặt hàng (`/thanh-toan`)                   | –                                             | –                                                                                                                                     | –     | ⬜         |
@@ -113,6 +113,11 @@ floral-charm-qa/
 │   │   ├── qa-log.md
 │   │   ├── test-design.md
 │   │   └── test-cases.xlsx
+│   ├── 04-chi-tiet-san-pham-them-vao-gio/
+│   │   ├── README.md
+│   │   ├── qa-log.md
+│   │   ├── test-design.md
+│   │   └── test-cases.xlsx
 │   ├── 05-dang-ky-tai-khoan/
 │   │   ├── README.md
 │   │   ├── qa-log.md
@@ -144,11 +149,11 @@ floral-charm-qa/
 
 | Chỉ số            | Giá trị                                                             |
 | ----------------- | ------------------------------------------------------------------- |
-| Module            | 4 hoàn thành · 3 đang làm / 16                                      |
-| Tổng số Test Case | 899 (01: 109 · 02: 107 · 03: 117 · 05: 127 · 06: 94 · 12: 306 · 16: 39) |
-| Theo Priority     | HIGH 482 · MEDIUM 220 · LOW 197 (01: 66 / 20 / 23 · 02: 65 / 10 / 32 · 03: 58 / 38 / 21 · 05: 52 / 58 / 17 · 06: 59 / 17 / 18 · 12: 164 / 67 / 75 · 16: 18 / 10 / 11) |
-| Câu hỏi Q&A       | 309 (01: 26 – 18 ✅ · 8 ❓ · 02: 30 – 30 ✅ · 03: 49 – 33 ✅ · 4 ⤵ · 12 ❓ · 05: 63 – 63 ✅ · 06: 45 – 43 ✅ · 2 ⤵ · 12: 96 – 80 ✅ · 16 ❓) |
-| Điểm SRS review   | 102 ([SRS Review](docs/srs-review.md))                               |
+| Module            | 5 hoàn thành · 3 đang làm / 16                                      |
+| Tổng số Test Case | 980 (01: 109 · 02: 107 · 03: 117 · 04: 81 · 05: 127 · 06: 94 · 12: 306 · 16: 39) |
+| Theo Priority     | HIGH 531 · MEDIUM 236 · LOW 213 (01: 66 / 20 / 23 · 02: 65 / 10 / 32 · 03: 58 / 38 / 21 · 04: 49 / 16 / 16 · 05: 52 / 58 / 17 · 06: 59 / 17 / 18 · 12: 164 / 67 / 75 · 16: 18 / 10 / 11) |
+| Câu hỏi Q&A       | 344 (01: 26 – 18 ✅ · 8 ❓ · 02: 30 – 30 ✅ · 03: 49 – 33 ✅ · 4 ⤵ · 12 ❓ · 04: 35 – 33 ✅ · 2 ⤵ · 05: 63 – 63 ✅ · 06: 45 – 43 ✅ · 2 ⤵ · 12: 96 – 80 ✅ · 16 ❓) |
+| Điểm SRS review   | 109 ([SRS Review](docs/srs-review.md))                               |
 | Đã thực thi       | –                                                                   |
 | Pass / Fail       | – / –                                                               |
 | Số bug phát hiện  | –                                                                   |
