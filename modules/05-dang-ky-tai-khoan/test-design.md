@@ -1,0 +1,185 @@
+# Đăng ký tài khoản
+
+> Nguồn: SRS v3 4.1.6, Phụ lục (Danh sách thông báo, lỗi cố ý số 4) · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ. Tất cả 63 câu qa-log đã ✅ – không còn node `[Cần xác nhận BA/PO]`.
+> "Lỗi dưới ô (nội dung không cố định)" = SRS chưa có mã, BA/PO yêu cầu thông báo phù hợp; chỉ kiểm tra có lỗi dưới đúng ô và không lưu.
+> Dữ liệu có sẵn: **TV_A** (Thành viên): `ten_dn` = `thanhvienA001`, `email` = `tva001@gmail.com`, `sdt` = `0911000001`.
+
+- Function
+  - Vào trang
+    - Truy cập URL `/dang-ky` (chưa đăng nhập) → form đăng ký, các ô trống, Giới tính = Nam, Captcha hiển thị `KS72W` (#2; SRS v3 4.1.6)
+  - Form nhập liệu (9 trường R: Tên đăng nhập, Mật khẩu, Họ, Tên, Số điện thoại, Email, Địa chỉ, Giới tính, Captcha – không có trường O)
+    - Thành công với giá trị biên min mọi trường: Tên đăng nhập 11 · Mật khẩu 11 · Họ 1 · Tên 1 · Số điện thoại 9 số · Email 5 ký tự (`a@b.c`) · Địa chỉ 1 → lưu đúng (#42)
+    - Thành công với giá trị biên max mọi trường: Tên đăng nhập 30 · Mật khẩu 30 · Họ 50 · Tên 50 · Số điện thoại 12 số · Email 50 · Địa chỉ 200 → lưu đúng
+    - Thành công khi nhập đầy đủ tất cả trường (giá trị thường, Giới tính mặc định Nam) → bản ghi `khach_hang` đúng từng cột, `gioi_tinh` = 1, `mat_khau` dạng Bcrypt (`$2…`) (SRS v3 4.1.6 B5)
+    - Chỉ nhập trường R / R + 1 trường O: không áp dụng (không có trường O)
+    - Thất bại khi thiếu 1 trường R (các trường khác hợp lệ) → không lưu, lỗi dưới ô đó
+      - Tên đăng nhập trống → FC_01 "Tên đăng nhập không được để trống" (#12, #14; đối chiếu lỗi cố ý số 4)
+      - Mật khẩu trống → FC_04 "Mật khẩu phải từ 11 đến 30 ký tự" (#20)
+      - Họ trống → FC_05 "Họ và tên không được để trống" (#24)
+      - Tên trống → FC_05 (#29)
+      - Số điện thoại trống → FC_07 "Số điện thoại không hợp lệ" (#34)
+      - Email trống → FC_09 "Email không hợp lệ" (#39)
+      - Địa chỉ trống → FC_11 "Địa chỉ không được để trống" (#45)
+      - Captcha trống → FC_13 "Mã xác nhận (Captcha) không chính xác" (SRS v3 4.1.6)
+      - Giới tính: luôn có giá trị (mặc định Nam) → không thể để trống
+    - Thất bại khi 1 trường không hợp lệ → không lưu, lỗi dưới ô đó
+      - Tên đăng nhập 10 ký tự → FC_02 "Tên đăng nhập phải từ 11 đến 30 ký tự"
+      - Mật khẩu 10 ký tự → FC_04
+      - Họ chứa chữ số → FC_06 "Họ và tên không được chứa chữ số"
+      - Tên chứa chữ số → FC_06
+      - Số điện thoại không bắt đầu bằng 0 → FC_07 (#35)
+      - Email sai định dạng (thiếu `@`) → FC_09 (#40)
+      - Địa chỉ 201 ký tự → FC_12 "Địa chỉ không quá 200 ký tự" (#46)
+      - Captcha sai → FC_13
+    - Thất bại khi nhiều trường không hợp lệ cùng lúc → lỗi dưới **tất cả** các ô sai cùng lúc, cuộn đến ô lỗi đầu tiên (#4, #5, #54)
+  - Kiểm tra trùng (SRS v3 4.1.6; #6, #18, #37, #43, #63; srs-review #93)
+    - Tên đăng nhập trùng TV_A → bấm "Đăng ký": FC_03 "Tên đăng nhập này đã được sử dụng", không lưu
+    - Tên đăng nhập trùng TV_A → rời ô: FC_03 hiện ngay dưới ô
+    - Tên đăng nhập khác hoa / thường (`thanhvienA001` → `ThanhVienA001`) → thành công (phân biệt hoa / thường)
+    - Email trùng TV_A → bấm "Đăng ký": FC_10 "Địa chỉ Email này đã được đăng ký"
+    - Email trùng TV_A → rời ô: FC_10 hiện ngay dưới ô
+    - Email khác hoa / thường (`TVA001@Gmail.com`) → thành công
+    - Số điện thoại trùng TV_A → bấm "Đăng ký": lỗi trùng dưới ô (nội dung không cố định), không lưu
+    - Số điện thoại trùng TV_A → rời ô: lỗi trùng hiện ngay dưới ô
+    - Trùng Tên đăng nhập + Email + Số điện thoại + sai Captcha cùng lúc → 4 lỗi hiện cùng lúc (#5)
+  - Giới tính (#49, #50)
+    - Chọn Nữ → `gioi_tinh` = 0
+    - Giữ mặc định Nam → `gioi_tinh` = 1
+  - Captcha (#9, #51, #52, #58)
+    - Nhập `KS72W` khi mở trang → hợp lệ
+    - Bấm làm mới → mã hiển thị đổi khác `KS72W`
+    - Làm mới rồi nhập mã mới → thành công
+    - Làm mới rồi nhập `KS72W` (mã cũ) → FC_13
+  - Gửi thất bại (#7, #55)
+    - Có 1 trường sai → giá trị **tất cả** các ô bị xóa (kể cả ô đúng), Giới tính về Nam, lỗi vẫn hiện dưới ô sai
+  - Làm trắng form (#8, #56, #57)
+    - Đã nhập đủ, chọn Nữ → bấm "Làm trắng form": các ô trống, Giới tính về Nam, không hỏi xác nhận, không tạo bản ghi
+    - Đang có thông báo lỗi → bấm "Làm trắng form": thông báo lỗi bị xóa
+  - Đăng ký thành công (SRS v3 4.1.6 B6; #3, #53)
+    - Hộp thoại "Đăng ký thành công"; không thao tác → 5 giây sau tự chuyển `/dang-nhap`
+    - Bấm nút trên hộp thoại → chuyển `/dang-nhap` ngay
+    - Tài khoản tạo ra có role khách (đăng nhập được ở `/dang-nhap`) (#11)
+  - Khoảng trắng đầu / cuối được cắt trước khi lưu (#17, #22, #32, #44, #47, #62)
+    - Nhập ` thanhvienB001 `, ` Nguyễn `, ` An `, ` tvb001@gmail.com `, ` 12 Lê Lợi ` → thành công, CSDL lưu giá trị đã cắt
+    - Mật khẩu ` matkhau12345 ` (có khoảng trắng đầu / cuối) → lưu Bcrypt của chuỗi đã cắt: đăng nhập bằng `matkhau12345` thành công
+- Validation
+  - Tên đăng nhập (`ten_dn`)
+    - Trống → FC_01 (#14)
+    - Chỉ khoảng trắng → cắt còn rỗng → FC_01 (#17)
+    - 10 ký tự (min − 1) → FC_02
+    - 11 ký tự (min) → hợp lệ
+    - 12 ký tự (min + 1) → hợp lệ
+    - 29 ký tự (max − 1) → hợp lệ
+    - 30 ký tự (max) → hợp lệ
+    - 31 ký tự (max + 1) → nhập được (không chặn), FC_02 (#19)
+    - Khoảng trắng giữa (`thanh vien001`) → lỗi dưới ô (nội dung không cố định) (#15)
+    - Ký tự đặc biệt (`thanhvien_001`, `thanhvien@001`) → lỗi dưới ô (nội dung không cố định) (#15)
+    - Chữ có dấu (`nguyễnvăn123`) → hợp lệ (#16)
+    - Chỉ chữ số (`12345678901`) → hợp lệ (chữ và số)
+    - Khoảng trắng đầu / cuối + 11 ký tự → cắt, hợp lệ; 10 ký tự + 2 khoảng trắng (12) → cắt còn 10 → FC_02 (#17)
+    - Dán (Ctrl + V) chuỗi 31 ký tự → dán đủ, FC_02
+  - Mật khẩu (`mat_khau`)
+    - Trống → FC_04 (#20)
+    - Chỉ khoảng trắng (11 khoảng trắng) → cắt còn rỗng → FC_04 (#22)
+    - 10 ký tự → FC_04 (#21)
+    - 11 / 12 / 29 / 30 ký tự → hợp lệ
+    - 31 ký tự → nhập được, FC_04 (#23)
+    - Khoảng trắng giữa (`mat khau 12345`) → hợp lệ (#22)
+    - Ký tự bất kỳ (chữ có dấu, ký tự đặc biệt `!@#$%^&*`) → hợp lệ (Phụ lục: "Ký tự bất kỳ")
+    - 10 ký tự + khoảng trắng đầu / cuối → cắt còn 10 → FC_04
+  - Họ (`ho_kh`)
+    - Trống → FC_05 (#24)
+    - Chỉ khoảng trắng → FC_05 (#27)
+    - 1 ký tự (min) → hợp lệ · 2 ký tự → hợp lệ
+    - 49 / 50 ký tự → hợp lệ
+    - 51 ký tự → nhập được, lỗi dưới ô (nội dung không cố định) (#28)
+    - Chứa chữ số (`Nguyễn1`) → FC_06 (#25)
+    - Ký tự đặc biệt (`Nguyễn@`, `<script>`) → FC_06 (#26, #61)
+    - Có dấu, nhiều từ (`Nguyễn Văn`) → hợp lệ
+    - Khoảng trắng đầu / cuối → cắt (#62)
+  - Tên (`ten_kh`)
+    - Trống → FC_05 (#29)
+    - Chỉ khoảng trắng → FC_05 (#32)
+    - 1 / 2 ký tự → hợp lệ
+    - 49 / 50 ký tự → hợp lệ
+    - 51 ký tự → nhập được, lỗi dưới ô (nội dung không cố định) (#33)
+    - Chứa chữ số (`An2`) → FC_06 (#30)
+    - Ký tự đặc biệt (`An!`) → FC_06 (#31)
+    - Khoảng trắng đầu / cuối → cắt (#32)
+  - Số điện thoại (`sdt`)
+    - Trống → FC_07 (#34)
+    - 8 số (min − 1) → FC_07 (#35)
+    - 9 / 10 số → hợp lệ
+    - 11 / 12 số → hợp lệ
+    - Gõ 13 số → ô chỉ nhận 12 số (chặn gõ) (#38)
+    - Dán 13 số → ô chỉ nhận 12 số (#38)
+    - Không bắt đầu bằng 0 (`912345678`) → FC_07 (#35)
+    - Chứa chữ (`09123abc45`) → FC_07 (#35)
+    - `+84912345678` → FC_07 (#36)
+    - Dấu cách / chấm / gạch ngang (`0912 345 678`, `0912.345.678`, `0912-345-678`) → FC_07 (#36)
+  - Email (`email`)
+    - Trống → FC_09 (#39)
+    - Chỉ khoảng trắng → cắt còn rỗng → FC_09 (#44)
+    - 4 ký tự (`a@b.`) → lỗi dưới ô, không lưu (dưới 5 ký tự – nội dung không cố định) (#42)
+    - 5 ký tự (`a@b.c`) → hợp lệ (#42)
+    - 49 / 50 ký tự → hợp lệ
+    - 51 ký tự → nhập được, lỗi dưới ô (nội dung không cố định) (#42)
+    - Thiếu `@` (`tva001gmail.com`) → FC_09
+    - Thiếu tên miền có dấu chấm (`a@b`) → FC_09 (#41)
+    - Nhiều `@` (`a@@gmail.com`) → FC_09 (#41)
+    - Khoảng trắng giữa (`tv a@gmail.com`) → FC_09 (#41)
+    - `..` liên tiếp (`tv..a@gmail.com`) → FC_09 (#41)
+    - Có dấu (`tuấn@gmail.com`) → FC_09 (#41)
+    - Tên miền khác gmail (`tvc@yahoo.com.vn`) → hợp lệ (#41)
+    - Khoảng trắng đầu / cuối → cắt, hợp lệ (#44)
+  - Địa chỉ (`dia_chi`)
+    - Trống → FC_11 (#45)
+    - Chỉ khoảng trắng → FC_11 (#47)
+    - 1 / 2 ký tự → hợp lệ
+    - 199 / 200 ký tự → hợp lệ
+    - 201 ký tự → nhập được, FC_12 (#46)
+    - Nhấn Enter trong ô → không xuống dòng (#48)
+    - Dán chuỗi nhiều dòng → không xuống dòng (#48)
+    - Khoảng trắng đầu / cuối → cắt (#47)
+  - Captcha (`captcha`)
+    - Trống → FC_13
+    - `ks72w` (chữ thường) → FC_13 (#51)
+    - ` KS72W ` (khoảng trắng đầu / cuối) → FC_13, không cắt (#52)
+    - 4 ký tự (`KS72`) → FC_13
+    - 6 ký tự (`KS72WX`) → FC_13
+- UI
+  - Giao diện mặc định
+    - Nhãn có dấu `*` và gợi ý theo SRS: Tên đăng nhập ("Nhập tên đăng nhập từ 11 đến 30 ký tự"), Mật khẩu, Họ và tên đệm ("Nguyễn Văn"), Tên ("An"), Số điện thoại ("0987654321"), Địa chỉ Email ("an.nguyen@example.com"), Địa chỉ nhận hàng ("123 Đường CMT8, Q.3..."), Giới tính, Mã xác nhận (Captcha) (SRS v3 4.1.6; srs-review #88)
+    - Mật khẩu hiển thị dạng `••••••••`
+    - Giới tính là 2 nút chọn Nam / Nữ, mặc định Nam; không có "Khác" (#49, #50)
+    - Captcha hiển thị `KS72W` và nút làm mới (#9)
+    - Nút "Làm trắng form", "Đăng ký" (#8)
+    - Thông báo lỗi hiển thị ngay dưới ô nhập (#4)
+    - Hộp thoại "Đăng ký thành công" có nút bấm (#53)
+  - Behavior
+    - Tab / Shift+Tab: thứ tự Tên đăng nhập → Mật khẩu → Họ → Tên → Số điện thoại → Email → Địa chỉ → Giới tính → Captcha → Làm trắng form → Đăng ký; có viền focus
+    - Click nhiều lần: spam "Đăng ký" với dữ liệu hợp lệ → chỉ 1 bản ghi, 1 hộp thoại
+    - Hover: nút "Đăng ký", "Làm trắng form", làm mới captcha đổi màu / con trỏ bàn tay
+    - Kéo thả: kéo chọn văn bản trong ô nhập; kéo văn bản thả vào ô → nhận như nhập
+    - Cuộn: form có lỗi ở ô cuối → bấm "Đăng ký" cuộn đến ô lỗi đầu tiên (#54)
+    - Bàn phím: Enter trong ô nhập (trừ Địa chỉ) → gửi form; Ctrl + C / Ctrl + V vào ô
+    - Trình duyệt: F5 khi đang nhập → trang tải lại không lỗi, không tạo bản ghi; Back từ `/dang-nhap` sau khi đăng ký → không tạo thêm bản ghi
+    - Cửa sổ: zoom 50 % – 200 % → form, nhãn, lỗi không vỡ
+    - Chờ xử lý: mạng chậm (DevTools Slow 3G), bấm "Đăng ký" → có trạng thái chờ, không tạo trùng bản ghi
+  - Responsive
+    - Tablet 768px → form, lỗi dưới ô, hộp thoại không vỡ, không cuộn ngang
+    - Mobile 375px → form, lỗi dưới ô, hộp thoại không vỡ, không cuộn ngang
+- Phân quyền
+  - Khách vãng lai mở `/dang-ky` → hiển thị form, đăng ký được (SRS v3 ma trận quyền)
+  - Thành viên đã đăng nhập mở `/dang-ky` → chuyển về trang chủ `/` (#10, #59)
+  - Quản trị viên đã đăng nhập mở `/dang-ky` → chuyển về `/quan-tri/tong-quan` (#11, #60)
+  - Tài khoản vừa đăng ký đăng nhập `/quan-tri/dang-nhap` → không vào được trang quản trị (chỉ role khách) (#11)
+  - Gọi trực tiếp `POST /api/auth/register` thiếu `ten_dn` → máy chủ từ chối, không tạo bản ghi (đối chiếu lỗi cố ý số 4)
+  - Gọi trực tiếp `POST /api/auth/register` với `gioi_tinh` = 2 → máy chủ từ chối, không tạo bản ghi (#49)
+- Ảnh hưởng (#13)
+  - Đăng nhập khách hàng: tài khoản vừa đăng ký đăng nhập được bằng Tên đăng nhập + Mật khẩu đã nhập
+  - Quản lý thành viên: thành viên mới xuất hiện trong danh sách `/quan-tri/thanh-vien` với thông tin đã đăng ký
+  - Thống kê tổng quan: "Tổng số khách hàng" tăng 1, thành viên mới có trong "khách hàng mới" (SRS v3 4.2.2 B4, B5)
+  - Thống kê trang khách: "Số khách hàng" ở khối "Thống kê" tăng 1
+  - Cập nhật thông tin cá nhân: `/tai-khoan` hiển thị đúng Họ, Tên, Số điện thoại, Email, Địa chỉ, Giới tính đã đăng ký
+  - Thanh toán: tài khoản vừa đăng ký (đã đăng nhập) truy cập `/thanh-toan` được (ma trận quyền: Thành viên Cho phép)

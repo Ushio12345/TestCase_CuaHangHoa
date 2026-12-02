@@ -1,0 +1,154 @@
+# Tìm kiếm nâng cao
+
+> Nguồn: SRS v3 4.1.3 · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ (VD: qa-log 02 #27). Node chưa chốt: `[Cần xác nhận BA/PO]`.
+> Kết quả tìm kiếm so với Query Data trên môi trường test (N = số dòng), không ghi cứng số lượng / tên hoa; ví dụ tên hoa trong node chỉ minh họa điều kiện data.
+
+- Function
+  - Vào trang (SRS v3 4.1.3 B1)
+    - Bấm link "Tìm kiếm nâng cao" ở khối "Tìm kiếm nhanh" (cột phải) → `/tim-kiem-nang-cao`
+    - Truy cập trực tiếp `/tim-kiem-nang-cao` (không tham số) → form trống, Loại hoa = "Tất cả các loài", không hiển thị khối kết quả
+  - Form nhập liệu (3 trường O: Tên sản phẩm, Mô tả, Loại hoa – không có trường R)
+    - Thành công với giá trị biên hợp lệ: Tên sản phẩm 200 ký tự (max) + Mô tả 200 ký tự (max) → tìm, không lỗi (#23, #31)
+    - Thành công khi nhập đủ 3 trường → kết quả thỏa đồng thời cả 3 (AND) (#7)
+    - Chỉ nhập trường R: không áp dụng (không có trường R) → xem "Trống cả 3 tiêu chí"
+    - Nhập 1 trường O (các trường còn lại trống / "Tất cả các loài")
+      - Chỉ Tên sản phẩm → hoa có tên chứa từ khóa, mọi loại (#2, #19)
+      - Chỉ Mô tả → hoa có mô tả chứa từ khóa, mọi loại (#2, #27)
+      - Chỉ Loại hoa → mọi hoa thuộc loại đó (#2)
+    - Nhập 2 trường (AND)
+      - Tên sản phẩm + Mô tả → hoa thỏa cả 2
+      - Tên sản phẩm + Loại hoa → hoa có tên chứa từ khóa và thuộc loại đó
+      - Mô tả + Loại hoa → hoa có mô tả chứa từ khóa và thuộc loại đó
+    - Thiếu 1 trường R: không áp dụng (không có trường R)
+    - Thất bại khi 1 trường không hợp lệ → lỗi dưới ô đó, không tìm (#44, #45)
+      - Tên sản phẩm có ký tự đặc biệt, Mô tả hợp lệ
+      - Mô tả có ký tự đặc biệt, Tên sản phẩm hợp lệ
+    - Thất bại khi cả Tên sản phẩm và Mô tả không hợp lệ → không tìm; lỗi dưới cả 2 ô hay chỉ ô đầu [Cần xác nhận BA/PO] (#46)
+  - Thực hiện tìm kiếm bằng nút "Tìm kiếm" và phím Enter
+    - Click chuột nút "Tìm kiếm" → tìm, URL `/tim-kiem-nang-cao?ten=...&mota=...&loai=...` (SRS v3 4.1.3 B2)
+    - Enter trong ô Tên sản phẩm → tìm như bấm "Tìm kiếm" [Cần xác nhận BA/PO] (#47)
+    - Enter trong ô Mô tả → tìm như bấm "Tìm kiếm" [Cần xác nhận BA/PO] (#48)
+    - Enter khi focus ô Loại hoa → tìm hay chỉ mở / chọn danh sách [Cần xác nhận BA/PO] (#49)
+    - Tab đến nút "Tìm kiếm" rồi nhấn Enter → tìm như click chuột (checklist UI Behavior)
+    - Enter khi trống cả 3 tiêu chí → không tìm [Cần xác nhận BA/PO] (#47; SRS v3 4.1.3 Ghi chú)
+    - Enter khi ô Tên sản phẩm có ký tự không hợp lệ → lỗi dưới ô, không tìm [Cần xác nhận BA/PO] (#44, #47)
+  - Trống cả 3 tiêu chí → bấm "Tìm kiếm": không tìm, không hiển thị kết quả, không thông báo (SRS v3 4.1.3 Ghi chú; #2)
+  - Kết quả tìm kiếm (SRS v3 4.1.3 B3, B4)
+    - Chỉ hoa `trang_thai = 1`: hoa Ẩn và hoa đã xóa (xóa mềm) khớp tiêu chí không xuất hiện, không tính vào n (qa-log 12 #45, #74)
+    - "Kết quả (n)": n = tổng số hoa phù hợp, không phải số hoa trên trang (#10)
+    - Thứ tự: `ngay_d` mới nhất trước; trùng `ngay_d` → tên A → Z (#10; qa-log 02 #20, #27)
+    - Tiêu chí không khớp hoa nào → "Kết quả (0)" + FC_37 "Không có sản phẩm nào thỏa mãn các tiêu chí đã nhập" dưới khung tìm kiếm (#9, #43)
+    - 2 tiêu chí đều khớp riêng lẻ nhưng không có hoa thỏa đồng thời → "Kết quả (0)" + FC_37 (#7)
+    - Loại hoa chưa có hoa nào → "Kết quả (0)" + FC_37 (#8)
+  - Phân trang kết quả (#10, #37 – #42)
+    - 10 kết quả (max 1 trang) → hiển thị đủ 10, không có thanh phân trang
+    - 11 kết quả (max + 1) → thanh phân trang "1 2", trang 1 có 10, trang 2 có 1
+    - 21 kết quả → 3 trang (10 / 10 / 1)
+    - Bấm số trang "2" → hiển thị kết quả 11 – 20 theo đúng thứ tự, URL không có tham số trang (#39)
+    - Ở trang 1 → nút `<` disable; ở trang cuối → nút `>` disable (#38, #41)
+    - Bấm `>` từ trang 1 → trang 2; bấm `<` từ trang 2 → trang 1
+    - Đang ở trang 2, bấm F5 / Back → về trang 1 hay giữ trang 2 [Cần xác nhận BA/PO] (#42)
+  - Trạng thái sau khi tìm (#26, #34, #35)
+    - Ô Tên sản phẩm, Mô tả xóa trắng; Loại hoa về "Tất cả các loài"; kết quả vẫn hiển thị
+    - F5 → giữ kết quả tìm (form vẫn trống)
+    - Sang trang khác rồi Back → giữ kết quả tìm
+    - Mở trực tiếp URL `?ten=hồng&mota=&loai=` → tìm theo tham số, ô trống
+    - Mở trực tiếp URL `?loai=N` (N tồn tại) → kết quả của loại N
+  - Thẻ kết quả (#11, #12)
+    - Bấm "Chi tiết" → `/hoa/[ma_hoa]` của hoa đó [Cần xác nhận BA/PO] (#12)
+    - Bấm "Thêm vào giỏ" → badge giỏ hàng tăng (quy tắc giỏ hàng module 01) [Cần xác nhận BA/PO] (#12)
+- Validation
+  - Tên sản phẩm (`ten`)
+    - Khớp
+      - Khớp một phần: "hồng" → ra "Hoa Hồng Đỏ" (#19)
+      - Không phân biệt chữ hoa / thường: "HỒNG" = "hồng" = "Hồng" (SRS v3 4.1.3 B3; #3)
+      - Phân biệt có dấu: "hong" → không ra tên chứa "hồng" (#20)
+      - Nhiều từ: "hồng đỏ" → ra "Hoa Hồng Đỏ", không ra "Hồng Nhung Đỏ" (#21)
+    - Khoảng trắng (#22)
+      - " hồng " (có khoảng trắng đầu / cuối) → không cắt, chỉ ra tên chứa " hồng "
+      - "hồng  đỏ" (2 khoảng trắng giữa) → không gộp, không ra "Hoa Hồng Đỏ"
+      - Chỉ nhập khoảng trắng → không coi là trống, tìm hoa có tên chứa khoảng trắng
+    - Độ dài (#23)
+      - 1 ký tự → tìm bình thường
+      - 199 ký tự (max − 1) → nhập được, tìm bình thường
+      - 200 ký tự (max) → nhập được, tìm bình thường
+      - Gõ ký tự thứ 201 (max + 1) → bị chặn, ô giữ 200 ký tự
+      - Dán chuỗi 201 ký tự → ô giữ 200 ký tự
+    - Ký tự (#24, #44)
+      - Chữ có dấu tiếng Việt, chữ số ("hồng 99") → hợp lệ
+      - `%` → lỗi dưới ô, không tìm
+      - `_` → lỗi dưới ô, không tìm
+      - `<script>alert(1)</script>` → lỗi dưới ô, không thực thi script
+      - Emoji 🌹 → lỗi dưới ô, không tìm
+  - Mô tả (`mota`)
+    - Khớp
+      - Khớp một phần: "tươi" → ra hoa có mô tả chứa "tươi" (#27)
+      - Không phân biệt chữ hoa / thường: "TƯƠI" = "tươi" (SRS v3 4.1.3 B3; #3)
+      - Phân biệt có dấu: "tuoi" → không ra mô tả chứa "tươi" (#28)
+      - Nhiều từ: "hoa tươi" → chỉ ra mô tả chứa đúng cụm "hoa tươi" (#29)
+    - Khoảng trắng (#30)
+      - " tươi " → không cắt
+      - "hoa  tươi" (2 khoảng trắng giữa) → không gộp
+      - Chỉ nhập khoảng trắng → không coi là trống, vẫn tìm
+    - Độ dài (#31)
+      - 1 ký tự → tìm bình thường
+      - 199 ký tự (max − 1) → nhập được
+      - 200 ký tự (max) → nhập được
+      - Gõ ký tự thứ 201 (max + 1) → bị chặn
+      - Dán chuỗi 201 ký tự → ô giữ 200 ký tự
+    - Ký tự (#32, #45)
+      - Chữ có dấu, chữ số → hợp lệ
+      - `%` → lỗi dưới ô, không tìm
+      - `_` → lỗi dưới ô, không tìm
+      - `<script>alert(1)</script>` → lỗi dưới ô, không thực thi script
+      - Emoji 🌹 → lỗi dưới ô, không tìm
+  - Loại hoa (`loai`)
+    - Chọn loại có nhiều hoa → mọi hoa `trang_thai = 1` của loại đó
+    - Tham số `loai` trên URL không hợp lệ (#36) [Cần xác nhận BA/PO]
+      - Mã không tồn tại (999)
+      - `loai=abc`
+      - `loai=-1`
+- UI
+  - Giao diện mặc định
+    - Form: nhãn "Tên sản phẩm", "Mô tả", "Loại hoa", 2 ô nhập trống, danh sách "Loại hoa" mặc định "Tất cả các loài", nút "Tìm kiếm"; chưa có khối kết quả
+    - Danh sách Loại hoa: "Tất cả các loài" + mọi loại trong `loai_hoa`, kể cả loại chưa có hoa, theo thứ tự thêm (`ma_loai` tăng dần) (#8; qa-log 02 #28)
+    - Khối kết quả: tiêu đề "Kết quả (n)", không có ô Sắp xếp (#10)
+    - Thẻ kết quả: ảnh, loại hoa, tên, giá dạng "150.000đ", mô tả, nút "Chi tiết", "Thêm vào giỏ" (SRS v3 4.1.3 B4; qa-log 02 #10)
+    - Tên / mô tả ≤ 20 ký tự → hiển thị đủ, không "…" (#11)
+    - Mô tả > 20 ký tự → 20 ký tự đầu + "…"; hover không có tooltip (#11)
+    - Ảnh lỗi / trống → alt = tên hoa (#11; qa-log 02 #25)
+    - Thanh phân trang dạng `< 1 2 3 >`, trang hiện tại được đánh dấu (#41)
+    - Không có kết quả: "Kết quả (0)" + FC_37 dưới khung tìm kiếm (#9, #43)
+    - Lỗi ký tự không hợp lệ hiển thị ngay dưới ô nhập (#44, #45)
+  - Behavior
+    - Tab / Shift+Tab: Tên sản phẩm → Mô tả → Loại hoa → "Tìm kiếm" (Enter trên nút "Tìm kiếm" đang focus: xem Function › phím Enter)
+    - Click nhiều lần: spam nút "Tìm kiếm" → chỉ 1 lần tìm, kết quả không bị nhân đôi
+    - Hover: nút "Tìm kiếm", "Chi tiết", "Thêm vào giỏ", số trang đổi màu / con trỏ bàn tay; nút `<` / `>` disable không có hiệu ứng hover
+    - Kéo thả: kéo chọn văn bản trong ô nhập; kéo ảnh thẻ → không làm hỏng giao diện
+    - Cuộn: danh sách 10 thẻ cuộn mượt, header giữ nguyên theo thiết kế
+    - Bàn phím: Ctrl + V dán từ khóa vào ô → tìm đúng; chọn Loại hoa bằng phím mũi tên
+    - Trình duyệt: mở thẻ kết quả ở tab mới → `/hoa/[ma_hoa]`; Back / Forward giữa 2 lần tìm → đúng kết quả từng lần
+    - Cửa sổ: zoom 50 % – 200 % → form, thẻ, phân trang không vỡ
+    - Chờ xử lý: mạng chậm (DevTools Slow 3G), bấm "Tìm kiếm" → kết quả cuối cùng đúng tiêu chí, không lỗi
+  - Responsive
+    - Tablet 768px → form, thẻ kết quả, phân trang không vỡ, không cuộn ngang
+    - Mobile 375px → form, thẻ kết quả, phân trang không vỡ, không cuộn ngang
+- Phân quyền
+  - Khách vãng lai → vào trang và tìm được (SRS v3 4.1.3)
+  - Thành viên đã đăng nhập → vào trang và tìm được (SRS v3 4.1.3)
+  - Quản trị viên (đã đăng nhập trang quản trị) mở `/tim-kiem-nang-cao` → được tìm hay bị chặn (cách chặn) [Cần xác nhận BA/PO] (#17)
+  - Cả 3 tác nhân: hoa Ẩn khớp tiêu chí không xuất hiện (qa-log 12 #45)
+- Ảnh hưởng (phạm vi theo đề xuất QA – [Cần xác nhận BA/PO] #15)
+  - Quản lý sản phẩm hoa
+    - Thêm hoa "Hiển thị" khớp từ khóa → xuất hiện đầu kết quả, n tăng 1
+    - Thêm hoa "Ẩn" khớp từ khóa → không xuất hiện, n không đổi
+    - Sửa tên hoa → tìm theo tên mới ra, tên cũ không ra
+    - Sửa mô tả hoa → tìm theo mô tả mới ra, mô tả cũ không ra
+    - Sửa loại hoa A → B → tìm theo loại B ra, loại A không ra
+    - Sửa giá → thẻ kết quả hiển thị giá mới
+    - Ẩn hoa → biến mất khỏi kết quả, n giảm 1; hiện lại → xuất hiện lại
+    - Xóa hoa (xóa mềm) → biến mất khỏi kết quả, n giảm 1
+  - Quản lý loại hoa
+    - Thêm loại mới → xuất hiện cuối danh sách Loại hoa; chọn → "Kết quả (0)" + FC_37
+    - Đổi tên loại → danh sách Loại hoa và tên loại trên thẻ đổi theo
+    - Xóa loại (không còn hoa) → biến mất khỏi danh sách Loại hoa

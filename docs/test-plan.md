@@ -4,13 +4,13 @@
 
 ## 1. Mục tiêu
 
-Kiểm thử chức năng hệ thống bán hoa trực tuyến Floral Charm theo SRS v2.0, phát hiện lỗi về nghiệp vụ, dữ liệu, phân quyền và giao diện.
+Kiểm thử chức năng hệ thống bán hoa trực tuyến Floral Charm theo SRS v3.0, phát hiện lỗi về nghiệp vụ, dữ liệu, phân quyền và giao diện.
 
 ## 2. Phạm vi
 
 | Trong phạm vi | Ngoài phạm vi |
 |---|---|
-| 15 chức năng của phân hệ Khách hàng và Quản trị (xem bảng tiến độ ở README) | Kiểm thử hiệu năng, tải |
+| 16 chức năng của phân hệ Khách hàng và Quản trị (xem bảng tiến độ ở README) | Kiểm thử hiệu năng, tải |
 | Kiểm thử chức năng, validation, giao diện, phân quyền, ảnh hưởng | Kiểm thử bảo mật chuyên sâu (pentest) |
 | Kiểm tra dữ liệu bằng SQL (nếu có quyền truy cập DB) | Kiểm thử tự động |
 
