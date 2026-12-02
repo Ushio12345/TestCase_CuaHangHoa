@@ -2,7 +2,7 @@
 
 > Dự án thực hành kiểm thử phần mềm thủ công trên hệ thống bán hoa trực tuyến **Floral Charm**: phân tích SRS, đặt câu hỏi làm rõ yêu cầu, thiết kế Test Design (mindmap), viết Test Case, thực thi và báo cáo lỗi.
 
-![Status](https://img.shields.io/badge/status-in%20progress-yellow) ![Type](https://img.shields.io/badge/testing-manual-blue) ![Modules](https://img.shields.io/badge/modules-2%2F15%20done-green) ![Test Cases](https://img.shields.io/badge/test%20cases-501-blue)
+![Status](https://img.shields.io/badge/status-in%20progress-yellow) ![Type](https://img.shields.io/badge/testing-manual-blue) ![Modules](https://img.shields.io/badge/modules-3%2F16%20done-green) ![Test Cases](https://img.shields.io/badge/test%20cases-805-blue)
 
 ---
 
@@ -14,7 +14,7 @@
 | Phân hệ            | Khách hàng (cửa hàng) · Quản trị                                         |
 | Vai trò người dùng | Khách vãng lai · Thành viên · Quản trị viên                              |
 | Môi trường test    | Web Chrome (desktop) – https://training-web-flower-sale.vercel.app       |
-| Tài liệu đầu vào   | SRS Floral Charm v2.0 (tài liệu đào tạo, không đính kèm trong repo)      |
+| Tài liệu đầu vào   | SRS Floral Charm v3.0 (tài liệu đào tạo, không đính kèm trong repo)      |
 | Vai trò của tôi    | Manual QA – thực hiện toàn bộ quy trình từ phân tích yêu cầu đến báo cáo |
 
 > Đây là ứng dụng phục vụ đào tạo kiểm thử, được cài sẵn một số lỗi có chủ đích.
@@ -42,12 +42,13 @@
 | --- | ------------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----- | ---------- |
 | 01  | [Giỏ hàng](modules/01-gio-hang/README.md) (`/gio-hang`) | [Mindmap](modules/01-gio-hang/test-design.md) | [Google Sheets](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=746828903#gid=746828903) | 109   | ✅         |
 | 02  | [Xem trang chủ & lọc hoa](modules/02-xem-trang-chu-loc-hoa/README.md) – Trang chủ (`/`) · Danh sách & lọc hoa (`/hoa`) | [Mindmap](modules/02-xem-trang-chu-loc-hoa/test-design.md) | [Excel](modules/02-xem-trang-chu-loc-hoa/test-cases.xlsx) (02.1 · 02.2) | 107   | ✅         |
-| 03  | Tìm kiếm sản phẩm (`/tim-kiem`)                         | –                                             | –                                                                                                                                     | –     | ⬜         |
+| 03  | [Tìm kiếm nâng cao](modules/03-tim-kiem-nang-cao/README.md) (`/tim-kiem-nang-cao`) | [Mindmap](modules/03-tim-kiem-nang-cao/test-design.md) | [Excel](modules/03-tim-kiem-nang-cao/test-cases.xlsx) | 117   | 🟡         |
 | 04  | Chi tiết sản phẩm & thêm vào giỏ (`/hoa/[id]`)          | –                                             | –                                                                                                                                     | –     | ⬜         |
-| 05  | Đăng ký tài khoản (`/dang-ky`)                          | –                                             | –                                                                                                                                     | –     | ⬜         |
+| 05  | [Đăng ký tài khoản](modules/05-dang-ky-tai-khoan/README.md) (`/dang-ky`) | [Mindmap](modules/05-dang-ky-tai-khoan/test-design.md) | [Excel](modules/05-dang-ky-tai-khoan/test-cases.xlsx) | 127   | ✅         |
 | 06  | Đăng nhập khách hàng (`/dang-nhap`)                     | –                                             | –                                                                                                                                     | –     | ⬜         |
 | 07  | Thanh toán & đặt hàng (`/thanh-toan`)                   | –                                             | –                                                                                                                                     | –     | ⬜         |
 | 08  | Cập nhật thông tin cá nhân (`/tai-khoan`)               | –                                             | –                                                                                                                                     | –     | ⬜         |
+| 16  | [Tìm kiếm sản phẩm hoa](modules/16-tim-kiem-san-pham/README.md) (`/tim-kiem`) | – | [Excel](modules/16-tim-kiem-san-pham/test-cases.xlsx) | 39    | 🟡         |
 
 ### Phân hệ Quản trị
 
@@ -107,6 +108,19 @@ floral-charm-qa/
 │   │   ├── qa-log.md
 │   │   ├── test-design.md
 │   │   └── test-cases.xlsx
+│   ├── 03-tim-kiem-nang-cao/
+│   │   ├── README.md
+│   │   ├── qa-log.md
+│   │   ├── test-design.md
+│   │   └── test-cases.xlsx
+│   ├── 05-dang-ky-tai-khoan/
+│   │   ├── README.md
+│   │   ├── qa-log.md
+│   │   ├── test-design.md
+│   │   └── test-cases.xlsx
+│   ├── 16-tim-kiem-san-pham/
+│   │   ├── README.md
+│   │   └── test-cases.xlsx     # Bản Excel Online, chưa có qa-log / test-design
 │   ├── 12-quan-ly-san-pham-hoa/
 │   │   ├── README.md
 │   │   ├── qa-log.md
@@ -125,11 +139,11 @@ floral-charm-qa/
 
 | Chỉ số            | Giá trị                                                             |
 | ----------------- | ------------------------------------------------------------------- |
-| Module            | 2 hoàn thành · 1 đang làm / 15                                      |
-| Tổng số Test Case | 522 (01: 109 · 02: 107 · 12: 306)                                   |
-| Theo Priority     | HIGH 295 · MEDIUM 97 · LOW 130 (01: 66 / 20 / 23 · 02: 65 / 10 / 32 · 12: 164 / 67 / 75) |
-| Câu hỏi Q&A       | 152 (01: 26 – 18 ✅ · 8 ❓ · 02: 30 – 30 ✅ · 12: 96 – 80 ✅ · 16 ❓) |
-| Điểm SRS review   | 75 ([SRS Review](docs/srs-review.md))                               |
+| Module            | 3 hoàn thành · 3 đang làm / 16                                      |
+| Tổng số Test Case | 805 (01: 109 · 02: 107 · 03: 117 · 05: 127 · 12: 306 · 16: 39)      |
+| Theo Priority     | HIGH 423 · MEDIUM 203 · LOW 179 (01: 66 / 20 / 23 · 02: 65 / 10 / 32 · 03: 58 / 38 / 21 · 05: 52 / 58 / 17 · 12: 164 / 67 / 75 · 16: 18 / 10 / 11) |
+| Câu hỏi Q&A       | 264 (01: 26 – 18 ✅ · 8 ❓ · 02: 30 – 30 ✅ · 03: 49 – 33 ✅ · 4 ⤵ · 12 ❓ · 05: 63 – 63 ✅ · 12: 96 – 80 ✅ · 16 ❓) |
+| Điểm SRS review   | 95 ([SRS Review](docs/srs-review.md))                               |
 | Đã thực thi       | –                                                                   |
 | Pass / Fail       | – / –                                                               |
 | Số bug phát hiện  | –                                                                   |
