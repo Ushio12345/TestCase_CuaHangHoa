@@ -15,7 +15,7 @@
     - Tên đăng nhập, Mật khẩu có khoảng trắng đầu / cuối → cắt, đăng nhập thành công (TC_07)
     - Cookie session_expiry có thời hạn 30 ngày (TC_08)
   - Chuyển trang sau khi đăng nhập
-    - Bị chuyển từ /thanh-toan → đăng nhập xong quay lại /thanh-toan (lỗi cố ý số 3) (TC_09)
+    - Bị chuyển từ /thanh-toan → đăng nhập xong chuyển /gio-hang (lỗi cố ý số 3) (TC_09)
     - Bị chuyển từ /tai-khoan → quay lại /tai-khoan (TC_10)
     - Đang xem /hoa/[id] → đăng nhập → quay lại /hoa/[id] (TC_11)
     - Đang ở /gio-hang → đăng nhập → ở lại /gio-hang (TC_12)

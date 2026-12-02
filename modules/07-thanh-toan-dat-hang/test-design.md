@@ -1,0 +1,118 @@
+# Thanh toán và đặt hàng
+
+> Nguồn: SRS v3 Thanh toán và đặt hàng (bảng trường, luồng B1 – B6), Ma trận phân quyền, bảng `don_dat_hang` / `ct_don_dat_hang`, Danh sách thông báo FC_30 – FC_34, Định dạng tiền tệ · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ. 39 câu qa-log đã chốt – không còn node `[Cần xác nhận BA/PO]`.
+> Mỗi node ứng với 1 TC (ID trong ngoặc). "Nội dung không cố định" = SRS chưa có mã, BA/PO yêu cầu thông báo phù hợp. Đối chiếu lỗi cố ý số 1 (SL 0 / âm), 3 (chuyển trang sau đăng nhập), 5 (`/tai-khoan`), 6 (hết phiên / gửi không mã xác thực), 9 (không dùng giao dịch), 11 (`/api/orders`).
+
+- Function
+  - Vào trang thanh toán từ giỏ hàng
+    - Bấm "Thực hiện thanh toán" ở /gio-hang → /thanh-toan (TC_01)
+    - Gõ URL /thanh-toan (giỏ có sản phẩm) → popup cảnh báo → /gio-hang (TC_02)
+    - Gõ URL /thanh-toan (giỏ trống) → popup "Không có sản phẩm trong giỏ…" → /gio-hang (TC_03)
+    - Nút quay lại giỏ → /gio-hang, giỏ giữ nguyên (TC_04)
+  - Hiển thị thông tin đơn hàng trên trang thanh toán
+    - Danh sách sản phẩm, thành tiền, tổng tiền khớp giỏ; không phí giao hàng, không chọn phương thức thanh toán (TC_05)
+    - Thông tin người nhận = họ tên, SĐT của tài khoản (TC_06)
+    - Ô Địa chỉ điền sẵn địa chỉ tài khoản (TC_07)
+    - Ô Ngày giao mặc định = hôm nay, dd/MM/yyyy (TC_08)
+    - Không sửa được số lượng ở trang thanh toán (TC_09)
+  - Đặt hàng thành công khi form hợp lệ
+    - Đầy đủ trường (R + O): sửa địa chỉ, chọn ngày D+3 → lưu đơn, chi tiết đúng (TC_10)
+    - Chỉ trường R: giữ địa chỉ mặc định, giữ ngày mặc định (hôm nay) (TC_11)
+    - Biên min: địa chỉ 1 ký tự, ngày = hôm nay (TC_12)
+    - Biên max: địa chỉ 200 ký tự, ngày rất xa (31/12/2099) (TC_13)
+    - Sửa địa chỉ → đơn lưu địa chỉ mới, địa chỉ tài khoản không đổi (TC_14)
+    - Giỏ 20 sản phẩm, mỗi sản phẩm SL 99 (max) → 20 dòng chi tiết (TC_15)
+    - Bấm "QUAY LẠI TRANG CHỦ" ở màn hình thành công → / (TC_16)
+    - Sau khi đặt: giỏ trống ở trình duyệt hiện tại và trình duyệt khác (TC_17)
+    - Thành công khi nhập R + 1 trường O: form chỉ có 1 trường O (Ngày giao) → trùng node "Đầy đủ trường"
+  - Popup xác nhận đơn hàng
+    - Bấm "Xác nhận đặt hàng" → popup "Xác nhận đơn hàng", chưa tạo đơn (TC_18)
+    - Popup → "HỦY BỎ" → ở lại trang thanh toán, không tạo đơn (TC_19)
+  - Đặt hàng thất bại khi form không hợp lệ
+    - Thiếu Địa chỉ (R) → FC_30, không hiện popup, không tạo đơn (TC_20)
+    - Xóa trống Ngày giao → báo lỗi, không tạo đơn (TC_21)
+    - Ngày giao quá khứ → FC_32, không tạo đơn (TC_22)
+    - Địa chỉ không hợp lệ (dán 250 ký tự) → cắt còn 200 hoặc FC_31 (TC_23)
+    - Nhiều trường sai (địa chỉ trống + ngày quá khứ) → lỗi dưới cả 2 ô (TC_24)
+  - Giỏ hàng thay đổi trong lúc thanh toán
+    - Giá hoa đổi → popup "Giá đã được cập nhật", tổng tiền và gia_ban theo giá mới (TC_25)
+    - Hoa bị ẩn khi đang ở trang thanh toán → làm mờ, không tính tiền; xác nhận → chặn, yêu cầu xóa (TC_26)
+    - Hoa bị xóa khi đang ở trang thanh toán → làm mờ, không tính tiền; xác nhận → chặn, yêu cầu xóa (TC_27)
+    - Giỏ có hoa bị ẩn → bấm "Thực hiện thanh toán" ở giỏ → chặn, yêu cầu xóa (TC_28)
+    - Xóa hoa bị ẩn khỏi giỏ rồi đặt → thành công, đơn chỉ có hoa còn hiển thị (TC_29)
+    - Giỏ có SL = 0 (lỗi cố ý số 1) → ẩn nút "Xác nhận đặt hàng" (TC_30)
+    - Giỏ có SL âm (−1) → ẩn nút "Xác nhận đặt hàng" (TC_31)
+    - Giỏ có SL 100 (> 99) → ẩn nút "Xác nhận đặt hàng" (TC_32)
+  - Xử lý lỗi phiên và lỗi lưu đơn
+    - Hết phiên rồi xác nhận → popup hết phiên → /dang-nhap, giữ giỏ, không giữ form (TC_33)
+    - Lỗi lưu chi tiết đơn → rollback, giữ giỏ, thông báo lỗi (TC_34)
+- Validation
+  - Kiểm tra ô Địa chỉ nhận hoa
+    - Trống, rời ô → FC_30 dưới ô (TC_35)
+    - 1 ký tự (min) → hợp lệ (TC_36)
+    - 2 ký tự (min + 1) → hợp lệ (TC_37)
+    - 199 ký tự (max − 1) → hợp lệ (TC_38)
+    - 200 ký tự (max) → hợp lệ (TC_39)
+    - Gõ 201 ký tự (max + 1) → cắt ở 200, không FC_31 (TC_40)
+    - Chỉ khoảng trắng → FC_30 (TC_41)
+    - Khoảng trắng đầu / cuối → bị cắt khi lưu (TC_42)
+    - Chữ có dấu, số, ", . / - #" → hợp lệ, lưu đúng (TC_43)
+    - Ký tự đặc biệt khác (@ $ % ^ * < >) → bị loại bỏ, không báo lỗi (TC_44)
+    - Emoji → bị loại bỏ (TC_45)
+    - Thẻ HTML / script → bị loại bỏ, không thực thi (TC_46)
+    - Xuống dòng → tính vào 200 ký tự, lưu gộp 1 dòng (TC_47)
+    - 199 ký tự + Enter + 1 ký tự → ký tự cuối bị cắt (xuống dòng tính vào 200) (TC_48)
+    - Dán 201 ký tự → cắt còn 200 hoặc FC_31 (TC_49)
+    - Dán chuỗi hợp lệ 50 ký tự → nhận đủ (TC_50)
+  - Kiểm tra ô Ngày giao hàng mong muốn
+    - D − 1 (hôm qua) → FC_32 (TC_51)
+    - D (hôm nay) → hợp lệ (TC_52)
+    - D + 1 (ngày mai) → hợp lệ (TC_53)
+    - Ngày rất xa (31/12/2099) → hợp lệ (không giới hạn) (TC_54)
+    - Gõ tay vào ô ngày → không nhập được (TC_55)
+    - Dán chuỗi ngày vào ô → không nhận (TC_56)
+    - Chọn ngày < 10 → hiển thị dd/MM/yyyy có số 0 đầu (TC_57)
+- UI
+  - Giao diện mặc định
+    - Bố cục trang thanh toán: danh sách sản phẩm, tổng tiền, người nhận, ô địa chỉ, ô ngày, nút (TC_58)
+    - Gợi ý "Nhập địa chỉ nhận..." khi ô địa chỉ trống (TC_59)
+    - Định dạng tiền 150.000đ ở đơn giá, thành tiền, tổng tiền (TC_60)
+    - Popup "Xác nhận đơn hàng": biểu tượng "!", tiêu đề, nội dung, nút "HỦY BỎ" / "XÁC NHẬN" (TC_61)
+    - Màn hình "Đặt hàng thành công!": ✓, tiêu đề, nội dung "Floral Charm", nút (TC_62)
+    - Lỗi hiển thị ngay dưới ô tương ứng (TC_63)
+  - Behavior
+    - Tab / Shift+Tab: địa chỉ → ngày → "Xác nhận đặt hàng"; Enter / Space bấm nút đang focus (TC_64)
+    - Spam "Xác nhận đặt hàng" / "XÁC NHẬN" → chỉ 1 popup, chỉ 1 đơn (TC_65)
+    - Hover nút → con trỏ pointer, đổi màu (TC_66)
+    - Kéo chọn text trong ô địa chỉ (TC_67)
+    - Giỏ 20 sản phẩm → cuộn mượt; bấm xác nhận khi có lỗi → cuộn tới ô lỗi đầu tiên (TC_68)
+    - Enter trong ô địa chỉ → xuống dòng, không gửi form (TC_69)
+    - Back từ /thanh-toan → /gio-hang, giỏ giữ nguyên (TC_70)
+    - Zoom 50% – 200% → bố cục không vỡ (TC_71)
+    - Đang xử lý sau "XÁC NHẬN" → loading, nút khóa (TC_72)
+    - F5 khi đang nhập / sau khi đặt, Esc khi popup đang mở: SRS / BA/PO không quy định – không viết TC
+    - Kéo thả file: không áp dụng (form không có upload)
+  - Responsive
+    - Tablet 768px (TC_73)
+    - Mobile 375px (TC_74)
+- Phân quyền
+  - Truy cập trang thanh toán và đặt hàng theo từng tác nhân
+    - Khách vãng lai mở /thanh-toan → /dang-nhap (TC_75)
+    - Khách vãng lai bị chuyển từ /thanh-toan → đăng nhập xong → /gio-hang (TC_76)
+    - Khách vãng lai gửi đơn trực tiếp (không mã xác thực) → bị từ chối, không tạo đơn (TC_77)
+    - Thành viên → đặt hàng được, đơn gắn đúng ma_kh (TC_78)
+    - Quản trị viên bấm "Thực hiện thanh toán" → chuyển trang chủ / (TC_79)
+    - Quản trị viên gõ URL /thanh-toan → chuyển trang chủ / (TC_80)
+    - Thành viên A gọi /api/orders không userId → chỉ thấy đơn của A (TC_81)
+    - Thành viên bị xóa khi đang ở trang thanh toán → đăng xuất ngay, không tạo đơn (TC_82)
+- Ảnh hưởng
+  - Chức năng liên quan sau khi đặt hàng và khi dữ liệu thay đổi
+    - Giỏ hàng (01): sau đặt hiển thị giỏ trống (TC_83)
+    - Gộp giỏ (04, 06): khách thêm hoa rồi đăng nhập → thanh toán đủ sản phẩm đã gộp (TC_84)
+    - Quản lý đơn hàng (13): đơn mới "Chưa giao" màu cam, nút "Xác nhận đã giao" (TC_85)
+    - Quản lý đơn hàng (13): xóa đơn chưa giao → FC_33 (TC_86)
+    - Quản lý sản phẩm hoa (12): sửa giá sau khi đặt → gia_ban trong đơn giữ giá cũ (TC_87)
+    - Quản lý sản phẩm hoa (12): xóa hoa đã đặt → đơn vẫn hiển thị hoa (làm mờ) (TC_88)
+    - Quản lý thành viên (14): xóa thành viên đã có đơn → FC_34 (TC_89)
+    - Thống kê tổng quan (10): tổng số đơn +1, đơn mới trong 5 đơn mới nhất (TC_90)
+    - Cập nhật thông tin cá nhân (08): đổi địa chỉ tài khoản → trang thanh toán điền sẵn địa chỉ mới (TC_91)
