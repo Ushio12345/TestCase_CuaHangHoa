@@ -5,7 +5,7 @@ General rules (Planning, Sync, Constraints) live in `~/.claude/CLAUDE.md`; below
 
 | Source                                                                     | What                                                                                                          |
 | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `docs/SRS_Web_ban_hoa_v2.docx` (read with `textutil -convert txt -stdout`) | Function section, permission matrix, DB table, message list, validation rules table, intentional-bug appendix |
+| `docs/SRS_Web_ban_hoa_v3.docx` (read with `textutil -convert txt -stdout`) | Function section, permission matrix, DB table, message list, validation rules table, intentional-bug appendix |
 | `docs/srs-review.md`, `docs/test-plan.md`                                  | Known SRS issues, scope, environment, Priority                                                                |
 | Root `README.md`                                                           | Function number, name, URL → module folder `modules/NN-<slug>/`                                               |
 | `modules/NN-*/qa-log.md`, `test-design.md`, `test-cases.xlsx`              | Current state of the module                                                                                   |
@@ -40,6 +40,10 @@ Trigger: "Làm module NN" / "Làm chức năng <tên>". Goal: one request → fu
 
 `#` only increases: never insert in the middle, never renumber. New questions go at the end
 (add a section "Bổ sung …" if needed). When answered, edit the row in place.
+
+One question per input field per topic (khớp, trim, độ dài, ký tự đặc biệt, giữ giá trị…);
+never group several fields in one question. Group the rows by field (one sub-table per field).
+A grouped question found later → mark it `⤵ Đã tách` with links to the new per-field `#`.
 
 ### Tools
 
