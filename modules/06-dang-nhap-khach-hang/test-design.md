@@ -1,0 +1,122 @@
+# Đăng nhập khách hàng
+
+> Nguồn: SRS v3 4.1.7, Phụ lục (FC_14, FC_15, lỗi cố ý số 3) · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ. 45 câu qa-log đã chốt – không còn node `[Cần xác nhận BA/PO]`.
+> Mỗi node ứng với 1 TC (ID trong ngoặc). "Nội dung không cố định" = SRS chưa có mã, BA/PO yêu cầu thông báo phù hợp.
+
+- Function
+  - Vào màn hình Đăng nhập
+    - Khách bấm 👤 trên header → /dang-nhap (TC_01)
+    - Truy cập URL /dang-nhap → form trống (TC_02)
+    - Link "Đăng ký ngay" → /dang-ky (TC_03)
+    - Link "Quên mật khẩu?" → /quen-mat-khau (TC_04)
+  - Đăng nhập thành công
+    - Đúng Tên đăng nhập + Mật khẩu (mở /dang-nhap trực tiếp) → trang chủ, cookie, khung tài khoản (TC_05)
+    - Ô đăng nhập ở khung Thành viên trang chủ → đăng nhập thành công (TC_06)
+    - Tên đăng nhập, Mật khẩu có khoảng trắng đầu / cuối → cắt, đăng nhập thành công (TC_07)
+    - Cookie session_expiry có thời hạn 30 ngày (TC_08)
+  - Chuyển trang sau khi đăng nhập
+    - Bị chuyển từ /thanh-toan → đăng nhập xong quay lại /thanh-toan (lỗi cố ý số 3) (TC_09)
+    - Bị chuyển từ /tai-khoan → quay lại /tai-khoan (TC_10)
+    - Đang xem /hoa/[id] → đăng nhập → quay lại /hoa/[id] (TC_11)
+    - Đang ở /gio-hang → đăng nhập → ở lại /gio-hang (TC_12)
+  - Đăng nhập thất bại khi thiếu thông tin
+    - Trống Tên đăng nhập → FC_14 dưới ô Tên đăng nhập (TC_13)
+    - Trống Mật khẩu → FC_14 dưới ô Mật khẩu (TC_14)
+    - Trống cả 2 ô → FC_14 dưới cả 2 ô (TC_15)
+  - Đăng nhập thất bại khi sai thông tin
+    - Sai Mật khẩu → alert FC_15 (1/5), xóa 2 ô (TC_16)
+    - Tên đăng nhập không tồn tại → alert FC_15 (1/5) (TC_17)
+    - Tên đăng nhập khác hoa / thường (ThanhVienB001) → FC_15 (TC_18)
+    - Mật khẩu khác hoa / thường → FC_15 (TC_19)
+    - Tài khoản quản trị nhập ở /dang-nhap → FC_15 (TC_20)
+  - Khóa tài khoản tạm thời 15 phút khi đăng nhập sai 5 lần
+    - Sai lần 1 – 4 → alert đếm (1/5) … (4/5) (TC_21)
+    - Sai lần 5 → popup khóa 15 phút (TC_22)
+    - Đang khóa, nhập đúng → vẫn báo khóa (TC_23)
+    - Đang khóa ở trình duyệt A → trình duyệt B cũng bị khóa (TC_24)
+    - Sau 15 phút → đăng nhập đúng thành công (TC_25)
+    - Sai 3 lần rồi đăng nhập đúng → bộ đếm về 0 (TC_26)
+    - Để trống Mật khẩu tính vào số lần sai (TC_27)
+    - Tên đăng nhập không tồn tại sai 5 lần → khóa (TC_28)
+    - Đếm theo tài khoản: sai 2 lần ở trình duyệt A + 1 lần ở B → (3/5) (TC_29)
+  - Đăng xuất
+    - Bấm "Đăng xuất" ở khung tài khoản → hộp thoại xác nhận (TC_30)
+    - Xác nhận đăng xuất → /dang-nhap, xóa cookie, không còn giỏ hàng của tài khoản (TC_31)
+    - Hủy trên hộp thoại → vẫn đăng nhập (TC_32)
+    - Đăng xuất từ trang /thanh-vien (TC_33)
+    - Đăng nhập lại sau khi đăng xuất → giỏ hàng của tài khoản hiển thị lại (TC_34)
+  - Trang Thông tin thành viên (/thanh-vien)
+    - Đã đăng nhập bấm 👤 → /thanh-vien hiển thị thông tin đúng (TC_35)
+    - Bấm "Quản lý tài khoản" → /thanh-vien (TC_36)
+  - Hết phiên và tài khoản bị xóa khi đang đăng nhập
+    - Hết phiên (session_expiry quá hạn) → popup → /dang-nhap (TC_37)
+    - Tài khoản bị Quản trị viên xóa khi đang đăng nhập → đăng xuất, popup, 5 giây → /dang-nhap (TC_38)
+    - Tài khoản đã bị xóa đăng nhập lại → FC_15 (TC_39)
+  - Quên mật khẩu
+    - Đổi mật khẩu thành công → popup → /dang-nhap; đăng nhập bằng mật khẩu mới (TC_40)
+    - Sau khi đổi, mật khẩu cũ không đăng nhập được (TC_41)
+    - Mật khẩu mới trùng mật khẩu cũ → thành công (TC_42)
+    - Trống Email → popup lỗi (TC_43)
+    - Trống Mật khẩu cũ → popup lỗi (TC_44)
+    - Trống Mật khẩu mới → popup lỗi (TC_45)
+    - Trống Nhập lại mật khẩu mới → popup lỗi (TC_46)
+    - Email không tồn tại → popup lỗi (TC_47)
+    - Mật khẩu cũ sai → popup lỗi (TC_48)
+    - Nhập lại mật khẩu không khớp → popup lỗi (TC_49)
+- Validation
+  - Kiểm tra ô Tên đăng nhập
+    - Chỉ khoảng trắng → FC_14 dưới ô (TC_50)
+    - 10 ký tự (min − 1) → FC_02 (TC_51)
+    - 31 ký tự (max + 1) → nhập được, FC_02 (TC_52)
+    - 300 ký tự → nhập được, FC_02 (TC_53)
+    - Chuỗi ' OR '1'='1 → không đăng nhập được (FC_15) (TC_54)
+    - Dán Tên đăng nhập đúng → đăng nhập thành công (TC_55)
+  - Kiểm tra ô Mật khẩu
+    - Chỉ khoảng trắng → FC_14 dưới ô (TC_56)
+    - Mật khẩu có khoảng trắng ở giữa (đã đăng ký như vậy) → đăng nhập thành công (TC_57)
+    - Nút hiện / ẩn mật khẩu: bấm hiện → thấy ký tự; bấm lại → ẩn (TC_58)
+  - Kiểm tra form Quên mật khẩu
+    - Email sai định dạng → popup lỗi (TC_59)
+    - Email có khoảng trắng đầu / cuối → cắt, đổi thành công (TC_60)
+    - Mật khẩu mới 10 ký tự → FC_04 (TC_61)
+    - Mật khẩu mới 11 ký tự (min) → thành công (TC_62)
+    - Mật khẩu mới 30 ký tự (max) → thành công (TC_63)
+    - Mật khẩu mới 31 ký tự → nhập được, FC_04 (TC_64)
+    - Mật khẩu mới chỉ khoảng trắng → lỗi trống (TC_65)
+    - Nhập lại khác hoa / thường → không khớp (TC_66)
+- UI
+  - Giao diện mặc định
+    - Form /dang-nhap: tiêu đề, nhãn, gợi ý, link, nút (TC_67)
+    - Ô Mật khẩu hiển thị ký tự dạng ẩn (TC_68)
+    - FC_14 hiển thị dưới ô (TC_69)
+    - Alert FC_15 hiển thị trên form kèm số lần (TC_70)
+    - Khung tài khoản sau đăng nhập (TC_71)
+    - Form Quên mật khẩu: 4 ô và nút gửi (TC_72)
+    - Trang /thanh-vien: bố cục khối Thông Tin Thành Viên (TC_73)
+  - Behavior
+    - Tab / Shift+Tab: Tên đăng nhập → Mật khẩu → nút hiện / ẩn → Quên mật khẩu? → Đăng nhập → Đăng ký ngay (TC_74)
+    - Click nhiều lần "Đăng nhập" (dữ liệu đúng) → đăng nhập 1 lần (TC_75)
+    - Hover nút / link (TC_76)
+    - Kéo thả văn bản vào ô Tên đăng nhập (TC_77)
+    - Cuộn: màn hình mobile 375px cuộn được tới nút Đăng nhập (TC_78)
+    - Enter ở ô Mật khẩu → gửi form (TC_79)
+    - Back sau khi đăng nhập → không quay lại form (Thành viên mở /dang-nhap → /) (TC_80)
+    - Zoom 50 % – 200 % (TC_81)
+    - Mạng chậm → có trạng thái chờ (TC_82)
+  - Responsive
+    - Tablet 768px: form, alert, khung tài khoản không vỡ (TC_83)
+    - Mobile 375px: form, alert, khung tài khoản không vỡ (TC_84)
+- Phân quyền
+  - Truy cập màn hình Đăng nhập theo từng tác nhân
+    - Khách vãng lai → form đăng nhập (TC_85)
+    - Thành viên đã đăng nhập mở /dang-nhap → / (TC_86)
+    - Quản trị viên đã đăng nhập mở /dang-nhap → /quan-tri/tong-quan (TC_87)
+    - Cookie token HttpOnly: JavaScript không đọc được (TC_88)
+- Ảnh hưởng
+  - Chức năng liên quan sau khi đăng nhập / đăng xuất
+    - Tài khoản vừa đăng ký (05) đăng nhập được (TC_89)
+    - Khung tài khoản hiển thị ở /hoa sau đăng nhập (TC_90)
+    - Sau đăng nhập truy cập /thanh-toan được (TC_91)
+    - Sau đăng nhập truy cập /tai-khoan được (TC_92)
+    - Sau đăng xuất truy cập /thanh-toan → /dang-nhap (TC_93)
+    - Đổi mật khẩu (Quên mật khẩu) → phiên ở trình duyệt khác (TC_94)
