@@ -79,7 +79,7 @@ Test Design sinh cùng nguồn với Test Case (1 node ↔ 1 TC, ID ghi trong no
 
 | Lần chạy | Ngày | Pass | Fail | Untested | Ghi chú |
 |---|---|---|---|---|---|
-| R1 | – | – | – | – | Chưa thực thi |
+| R1 | – | – | – | 94 | Chưa thực thi |
 
 ## Bug phát hiện
 

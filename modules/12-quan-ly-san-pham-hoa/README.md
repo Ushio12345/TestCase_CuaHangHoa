@@ -54,6 +54,8 @@ Quản trị viên xem danh sách, thêm mới, sửa và xóa sản phẩm hoa.
 | Danh sách | Thuộc module 12 (SRS chỉ có ảnh màn hình); hiển thị cả hoa Ẩn (cột Trạng thái "Ẩn"); sắp xếp theo thời gian tạo (`ngay_d`), mới nhất lên đầu; 20 hoa / trang; giá dạng "450.000đ" |
 | Danh sách – tìm kiếm, lọc | Tìm theo một phần tên, không phân biệt chữ hoa / thường và có dấu / không dấu; bấm "Áp dụng" hoặc Enter; ô trống → toàn bộ; không có kết quả → danh sách rỗng. Lọc: "Tất cả loại hoa" + các loại trong `loai_hoa`; tìm và lọc áp dụng cùng lúc |
 
+**Trạng thái Q&A:** 96 câu – 80 ✅ · 16 ❓.
+
 Chi tiết câu hỏi và trả lời: [qa-log.md](qa-log.md) (96 câu: 80 ✅ · 16 ❓ – #76 hoa đã xóa và hoa Ẩn cùng `trang_thai = 0`; #82 – #88 trả lời BA 25/11 lệch câu đã chốt; #89 – #96 hình ảnh).
 
 ## Tài liệu

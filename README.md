@@ -2,7 +2,7 @@
 
 > Dự án thực hành kiểm thử phần mềm thủ công trên hệ thống bán hoa trực tuyến **Floral Charm**: phân tích SRS, đặt câu hỏi làm rõ yêu cầu, thiết kế Test Design (mindmap), viết Test Case, thực thi và báo cáo lỗi.
 
-![Status](https://img.shields.io/badge/status-in%20progress-yellow) ![Type](https://img.shields.io/badge/testing-manual-blue) ![Modules](https://img.shields.io/badge/modules-5%2F16%20done-green) ![Test Cases](https://img.shields.io/badge/test%20cases-980-blue)
+![Status](https://img.shields.io/badge/status-in%20progress-yellow) ![Type](https://img.shields.io/badge/testing-manual-blue) ![Modules](https://img.shields.io/badge/modules-7%2F16%20done-green) ![Test Cases](https://img.shields.io/badge/test%20cases-1187-blue)
 
 ---
 
@@ -46,8 +46,8 @@
 | 04  | [Chi tiết sản phẩm & thêm vào giỏ](modules/04-chi-tiet-san-pham-them-vao-gio/README.md) (`/hoa/[id]`) | [Mindmap](modules/04-chi-tiet-san-pham-them-vao-gio/test-design.md) | [Excel](modules/04-chi-tiet-san-pham-them-vao-gio/test-cases.xlsx) | 81    | ✅         |
 | 05  | [Đăng ký tài khoản](modules/05-dang-ky-tai-khoan/README.md) (`/dang-ky`) | [Mindmap](modules/05-dang-ky-tai-khoan/test-design.md) | [Excel](modules/05-dang-ky-tai-khoan/test-cases.xlsx) | 127   | ✅         |
 | 06  | [Đăng nhập khách hàng](modules/06-dang-nhap-khach-hang/README.md) (`/dang-nhap`) | [Mindmap](modules/06-dang-nhap-khach-hang/test-design.md) | [Excel](modules/06-dang-nhap-khach-hang/test-cases.xlsx) | 94    | ✅         |
-| 07  | Thanh toán & đặt hàng (`/thanh-toan`)                   | –                                             | –                                                                                                                                     | –     | ⬜         |
-| 08  | Cập nhật thông tin cá nhân (`/tai-khoan`)               | –                                             | –                                                                                                                                     | –     | ⬜         |
+| 07  | [Thanh toán & đặt hàng](modules/07-thanh-toan-dat-hang/README.md) (`/thanh-toan`) | [Mindmap](modules/07-thanh-toan-dat-hang/test-design.md) | [Google Sheets](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=558817042#gid=558817042) · [Excel](modules/07-thanh-toan-dat-hang/test-cases.xlsx) | 91    | ✅         |
+| 08  | [Cập nhật thông tin cá nhân](modules/08-cap-nhat-thong-tin-ca-nhan/README.md) (`/thanh-vien`; SRS `/tai-khoan`) | [Mindmap](modules/08-cap-nhat-thong-tin-ca-nhan/test-design.md) | [Google Sheets](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1634433075#gid=1634433075) · [Excel](modules/08-cap-nhat-thong-tin-ca-nhan/test-cases.xlsx) | 116   | ✅         |
 | 16  | [Tìm kiếm sản phẩm hoa](modules/16-tim-kiem-san-pham/README.md) (`/tim-kiem`) | – | [Excel](modules/16-tim-kiem-san-pham/test-cases.xlsx) | 39    | 🟡         |
 
 ### Phân hệ Quản trị
@@ -128,14 +128,24 @@ floral-charm-qa/
 │   │   ├── qa-log.md
 │   │   ├── test-design.md
 │   │   └── test-cases.xlsx
-│   ├── 16-tim-kiem-san-pham/
+│   ├── 07-thanh-toan-dat-hang/
 │   │   ├── README.md
-│   │   └── test-cases.xlsx     # Bản Excel Online, chưa có qa-log / test-design
+│   │   ├── qa-log.md
+│   │   ├── test-design.md
+│   │   └── test-cases.xlsx
+│   ├── 08-cap-nhat-thong-tin-ca-nhan/
+│   │   ├── README.md
+│   │   ├── qa-log.md
+│   │   ├── test-design.md
+│   │   └── test-cases.xlsx
 │   ├── 12-quan-ly-san-pham-hoa/
 │   │   ├── README.md
 │   │   ├── qa-log.md
 │   │   ├── test-design.md      # Mindmap dạng text (module mới chỉ dùng file này)
 │   │   └── test-cases.xlsx
+│   ├── 16-tim-kiem-san-pham/
+│   │   ├── README.md
+│   │   └── test-cases.xlsx     # Bản Excel Online, chưa có qa-log / test-design
 │   └── ...
 ├── bug-reports/
 │   └── bug-list.xlsx
@@ -149,11 +159,11 @@ floral-charm-qa/
 
 | Chỉ số            | Giá trị                                                             |
 | ----------------- | ------------------------------------------------------------------- |
-| Module            | 5 hoàn thành · 3 đang làm / 16                                      |
-| Tổng số Test Case | 980 (01: 109 · 02: 107 · 03: 117 · 04: 81 · 05: 127 · 06: 94 · 12: 306 · 16: 39) |
-| Theo Priority     | HIGH 531 · MEDIUM 236 · LOW 213 (01: 66 / 20 / 23 · 02: 65 / 10 / 32 · 03: 58 / 38 / 21 · 04: 49 / 16 / 16 · 05: 52 / 58 / 17 · 06: 59 / 17 / 18 · 12: 164 / 67 / 75 · 16: 18 / 10 / 11) |
-| Câu hỏi Q&A       | 344 (01: 26 – 18 ✅ · 8 ❓ · 02: 30 – 30 ✅ · 03: 49 – 33 ✅ · 4 ⤵ · 12 ❓ · 04: 35 – 33 ✅ · 2 ⤵ · 05: 63 – 63 ✅ · 06: 45 – 43 ✅ · 2 ⤵ · 12: 96 – 80 ✅ · 16 ❓) |
-| Điểm SRS review   | 109 ([SRS Review](docs/srs-review.md))                               |
+| Module            | 7 hoàn thành · 3 đang làm / 16                                      |
+| Tổng số Test Case | 1187 (01: 109 · 02: 107 · 03: 117 · 04: 81 · 05: 127 · 06: 94 · 07: 91 · 08: 116 · 12: 306 · 16: 39) |
+| Theo Priority     | HIGH 641 · MEDIUM 299 · LOW 247 (01: 66 / 20 / 23 · 02: 65 / 10 / 32 · 03: 58 / 38 / 21 · 04: 49 / 16 / 16 · 05: 52 / 58 / 17 · 06: 59 / 17 / 18 · 07: 51 / 23 / 17 · 08: 59 / 40 / 17 · 12: 164 / 67 / 75 · 16: 18 / 10 / 11) |
+| Câu hỏi Q&A       | 446 (01: 26 – 18 ✅ · 8 ❓ · 02: 30 – 30 ✅ · 03: 49 – 33 ✅ · 4 ⤵ · 12 ❓ · 04: 35 – 33 ✅ · 2 ⤵ · 05: 63 – 63 ✅ · 06: 45 – 43 ✅ · 2 ⤵ · 07: 39 – 39 ✅ · 08: 63 – 62 ✅ · 1 ⤵ · 12: 96 – 80 ✅ · 16 ❓) |
+| Điểm SRS review   | 125 ([SRS Review](docs/srs-review.md))                               |
 | Đã thực thi       | –                                                                   |
 | Pass / Fail       | – / –                                                               |
 | Số bug phát hiện  | –                                                                   |
