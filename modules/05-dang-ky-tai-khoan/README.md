@@ -78,7 +78,7 @@ Chi tiết câu hỏi và trả lời: [qa-log.md](qa-log.md)
 
 | Lần chạy | Ngày | Pass | Fail | Untested | Ghi chú |
 |---|---|---|---|---|---|
-| R1 | – | – | – | – | Chưa thực thi |
+| R1 | – | – | – | 127 | Chưa thực thi |
 
 ## Bug phát hiện
 

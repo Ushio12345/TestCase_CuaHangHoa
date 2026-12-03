@@ -43,6 +43,8 @@ Người dùng tìm sản phẩm hoa theo nhiều tiêu chí kết hợp – Tê
 | Định dạng giá | `150.000đ` (SRS – Định dạng tiền tệ; qa-log 02 #10) |
 | Không có kết quả | Vẫn hiện "Kết quả (0)"; FC_37 "Không có sản phẩm nào thỏa mãn các tiêu chí đã nhập" **dưới khung tìm kiếm** (SRS v3 4.1.3; #9, #43) |
 
+**Trạng thái Q&A:** 49 câu – 33 ✅ · 4 ⤵ · 12 ❓.
+
 Còn chờ BA/PO ([qa-log.md](qa-log.md) – 49 câu: 33 ✅ · 4 ⤵ · 12 ❓): #12 (Chi tiết / Thêm vào giỏ) · #14 (khối phụ) · #15 (phạm vi ảnh hưởng) · #16 (Dev, ngày) · #17 (Quản trị viên) · #18 (Danh mục đồng bộ) · #36 (`loai` sai trên URL) · #42 (F5 / Back ở trang ≥ 2) · #46 (lỗi cả 2 ô cùng lúc) · #47 – #49 (phím Enter ở Tên sản phẩm / Mô tả / Loại hoa). Test Design / Test Case ghi `[Cần xác nhận BA/PO]` cho các điểm này.
 
 ## Tài liệu
@@ -85,7 +87,7 @@ Form checklist (Function): 3 trường đều O → case "chỉ nhập trường
 
 | Lần chạy | Ngày | Pass | Fail | Untested | Ghi chú |
 |---|---|---|---|---|---|
-| R1 | – | – | – | – | Chưa thực thi |
+| R1 | – | – | – | 117 | Chưa thực thi |
 
 ## Bug phát hiện
 

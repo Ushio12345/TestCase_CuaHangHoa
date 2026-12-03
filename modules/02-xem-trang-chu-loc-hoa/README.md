@@ -35,6 +35,8 @@ Người dùng xem trang chủ và danh sách hoa theo loại hoa: chọn một 
 | Trang chủ – Hoa đặc biệt | Danh sách **đang fix cứng** – không test lấy đúng danh sách; bấm → `/hoa/[ma_hoa]`; hoa Ẩn / đã xóa không hiển thị (#2, #19) |
 | Khung bên phải | Chỉ test hiển thị: chưa đăng nhập → ô đăng nhập; đã đăng nhập → thông tin tài khoản. Quản trị viên mở trang khách → ô đăng nhập. Chức năng của khung và Tìm kiếm nhanh → module sau (#1, #15, #26, #30) |
 
+**Trạng thái Q&A:** 30 câu – 30 ✅.
+
 Chi tiết câu hỏi và trả lời: [qa-log.md](qa-log.md) (#1 – #30 đã confirm).
 
 ## Tài liệu
@@ -87,7 +89,7 @@ File [test-cases.xlsx](test-cases.xlsx): mỗi chức năng con 1 sheet, ID có 
 
 | Lần chạy | Ngày | Pass | Fail | Untested | Ghi chú |
 |---|---|---|---|---|---|
-| R1 | – | – | – | – | Chưa thực thi |
+| R1 | – | – | – | 107 | Chưa thực thi (02.1: 38 · 02.2: 69) |
 
 ## Bug phát hiện
 

@@ -22,6 +22,8 @@ Người dùng xem và điều chỉnh danh sách sản phẩm trong giỏ hàng
 | Lưu giỏ hàng | Theo tài khoản |
 | Tổng tiền | sum(đơn giá × số lượng), định dạng 150.000đ |
 
+**Trạng thái Q&A:** 26 câu – 18 ✅ · 8 ❓.
+
 Chi tiết câu hỏi và trả lời: [qa-log.md](qa-log.md)
 
 ## Tài liệu
