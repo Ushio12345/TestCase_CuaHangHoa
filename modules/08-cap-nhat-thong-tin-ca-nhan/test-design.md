@@ -1,0 +1,151 @@
+# Cập nhật thông tin cá nhân
+
+> Nguồn: SRS v3 – Cập nhật thông tin cá nhân, Phụ lục; qa-log 08 #1 – #63. R = Họ, Tên, SĐT, Email, Địa chỉ (+ Giới tính luôn có giá trị); O = Mật khẩu mới (không sửa → giữ mật khẩu cũ – #55).
+
+- Function
+  > Mọi node thất bại khi bấm cập nhật: lỗi dưới ô → sau đó ô về dữ liệu cũ, xóa lỗi (#63)
+  - Xem thông tin thành viên (`/thanh-vien`)
+    - Bấm 👤 trên header → `/thanh-vien`, hiển thị đủ 7 thông tin đúng dữ liệu tài khoản (#2; qa-log 06 #28)
+    - Bấm "Quản lý tài khoản" ở khung phải → `/thanh-vien` (qa-log 06 #28)
+    - Bấm "THAY ĐỔI THÔNG TIN" → `/thanh-vien?edit=true`, form điền sẵn đầy đủ dữ liệu hiện có (#4)
+    - Gõ URL `/thanh-vien?edit=true` → vào được form sửa (#3)
+    - Tên đăng nhập chỉ xem, không sửa được (#5)
+  - Form nhập liệu – cập nhật thành công
+    - Thành công với giá trị biên min (Họ 1, Tên 1, SĐT 9, Email 5, Địa chỉ 1, Mật khẩu 11) → lưu, đăng xuất (#57)
+    - Thành công với giá trị biên max (Họ 50, Tên 50, SĐT 12, Email 50, Địa chỉ 200, Mật khẩu 30)
+    - Thành công khi sửa đầy đủ tất cả trường (R + O) → lưu, "CẬP NHẬT THÀNH CÔNG!" → đăng xuất → `/dang-nhap` (#25, #57)
+    - Thành công khi chỉ sửa các trường R, không sửa Mật khẩu mới → giữ mật khẩu cũ, sau 3 giây `/thanh-vien` (#7, #55)
+    - Thành công khi sửa R + 1 trường O (chỉ đổi Mật khẩu mới) → đăng xuất (#57)
+    - Cập nhật từng trường riêng (#57)
+      - Chỉ Họ
+      - Chỉ Tên
+      - Chỉ SĐT
+      - Chỉ Email
+      - Chỉ Địa chỉ
+      - Chỉ Giới tính Nam → Nữ
+    - Kết hợp nhiều trường (#57)
+      - Họ + Tên
+      - SĐT + Email + Địa chỉ + Giới tính
+    - Không thay đổi gì, bấm "Cập nhật thông tin" → vẫn thành công (#8)
+    - Màn hình ✓ "CẬP NHẬT THÀNH CÔNG!" – "Đang quay lại trang cá nhân..." → sau 3 giây `/thanh-vien` hiển thị dữ liệu mới (#7)
+    - Dữ liệu lưu CSDL: F5, đăng nhập trình duyệt khác → thấy dữ liệu mới (đối chiếu lỗi cố ý số 5)
+  - Xác nhận Mật khẩu cũ
+    - Bấm "Cập nhật thông tin" (có đổi Mật khẩu mới) → popup ô "Mật khẩu cũ" + nút xác nhận (#19, #20)
+    - Chỉ sửa trường khác (không đổi mật khẩu) → không hiện popup, lưu ngay (#62)
+    - Mật khẩu cũ đúng → lưu (#20)
+    - Mật khẩu cũ sai → báo lỗi (nội dung không cố định), không lưu (#20)
+    - Sai Mật khẩu cũ ≥ 6 lần → không bị khóa, nhập đúng vẫn lưu được (#61)
+    - Hủy / đóng popup → ở lại form, giữ dữ liệu đang nhập, không lưu (#60)
+    - Mật khẩu mới lưu dạng Bcrypt (đối chiếu lỗi cố ý số 8)
+  - Form nhập liệu – cập nhật thất bại
+    - Thiếu 1 trường R (mỗi trường 1 node)
+      - Họ trống → FC_05 (#27)
+      - Tên trống → FC_05 (#32)
+      - SĐT trống → FC_07 (#38)
+      - Email trống → FC_09 (#42)
+      - Địa chỉ trống → FC_11 (#48)
+      - Mật khẩu mới xóa trống → FC_41 (#18, #55)
+    - 1 trường không hợp lệ (mỗi trường 1 node)
+      - Họ chứa chữ số → FC_38 (#28)
+      - Tên chứa chữ số → FC_39 (#33)
+      - SĐT không bắt đầu bằng 0 → FC_07 (#39)
+      - Email sai định dạng → FC_40 (#43)
+      - Địa chỉ 201 ký tự → FC_12 (#49)
+      - Mật khẩu mới 10 ký tự → FC_41 (#21)
+    - Nhiều trường không hợp lệ cùng lúc → lỗi dưới từng ô, cuộn đến ô lỗi đầu tiên (#10)
+    - Bấm cập nhật khi có ô sai → hiện lỗi dưới ô, sau đó các ô hiện lại dữ liệu cũ, xóa lỗi (#58, #63)
+  - Hủy bỏ
+    - Sửa dữ liệu rồi bấm "HỦY BỎ" → `/thanh-vien` dữ liệu cũ, không lưu, không hỏi xác nhận (#9)
+  - Ngoại lệ
+    - Hết phiên khi đang sửa, bấm "Cập nhật thông tin" → popup → `/dang-nhap`, không lưu; đăng nhập xong → `/` (#13, #54)
+    - Tài khoản bị Quản trị viên xóa khi đang sửa → popup, sau 5 giây `/dang-nhap`, không lưu (#16)
+- Validation
+  - Họ (1 – 50, không chữ số, không ký tự đặc biệt)
+    - 49 ký tự (max − 1) → hợp lệ
+    - Gõ 51 ký tự (max + 1) → chặn ở 50 (#31)
+    - Dán 60 ký tự → cắt còn 50 (#31)
+    - Ký tự đặc biệt (`@`, `#`, `!`, emoji) → FC_06 (#29)
+    - Chỉ khoảng trắng → FC_05 (#30)
+    - Khoảng trắng đầu / cuối → cắt khi lưu (#30)
+  - Tên (1 – 50, không chữ số, không ký tự đặc biệt)
+    - 49 ký tự → hợp lệ
+    - Gõ 51 ký tự → chặn ở 50 (#36)
+    - Dán 60 ký tự → cắt còn 50 (#36)
+    - Ký tự đặc biệt → FC_06 (#34)
+    - Chỉ khoảng trắng → FC_05 (#35)
+    - Khoảng trắng đầu / cuối → cắt khi lưu (#35)
+  - Số điện thoại (9 – 12 chữ số, bắt đầu 0)
+    - 8 chữ số (min − 1) → FC_07 (#39)
+    - 10 chữ số (min + 1) → hợp lệ
+    - Gõ 13 chữ số (max + 1) → chặn ở 12 (#41)
+    - Chứa chữ → FC_07 (#39)
+    - `+84…`, dấu cách / chấm / gạch ngang → FC_07 (#39)
+    - Trùng SĐT Thành viên B → lỗi trùng dưới ô (nội dung không cố định) (#40)
+    - Giữ nguyên SĐT của chính mình → không báo trùng (#40)
+  - Email (5 – 50, đúng định dạng)
+    - 4 ký tự (min − 1) → FC_40 (#59)
+    - Gõ 51 ký tự (max + 1) → chặn ở 50 (#44)
+    - Thiếu `@` / tên miền không có dấu chấm → FC_40 (#43)
+    - Có dấu, khoảng trắng giữa, nhiều `@`, `..` liên tiếp → FC_40 (#43)
+    - Trùng email Thành viên B → FC_10 (#45)
+    - Khác hoa / thường với email Thành viên B → hợp lệ (#46)
+    - Giữ nguyên email của chính mình → không báo trùng (#45)
+    - Khoảng trắng đầu / cuối → cắt khi lưu (#47)
+  - Địa chỉ (1 – 200)
+    - 199 ký tự (max − 1) → hợp lệ
+    - Chỉ khoảng trắng → FC_11 (#50)
+    - Khoảng trắng đầu / cuối → cắt khi lưu (#50)
+    - Nhấn Enter trong ô → không xuống dòng (#51)
+    - Dán 250 ký tự → FC_12, không lưu (#49)
+  - Mật khẩu mới (11 – 30)
+    - 12 ký tự (min + 1) và 29 ký tự (max − 1) → hợp lệ
+    - Gõ 31 ký tự → chặn ở 30 (#22)
+    - Toàn khoảng trắng → FC_41 (#23)
+    - Khoảng trắng đầu / cuối → cắt, độ dài tính sau khi cắt (#23)
+    - Trùng mật khẩu hiện tại → báo lỗi, không lưu (#24)
+    - Ký tự đặc biệt, chữ có dấu → hợp lệ (SRS Phụ lục "ký tự bất kỳ")
+  - Thời điểm kiểm tra
+    - Rời ô có giá trị sai → lỗi hiện ngay dưới ô (#12)
+- UI
+  - Giao diện mặc định
+    - `/thanh-vien`: tiêu đề "Thông Tin Thành Viên", 7 nhãn, nút "THAY ĐỔI THÔNG TIN"; Mật khẩu chấm tượng trưng (#26); Tên tài khoản đúng hoa / thường như lưu (#5)
+    - Form sửa: nhãn, Tên Đăng Nhập chỉ đọc, Mật Khẩu Mới ẩn ký tự, Họ / Tên 2 ô, Địa Chỉ Nhà ô nhiều dòng, Giới Tính danh sách chọn, nút "CẬP NHẬT THÔNG TIN" / "HỦY BỎ"
+    - Nút ẩn / hiện mật khẩu đổi qua lại dạng chấm ↔ ký tự thật (#26)
+    - Danh sách Giới tính chỉ có Nam, Nữ (#52, #53)
+    - Popup "Mật khẩu cũ": ô mật khẩu ẩn ký tự, nút xác nhận, nút Hủy / đóng (#20, #60)
+    - Màn hình thành công: ✓, "CẬP NHẬT THÀNH CÔNG!", "Đang quay lại trang cá nhân..." (#7)
+  - Behavior
+    - Tab / Shift+Tab: thứ tự Mật khẩu mới → Họ → Tên → SĐT → Email → Địa chỉ → Giới tính → Cập nhật → Hủy bỏ
+    - Click nhiều lần: spam "Cập nhật thông tin" → xử lý 1 lần, không lỗi
+    - Hover: nút đổi màu, con trỏ pointer
+    - Kéo thả: kéo chọn văn bản vào ô Địa chỉ
+    - Cuộn: lỗi ở ô cuối → cuộn đến ô lỗi đầu tiên (#10)
+    - Bàn phím: copy / paste vào các ô
+    - Trình duyệt: Back / F5 khi đang sửa → không lưu, mở lại thấy dữ liệu đang lưu (#4)
+    - Cửa sổ: zoom 50 – 200% không vỡ bố cục
+    - Chờ xử lý: trong 3 giây chuyển trang, bấm nút khác không gây lỗi
+  - Responsive
+    - Tablet 768px
+    - Mobile 375px
+- Phân quyền
+  - Khách vãng lai
+    - Bấm 👤 → `/dang-nhap` (#15)
+    - Gõ URL `/thanh-vien` → `/dang-nhap` (#15)
+    - Gõ URL `/thanh-vien?edit=true` → `/dang-nhap`; đăng nhập xong → `/` (#54)
+    - Gọi `updateUser` không có mã xác thực → từ chối, không cập nhật (SRS B4)
+  - Thành viên
+    - Chỉ xem / sửa thông tin của chính mình (dữ liệu theo tài khoản đăng nhập)
+    - Sửa request gửi `ten_dn` của Thành viên B → chỉ cập nhật tài khoản theo mã xác thực, B không đổi (SRS B4 – `WHERE ten_dn` từ mã xác thực)
+  - Quản trị viên
+    - Mở `/thanh-vien` → chuyển `/quan-tri/tong-quan` (#14)
+- Ảnh hưởng
+  - Đăng nhập (06)
+    - Mật khẩu mới → đăng nhập thành công (#25)
+    - Mật khẩu cũ → FC_15 (#25)
+  - Quên mật khẩu (06): dùng Email mới xác định tài khoản (qa-log 06 #37)
+  - Đăng ký (05)
+    - Email / SĐT cũ của Thành viên A (đã đổi) → đăng ký được
+    - Email mới của Thành viên A → FC_10
+  - Thanh toán (07): Địa chỉ điền sẵn, họ tên / SĐT người nhận = dữ liệu mới (qa-log 07 #3, #7)
+  - Quản lý thành viên (14): hiển thị dữ liệu mới của Thành viên A
+  - Header / khung tài khoản: "Chào, <Tên đăng nhập>!" không đổi sau cập nhật (#5)
