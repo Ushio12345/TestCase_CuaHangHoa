@@ -1,0 +1,107 @@
+# Thống kê tổng quan
+
+> Nguồn: SRS v3 – Xem thống kê tổng quan (kèm ảnh màn hình), ma trận phân quyền, thiết kế CSDL · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ.
+> Mỗi node có ID ứng với 1 TC. 23 câu qa-log đã chốt – không còn node `[Cần xác nhận BA/PO]`.
+> Lỗi cố ý số 9 (đơn không có chi tiết) có thể làm lệch số đơn / doanh thu – không test lại ở module này.
+
+- Function
+  - Vào màn hình Thống kê tổng quan
+    - Đăng nhập quản trị thành công → hiển thị 4 thẻ chỉ số và 2 danh sách (TC_01)
+    - Truy cập URL khi đã đăng nhập → hiển thị trang thống kê (TC_02)
+    - Tải trang → gọi GET /api/admin/stats trả 200 (TC_03)
+    - Bấm 6 mục menu sidebar → chuyển đúng trang (TC_04)
+    - Góc trên hiển thị họ tên quản trị viên đang đăng nhập (TC_05)
+  - Thẻ Tổng số đơn hàng
+    - Không có đơn hàng → 0 (TC_06)
+    - 1 đơn hàng → 1 (TC_07)
+    - 2 đơn chưa giao + 3 đơn đã giao → 5 (TC_08)
+  - Thẻ Tổng doanh thu
+    - Không có đơn hàng → 0đ (TC_09)
+    - Chỉ có đơn chưa giao → 0đ (TC_10)
+    - 1 đơn đã giao, 1 sản phẩm, số lượng 1 → 150.000đ (TC_11)
+    - 1 đơn đã giao nhiều sản phẩm → tổng giá bán × số lượng (TC_12)
+    - Có cả đơn đã giao và chưa giao → chỉ cộng đơn đã giao (TC_13)
+    - Giá hoa đổi sau khi đặt → doanh thu tính theo gia_ban (TC_14)
+  - Thẻ Tổng số hoa
+    - Không có hoa → 0 (TC_15)
+    - 5 hoa Hiển thị + 2 hoa Ẩn → 7 (TC_16)
+  - Thẻ Tổng số khách hàng
+    - Không có khách hàng → 0 (TC_17)
+    - 3 khách hàng → 3, không tính tài khoản quản trị (TC_18)
+  - Danh sách 5 đơn hàng mới nhất
+    - 0 đơn → "Chưa có đơn hàng nào." (TC_19)
+    - 1 đơn → hiển thị 1 dòng (TC_20)
+    - 4 đơn (5 − 1) → hiển thị 4 dòng (TC_21)
+    - 5 đơn (max) → hiển thị 5 dòng (TC_22)
+    - 6 đơn (max + 1) → chỉ 5 đơn mới nhất (TC_23)
+    - Thứ tự ngày đặt mới → cũ (TC_24)
+    - Mã đơn nhỏ hơn nhưng ngày đặt mới hơn → đứng trên (TC_25)
+    - Đơn chưa giao → đủ 5 thông tin, trạng thái "Chưa giao" (TC_26)
+    - Đơn đã giao → vẫn trong danh sách, trạng thái "Đã giao hàng" (TC_27)
+    - Bấm vào 1 đơn trong danh sách → không chuyển trang (TC_28)
+  - Danh sách 2 khách hàng mới
+    - 1 khách hàng (2 − 1) → hiển thị 1 dòng (TC_29)
+    - 2 khách hàng (max) → hiển thị 2 dòng (TC_30)
+    - 3 khách hàng (max + 1) → chỉ 2 khách có ma_kh lớn nhất (TC_31)
+    - Mỗi dòng hiển thị `ten_dn (họ tên)` và "MÃ KH: #n" (TC_32)
+    - Không có khách hàng → một dòng báo trống (TC_33)
+    - Bấm vào 1 khách hàng trong danh sách → không chuyển trang (TC_34)
+  - Tải lại số liệu
+    - Có dữ liệu mới → F5 → số liệu cập nhật (TC_35)
+    - Có đơn mới nhưng không tải lại → số liệu không đổi (TC_36)
+    - GET /api/admin/stats trả lỗi 500 → thông báo lỗi, không hiện số sai (TC_37)
+    - Request số liệu bị mất kết nối → thông báo lỗi, không hiện số sai (TC_38)
+  - Khối Thống kê chi tiết
+    - Tổng Số Hoa, Số Khách Hàng, Số Đơn Đặt Hàng bằng 3 thẻ chính (TC_39)
+    - Tổng Số Loại Hoa = số bản ghi loai_hoa, không hiển thị `--` (TC_40)
+    - Số Tin Tức = số bản ghi tin_tuc, không hiển thị `--` (TC_41)
+    - Ngoài phạm vi: chỉ số Số Góp Ý (qa-log #23)
+    - Ngoài phạm vi: khối "Thống kê" ở trang khách (qa-log #4)
+- Validation
+  - Chức năng không có ô nhập → không có TC Validation (giới hạn dữ liệu hiển thị nằm ở Function, UI)
+- UI
+  - Giao diện mặc định
+    - Tên 4 thẻ theo SRS (TC_42)
+    - Bố cục: 4 thẻ phía trên, 2 danh sách bên dưới (TC_43)
+    - Số tiền định dạng 150.000đ (TC_44)
+    - Số liệu chỉ xem, không sửa được (TC_45)
+    - Doanh thu rất lớn → không tràn thẻ (TC_46)
+    - Khách hàng họ tên dài tối đa → không vỡ bố cục (TC_47)
+  - Behavior
+    - Tab / Shift+Tab (TC_48)
+    - Hover menu và nút (TC_49)
+    - Kéo chuột bôi đen và copy số liệu (TC_50)
+    - Cuộn trên màn hình thấp (TC_51)
+    - Back / Forward (TC_52)
+    - F5 liên tục khi đang tải (TC_53)
+    - Zoom 50% – 200% (TC_54)
+    - Mạng chậm → có trạng thái chờ (TC_55)
+  - Responsive
+    - Tablet 768px (TC_56)
+    - Mobile 375px (TC_57)
+- Phân quyền
+  - Bảo vệ số liệu thống kê khỏi người không có quyền quản trị
+    - Khách vãng lai mở URL → không lộ số liệu trước khi chuyển hướng (TC_58)
+    - Cookie admin_token bị sửa → chuyển về trang đăng nhập (TC_59)
+    - Dùng mã xác thực Thành viên làm admin_token → bị chặn (TC_60)
+  - Đã test ở module 09, không viết lại: chặn Khách vãng lai / Thành viên vào 6 trang quản trị (09 TC_61, TC_62), API /api/admin/stats trả 401 (09 TC_67, TC_68), hết phiên (09 TC_28)
+- Ảnh hưởng
+  - Số liệu thay đổi theo thao tác ở chức năng liên quan
+    - Đăng ký thành viên mới (05) → khách hàng +1 (TC_61)
+    - Đặt hàng mới (07) → đơn +1, doanh thu không đổi (TC_62)
+    - Xác nhận giao đơn (13) → doanh thu tăng (TC_63)
+    - Xóa đơn đã giao (13) → đơn −1, rời danh sách (TC_64)
+    - Xóa đơn chưa giao bị chặn (13) → số liệu không đổi (TC_65)
+    - Xóa thành viên chưa có đơn (14) → khách hàng −1 (TC_66)
+    - Xóa thành viên có đơn bị chặn (14) → số liệu không đổi (TC_67)
+    - Thêm hoa Hiển thị (12) → tổng số hoa +1 (TC_68)
+    - Thêm hoa Ẩn (12) → tổng số hoa +1 (TC_69)
+    - Đổi hoa Hiển thị → Ẩn (12) → tổng số hoa không đổi (TC_70)
+    - Xóa hoa (12) → tổng số hoa −1 (TC_71)
+    - Xóa hoa đã có trong đơn đã giao (12) → doanh thu không đổi (TC_72)
+    - Xóa đơn đã giao (13) → doanh thu giảm đúng tổng tiền đơn (TC_73)
+    - Thành viên đổi họ tên (08) → danh sách khách hàng mới hiển thị tên mới (TC_74)
+    - Thêm loại hoa (11) → Tổng Số Loại Hoa +1 (TC_75)
+    - Xóa loại hoa chưa có sản phẩm (11) → Tổng Số Loại Hoa −1 (TC_76)
+    - Đăng tin tức (15) → Số Tin Tức +1 (TC_77)
+    - Phạm vi ảnh hưởng đã đủ (qa-log #8); ảnh hưởng của Đăng nhập quản trị (09) đã test ở Function và module 09
