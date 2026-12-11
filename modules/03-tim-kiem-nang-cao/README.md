@@ -14,10 +14,10 @@ Người dùng tìm sản phẩm hoa theo nhiều tiêu chí kết hợp – Tê
 
 | Câu hỏi | Nội dung | Nguồn |
 |---|---|---|
-| Who | Người dùng: Khách vãng lai, Thành viên (SRS v3 4.1.3). Quản trị viên: 4.1.3 không liệt kê nhưng ma trận phân quyền cho phép, trang khách coi Quản trị viên là chưa đăng nhập → ❓ · Dev phụ trách: ❓ | SRS v3 4.1.3, ma trận quyền "Tìm kiếm & lọc hoa" · qa-log 02 #30 · qa-log #16, #17 |
+| Who | Người dùng: Khách vãng lai, Thành viên (SRS v3 4.1.3). Quản trị viên: 4.1.3 không liệt kê nhưng ma trận phân quyền cho phép, trang khách coi Quản trị viên là chưa đăng nhập → ❓ · Dev phụ trách: không theo dõi | SRS v3 4.1.3, ma trận quyền "Tìm kiếm & lọc hoa" · qa-log 02 #30 · qa-log #16, #17 |
 | What | Tìm kiếm nâng cao; đầu vào: Tên sản phẩm, Mô tả (ô nhập, tối đa 200, chữ / số / khoảng trắng), Loại hoa (danh sách chọn, mặc định "Tất cả các loài") – nhập 1 hoặc nhiều tiêu chí, trống thì bỏ qua; đầu ra: "Kết quả (n)" + thẻ (ảnh, loại hoa, tên, giá, mô tả cắt 20 ký tự, "Chi tiết", "Thêm vào giỏ") của hoa `trang_thai = 1` thỏa đồng thời các tiêu chí, 10 hoa / trang; không có kết quả → "Kết quả (0)" + FC_37; ký tự không hợp lệ → lỗi dưới ô; trống cả 3 → không tìm; dữ liệu test: hoa tên / mô tả có dấu, chữ hoa, cụm nhiều từ, > 20 ký tự; hoa Ẩn và hoa xóa mềm khớp điều kiện; loại có / không có hoa; ≥ 21 hoa cùng từ khóa | SRS v3 4.1.3 · qa-log 12 #45, #74 · qa-log #1 – #45 |
 | Where | Web; Chrome desktop – https://training-web-flower-sale.vercel.app/tim-kiem-nang-cao; tablet 768px, mobile 375px (DevTools) | docs/test-plan.md |
-| When | Có build test: ❓ · Go-live: ❓ | qa-log #16 |
+| When | Build test / go-live: không theo dõi | qa-log #16 |
 | Why | Bước đầu của luồng mua hàng (tìm → chi tiết → giỏ hàng) → Function, Phân quyền, Ảnh hưởng HIGH · Validation MEDIUM · UI LOW. Lỗi cố ý số 10 không áp cho trang nâng cao (#25, #33) | SRS v3 4.1.3 · docs/test-plan.md |
 | How | Nhập tiêu chí → bấm "Tìm kiếm" (hoặc Enter – ❓ #47 – #49) → so "Kết quả (n)" và danh sách với query, ví dụ: `SELECT ma_hoa, ten_hoa FROM hoa WHERE ten_hoa ILIKE '%<ten>%' AND mo_ta ILIKE '%<mota>%' AND ma_loai = <loai> AND trang_thai = 1 ORDER BY ngay_d DESC, ten_hoa ASC;` (bỏ điều kiện của tiêu chí trống; ILIKE: không phân biệt hoa / thường, phân biệt dấu, khớp cả cụm) | SRS v3 4.1.3 bước 3 · qa-log #10, #19 – #21 · test-design.md |
 
@@ -43,9 +43,9 @@ Người dùng tìm sản phẩm hoa theo nhiều tiêu chí kết hợp – Tê
 | Định dạng giá | `150.000đ` (SRS – Định dạng tiền tệ; qa-log 02 #10) |
 | Không có kết quả | Vẫn hiện "Kết quả (0)"; FC_37 "Không có sản phẩm nào thỏa mãn các tiêu chí đã nhập" **dưới khung tìm kiếm** (SRS v3 4.1.3; #9, #43) |
 
-**Trạng thái Q&A:** 49 câu – 33 ✅ · 4 ⤵ · 12 ❓.
+**Trạng thái Q&A:** 49 câu – 34 ✅ · 4 ⤵ · 11 ❓.
 
-Còn chờ BA/PO ([qa-log.md](qa-log.md) – 49 câu: 33 ✅ · 4 ⤵ · 12 ❓): #12 (Chi tiết / Thêm vào giỏ) · #14 (khối phụ) · #15 (phạm vi ảnh hưởng) · #16 (Dev, ngày) · #17 (Quản trị viên) · #18 (Danh mục đồng bộ) · #36 (`loai` sai trên URL) · #42 (F5 / Back ở trang ≥ 2) · #46 (lỗi cả 2 ô cùng lúc) · #47 – #49 (phím Enter ở Tên sản phẩm / Mô tả / Loại hoa). Test Design / Test Case ghi `[Cần xác nhận BA/PO]` cho các điểm này.
+Còn chờ BA/PO ([qa-log.md](qa-log.md) – 49 câu: 34 ✅ · 4 ⤵ · 11 ❓): #12 (Chi tiết / Thêm vào giỏ) · #14 (khối phụ) · #15 (phạm vi ảnh hưởng) · #17 (Quản trị viên) · #18 (Danh mục đồng bộ) · #36 (`loai` sai trên URL) · #42 (F5 / Back ở trang ≥ 2) · #46 (lỗi cả 2 ô cùng lúc) · #47 – #49 (phím Enter ở Tên sản phẩm / Mô tả / Loại hoa). Test Design ghi `[Cần xác nhận BA/PO]` cho các điểm này; Excel không ghi marker.
 
 ## Tài liệu
 
@@ -81,7 +81,7 @@ Còn chờ BA/PO ([qa-log.md](qa-log.md) – 49 câu: 33 ✅ · 4 ⤵ · 12 ❓)
 
 > 02/12: cập nhật theo bản Excel Online `TestCase_Tim_Kiem_Nang_Cao.xlsx` (28/11), giữ nguyên nội dung: bỏ TC tìm tiêu chí mới khi ở trang 2, 2 TC `' OR '1'='1`, TC Danh mục cột trái; thêm 1 TC "Thêm vào giỏ" trên nhiều thẻ (**trùng ID TC_43**). Trang `/tim-kiem` tách sang [module 16](../16-tim-kiem-san-pham/README.md).
 
-Form checklist (Function): 3 trường đều O → case "chỉ nhập trường R" và "thiếu 1 trường R" không áp dụng. 24 TC có `[Cần xác nhận BA/PO]` (#12, #15 – 11 TC Ảnh hưởng, #17, #36, #42, #46, #47 – #49). Expected so với Query Data (N = số dòng) trên môi trường test, không ghi cứng số lượng / tên hoa; data cần chuẩn bị ghi ở Pre-conditions và sheet `Test Data & Hướng dẫn`. Cột Test Environment để trống. Sai lệch app 27/11 dự kiến Failed khi thực thi: Loại hoa sắp A → Z (#8), nhập `%` ra toàn bộ hoa (#24), không hiện FC_37 / "Kết quả (0)" (#9), giá `880.000 đ` (#11), ô giữ giá trị sau khi tìm (#26).
+Form checklist (Function): 3 trường đều O → case "chỉ nhập trường R" và "thiếu 1 trường R" không áp dụng. Các TC thuộc điểm còn chờ BA/PO (#12, #15 – 11 TC Ảnh hưởng, #17, #36, #42, #46, #47 – #49) không ghi marker trong Excel; phần chưa chốt ghi ở Test Design. Expected so với Query Data (N = số dòng) trên môi trường test, không ghi cứng số lượng / tên hoa; data cần chuẩn bị ghi ở Pre-conditions và sheet `Test Data & Hướng dẫn`. Cột Test Environment để trống. Sai lệch app 27/11 dự kiến Failed khi thực thi: Loại hoa sắp A → Z (#8), nhập `%` ra toàn bộ hoa (#24), không hiện FC_37 / "Kết quả (0)" (#9), giá `880.000 đ` (#11), ô giữ giá trị sau khi tìm (#26).
 
 ## Kết quả thực thi
 

@@ -31,9 +31,9 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
 | 13 | Nút (+)/(−) đã tự tính lại tiền, vậy nút "Cập nhật giỏ hàng" dùng để làm gì? | Cập nhật lại giá khi giá thay đổi mà người dùng không biết (ví dụ khuyến mãi bất chợt) | ✅ |
-| 14 | Sản phẩm đã trong giỏ bị ẩn thì xử lý thế nào? | Ẩn khỏi giỏ hàng, không tính vào tổng tiền | ✅ |
-| 15 | Giá đã đổi nhưng chưa bấm "Cập nhật giỏ hàng" thì giỏ và trang thanh toán dùng giá nào? | – | ❓ |
-| 16 | Sản phẩm bị ẩn rồi hiện lại, hoặc bị Admin xóa, thì giỏ xử lý thế nào? | – | ❓ |
+| 14 | Sản phẩm đã trong giỏ bị ẩn thì xử lý thế nào? | BA/PO (10/12, sửa câu trả lời cũ "ẩn khỏi giỏ"; khớp qa-log 07 #25): **vẫn hiện nhưng làm mờ**, không tính vào tổng tiền; bấm thanh toán → **yêu cầu xóa sản phẩm khỏi giỏ** | ✅ |
+| 15 | Giá đã đổi nhưng chưa bấm "Cập nhật giỏ hàng" thì giỏ và trang thanh toán dùng giá nào? | BA/PO (10/12, theo qa-log 07 #24, #33): hiện popup **"Giá đã được cập nhật"** và dùng **giá mới** | ✅ |
+| 16 | Sản phẩm bị ẩn rồi hiện lại, hoặc bị Admin xóa, thì giỏ xử lý thế nào? | Hiện lại – BA/PO (10/12, theo qa-log 12 #79): sản phẩm dùng lại bình thường trong giỏ (hết làm mờ, tính tiền lại). Bị xóa – BA/PO (10/12, theo qa-log 12 #64, 07 #25): khi thanh toán **yêu cầu xóa sản phẩm khỏi giỏ** | ✅ |
 
 ## 4. Lưu giỏ hàng và đăng nhập
 

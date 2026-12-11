@@ -145,7 +145,7 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
 | 75 | (#74) Sau khi xóa (mềm) hoa duy nhất của một loại, bản ghi hoa vẫn còn trong bảng `hoa` → Xóa loại hoa có bị chặn "loại còn sản phẩm" (FC_29) không? | Hoa đã xóa không tính khi kiểm tra loại còn sản phẩm | ✅ |
-| 76 | (#63, #73, #74, #75) Hoa đã xóa và hoa Ẩn cùng `trang_thai = 0` → hệ thống không phân biệt được: (1) danh sách quản trị hiển thị hoa Ẩn (#73) → hoa vừa xóa còn trong danh sách với trạng thái "Ẩn", hay biến mất (#63)? (2) Xóa loại hoa: hoa Ẩn chưa xóa có được tính là "loại còn sản phẩm" không (#75)? (3) Thống kê: Tổng số hoa có giảm 1 sau khi xóa không (Thêm hoa Ẩn làm Tổng số hoa tăng 1)? Cần giá trị / cột riêng cho "Đã xóa"? (srs-review #65) | – | ❓ |
+| 76 | (#63, #73, #74, #75) Hoa đã xóa và hoa Ẩn cùng `trang_thai = 0` → hệ thống không phân biệt được: (1) danh sách quản trị hiển thị hoa Ẩn (#73) → hoa vừa xóa còn trong danh sách với trạng thái "Ẩn", hay biến mất (#63)? (2) Xóa loại hoa: hoa Ẩn chưa xóa có được tính là "loại còn sản phẩm" không (#75)? (3) Thống kê: Tổng số hoa có giảm 1 sau khi xóa không (Thêm hoa Ẩn làm Tổng số hoa tăng 1)? Cần giá trị / cột riêng cho "Đã xóa"? (srs-review #65) | Ý (3) BA/PO (10/12, qa-log 10 #13): Tổng số hoa **giảm** sau khi xóa. Ý (1), (2): chờ trả lời | ❓ |
 
 ## G. Trả lời BA 25/11 – Thêm và Sửa (áp dụng cho cả 2 chức năng)
 
@@ -157,7 +157,7 @@ BA trả lời 15 câu (đánh số riêng 1 – 15). Câu khớp với câu đ�
 | 78 | (BA 5, #36) Paste vượt 20 ký tự (Tên hoa) / 250 ký tự (Mô tả): tự cắt hay báo lỗi? | Tự động cắt về đúng giới hạn | ✅ |
 | 79 | (BA 13) Có cho sửa hoa đang Ẩn không? | Có, sửa bình thường; đổi Ẩn → Hiển thị thì hoa hiển thị lại trong giỏ hàng và danh sách trang chủ | ✅ |
 | 80 | (BA 14) Đang sửa dở bấm Quay lại: về thẳng `/quan-tri/hoa` hay hỏi xác nhận? | Popup hỏi có muốn thoát hay không (QA hiểu: đồng ý → về danh sách, không lưu; không → ở lại form) | ✅ |
-| 81 | (BA 10) Sửa giá / ẩn hoa: hoa trong giỏ hàng và đơn hàng cũ xử lý thế nào? | Ẩn hoa → ẩn khỏi giỏ hàng, không hiển thị ở danh sách trang chủ (khớp 01 #14, #45). Sửa giá: BA không trả lời → giữ #60 | ✅ |
+| 81 | (BA 10) Sửa giá / ẩn hoa: hoa trong giỏ hàng và đơn hàng cũ xử lý thế nào? | Ẩn hoa → không hiển thị ở danh sách trang chủ (#45); trong giỏ hàng **vẫn hiện nhưng làm mờ**, thanh toán phải xóa khỏi giỏ (BA/PO 10/12, qa-log 01 #14 – thay cho "ẩn khỏi giỏ hàng"). Sửa giá: BA không trả lời → giữ #60 | ✅ |
 | 82 | (BA 1 vs #23, #51) BA: Tải lên có 2 chức năng – dán link ảnh và upload file JPG / PNG; đã chốt: chưa có upload file, nhận mọi link ảnh (cả GIF / WEBP). Upload file: chọn file từ máy hay kéo thả; file khác JPG / PNG, dung lượng tối đa, thông báo lỗi? Link GIF / WEBP còn được chấp nhận không? | – | ❓ |
 | 83 | (BA 2 vs #18, #22, #23) BA: ô URL không kiểm tra định dạng `http(s)://` hay link chết; đã chốt: chuỗi không phải link / link không lấy được ảnh → "Đường dẫn ảnh không hợp lệ", Tải lên kiểm tra đường dẫn. Bỏ thông báo này? Tải lên còn kiểm tra gì? | – | ❓ |
 | 84 | (BA 6 vs #1, #4, #12, #15) BA: cấm hết ký tự đặc biệt, emoji ở `ten_hoa`, `mo_ta`, `hinh_anh`; đã chốt: Tên hoa nhận `. _ ; - , : ( ) / '`, Mô tả nhận ký tự đặc biệt và emoji, link nhận `: / ? & = % # _ - .`. Link ảnh bắt buộc có `:` `/` `.` → `hinh_anh` cấm ký tự đặc biệt là không nhập được link. Danh sách ký tự được phép từng trường? Nhập ký tự cấm: chặn gõ hay báo lỗi (mã, nội dung)? | – | ❓ |

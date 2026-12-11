@@ -48,7 +48,7 @@
       - Giá sản phẩm không đổi → dữ liệu giữ nguyên
       - Giá sản phẩm tăng → cập nhật đơn giá, thành tiền, tổng tiền
       - Giá sản phẩm giảm (khuyến mãi) → cập nhật đơn giá, thành tiền, tổng tiền
-      - Chưa bấm cập nhật → hiển thị giá cũ hay giá mới [Cần xác nhận BA/PO]
+      - Chưa bấm cập nhật, bấm "Thực hiện thanh toán" → popup "Giá đã được cập nhật", dùng giá mới
     - Tiền
       - Tính tổng tiền khi giỏ hàng đang có 1 sản phẩm
       - Tổng tiền khi đang có nhiều sản phẩm
@@ -158,7 +158,7 @@
   - Tổng tiền thanh toán (chỉ đọc) và format theo định dạng VNĐ (150.000đ)
   - Thông báo
     - Không có popup xác nhận khi xoá
-    - Thông báo khi sản phẩm bị loại khỏi giỏ do bị ẩn [Cần xác nhận BA/PO]
+    - Bấm thanh toán khi giỏ có sản phẩm bị ẩn → popup yêu cầu xóa (nội dung không cố định)
   - Layout
     - Header
     - Sidebar trái
@@ -240,13 +240,13 @@
     - Thông tin sản phẩm bị thay đổi sau khi thêm vào giỏ
       - Giá → xem "Cập nhật giỏ hàng"
       - Tên / hình ảnh [Cần xác nhận BA/PO]
-    - Ẩn sản phẩm sau khi thêm vào giỏ → ẩn khỏi giỏ, không tính tiền
-      - Hiện lại sản phẩm → có xuất hiện lại trong giỏ không [Cần xác nhận BA/PO]
-    - Xoá sản phẩm (Admin) sau khi thêm vào giỏ [Cần xác nhận BA/PO]
+    - Ẩn sản phẩm sau khi thêm vào giỏ → vẫn hiện nhưng làm mờ, không tính tiền; bấm thanh toán → yêu cầu xóa
+      - Hiện lại sản phẩm → hết làm mờ, tính tiền lại
+    - Xoá sản phẩm (Admin) sau khi thêm vào giỏ → bấm thanh toán bị chặn, popup yêu cầu xóa sản phẩm khỏi giỏ
     - Sản phẩm trùng → cộng dồn, không tạo dòng mới
       - Giỏ đủ 20 sản phẩm, thêm sản phẩm đã có → vẫn cộng dồn
   - Header / Số lượng sản phẩm trên icon giỏ hàng
   - Thanh toán / Đặt hàng
     - Dữ liệu sang trang thanh toán khớp giỏ hàng
-    - Sản phẩm bị ẩn ngay trước khi thanh toán → không có trong đơn
+    - Sản phẩm bị ẩn ngay trước khi thanh toán → bị chặn, yêu cầu xóa khỏi giỏ
     - Đặt hàng thành công → giỏ hàng trống
