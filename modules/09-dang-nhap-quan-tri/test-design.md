@@ -1,0 +1,100 @@
+# Đăng nhập quản trị
+
+> Nguồn: SRS v3 4.2.1, 4.2.2, ma trận phân quyền, Phụ lục (FC_14, FC_15) · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ.
+> Mỗi node ứng với 1 TC (ID trong ngoặc). 34 câu qa-log đã chốt – không còn node `[Cần xác nhận BA/PO]`.
+
+- Function
+  - Vào màn hình Đăng nhập quản trị
+    - Truy cập URL /quan-tri/dang-nhap → form đăng nhập trống (TC_01)
+    - Bị chuyển từ /quan-tri/hoa → đăng nhập xong về /quan-tri/tong-quan (TC_02)
+  - Đăng nhập quản trị thành công
+    - Đúng Tên đăng nhập + Mật khẩu → cookie admin_token, chuyển /quan-tri/tong-quan (TC_03)
+    - Tên đăng nhập, Mật khẩu có khoảng trắng đầu / cuối → cắt, đăng nhập thành công (TC_04)
+    - Tên đăng nhập 50 ký tự (max) → đăng nhập thành công (TC_05)
+    - Cookie admin_token có thời hạn 30 ngày (TC_06)
+  - Đăng nhập thất bại khi thiếu thông tin
+    - Trống Tên đăng nhập → FC_14 dưới ô Tên đăng nhập (TC_07)
+    - Trống Mật khẩu → FC_14 dưới ô Mật khẩu (TC_08)
+    - Trống cả 2 ô → FC_14 dưới cả 2 ô (TC_09)
+  - Đăng nhập thất bại khi sai thông tin
+    - Sai Mật khẩu → FC_15 trên form, xóa 2 ô (TC_10)
+    - Tên đăng nhập không tồn tại → FC_15 (TC_11)
+    - Sai cả Tên đăng nhập và Mật khẩu → 1 thông báo FC_15 (TC_12)
+    - Tên đăng nhập khác hoa / thường → FC_15 (TC_13)
+    - Mật khẩu khác hoa / thường → FC_15 (TC_14)
+    - Tài khoản Thành viên (bảng khach_hang) → FC_15 (TC_15)
+  - Khóa tài khoản 15 phút khi đăng nhập sai 5 lần
+    - Sai lần 1 – 4 → FC_15 kèm số lần (1/5) … (4/5) (TC_16)
+    - Sai 4 lần (ngưỡng − 1), lần 5 nhập đúng → đăng nhập thành công (TC_17)
+    - Sai 5 lần → bị khóa, nhập đúng vẫn không đăng nhập được (TC_18)
+    - Sau 14 phút (< 15) → vẫn bị khóa (TC_19)
+    - Sau 15 phút → đăng nhập đúng thành công (TC_20)
+    - Sai 3 lần, đăng nhập đúng → bộ đếm về 0 (TC_21)
+    - Đang khóa ở trình duyệt A → trình duyệt B cũng bị khóa (TC_22)
+    - Tên đăng nhập không tồn tại sai 5 lần → khóa (TC_23)
+    - Để trống Mật khẩu được tính vào số lần sai (TC_24)
+  - Đăng xuất quản trị
+    - Bấm "Đăng xuất" → hộp thoại xác nhận (TC_25)
+    - Xác nhận đăng xuất → /quan-tri/dang-nhap (TC_26)
+    - Hủy trên hộp thoại → vẫn đăng nhập (TC_27)
+  - Hết phiên quản trị
+    - admin_token hết hạn → tải trang quản trị bị chuyển về /quan-tri/dang-nhap (TC_28)
+    - Hết phiên khi đang nhập Thêm hoa → bấm Thêm mới → về trang đăng nhập, mất dữ liệu (TC_29)
+- Validation
+  - Kiểm tra ô Tên đăng nhập
+    - Chỉ khoảng trắng → FC_14 dưới ô (TC_30)
+    - 49 ký tự (max − 1) → đăng nhập thành công (TC_31)
+    - Gõ ký tự thứ 51 (max + 1) → bị chặn (TC_32)
+    - Dán chuỗi 51 ký tự → ô không nhận quá 50 (TC_33)
+    - Chuỗi ' OR '1'='1 → không đăng nhập được (FC_15) (TC_34)
+    - Chuỗi <script> → FC_15, script không chạy (TC_35)
+    - Dán Tên đăng nhập đúng → đăng nhập thành công (TC_36)
+  - Kiểm tra ô Mật khẩu
+    - Chỉ khoảng trắng → FC_14 dưới ô (TC_37)
+    - 300 ký tự (không giới hạn độ dài) → FC_15, không có lỗi độ dài (TC_38)
+    - Thêm khoảng trắng ở giữa mật khẩu đúng → FC_15 (chỉ cắt đầu / cuối) (TC_39)
+    - Chuỗi ' OR '1'='1 → không đăng nhập được (FC_15) (TC_40)
+    - Dán Mật khẩu đúng → đăng nhập thành công (TC_41)
+- UI
+  - Giao diện mặc định
+    - Form: nhãn, gợi ý, nút "Đăng nhập" theo SRS (TC_42)
+    - Ô Mật khẩu hiển thị ký tự dạng ẩn (TC_43)
+    - Nút hiện / ẩn mật khẩu: bấm → thấy ký tự; bấm lại → ẩn (TC_44)
+    - FC_14 hiển thị dưới ô để trống (TC_45)
+    - FC_15 hiển thị trên form (TC_46)
+    - Nút "Đăng xuất" nằm ở cuối sidebar (TC_47)
+  - Behavior
+    - Tab / Shift+Tab theo thứ tự bố cục, có viền focus (TC_48)
+    - Enter ở ô Mật khẩu → gửi form (TC_49)
+    - Click nhiều lần "Đăng nhập" → xử lý 1 lần (TC_50)
+    - Hover nút "Đăng nhập", nút hiện / ẩn (TC_51)
+    - Kéo thả bôi đen và thả văn bản vào ô Tên đăng nhập (TC_52)
+    - Cuộn được tới nút Đăng nhập trên màn hình thấp (TC_53)
+    - Esc đóng hộp thoại đăng xuất → vẫn đăng nhập (TC_54)
+    - Back sau khi đăng nhập → không quay lại form (về /quan-tri/tong-quan) (TC_55)
+    - F5 khi đang nhập → trang tải lại, không đăng nhập, không lỗi (TC_56)
+    - Zoom 50% – 200% không vỡ bố cục (TC_57)
+    - Mạng chậm → có trạng thái chờ (TC_58)
+  - Responsive
+    - Tablet 768px: form, thông báo lỗi không vỡ (TC_59)
+    - Mobile 375px: form, thông báo lỗi không vỡ (TC_60)
+- Phân quyền
+  - Truy cập trang quản trị và trang đăng nhập quản trị theo từng tác nhân
+    - Khách vãng lai mở 6 trang /quan-tri/* → chuyển về /quan-tri/dang-nhap (TC_61)
+    - Thành viên mở 6 trang /quan-tri/* → chuyển về /quan-tri/dang-nhap (TC_62)
+    - Thành viên mở trang đăng nhập quản trị → hiện form (TC_63)
+    - Quản trị viên đã đăng nhập mở trang đăng nhập → /quan-tri/tong-quan (TC_64)
+    - Chưa đăng nhập → không hiện menu quản trị, thống kê, tên quản trị viên (TC_65)
+    - Cookie admin_token HttpOnly → JavaScript không đọc được (TC_66)
+    - Khách vãng lai gọi API GET /api/admin/stats → 401 (TC_67)
+    - Thành viên gọi API GET /api/admin/stats → 401 (TC_68)
+- Ảnh hưởng
+  - Chức năng liên quan sau khi đăng nhập / đăng xuất quản trị
+    - Sau đăng nhập vào được 6 trang quản trị (10 – 15) (TC_69)
+    - Sau đăng xuất mở 6 trang quản trị → /quan-tri/dang-nhap (TC_70)
+    - Back sau đăng xuất → không xem lại được trang quản trị (TC_71)
+    - Thành viên đang đăng nhập → đăng nhập quản trị thành công (TC_72)
+    - Đăng nhập quản trị → phiên Thành viên bị đăng xuất (lấy lần đăng nhập cuối) (TC_73)
+    - Quản trị viên mở trang chủ → khung bên phải là ô đăng nhập (coi như chưa đăng nhập) (TC_74)
+    - Quản trị viên mở /dang-nhap, /dang-ky → /quan-tri/tong-quan (TC_75)
+    - Quản trị viên đăng nhập Thành viên ở trang chủ → phiên quản trị bị đăng xuất (TC_76)
