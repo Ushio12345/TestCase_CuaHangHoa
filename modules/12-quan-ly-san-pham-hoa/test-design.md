@@ -389,8 +389,8 @@
     - Giỏ hàng và đơn hàng
       - Giỏ hàng thành viên có hoa vừa sửa giá → đổi giá ngay (qa-log #60)
       - Đơn hàng cũ có hoa vừa sửa giá → giữ gia_ban cũ (qa-log #60)
-      - Hoa trong giỏ bị đổi sang "Ẩn" → ẩn khỏi giỏ, không tính tiền (qa-log 01 #14)
-      - Hoa trong giỏ đang Ẩn đổi sang "Hiển thị" → hiển thị lại trong giỏ (qa-log #79)
+      - Hoa trong giỏ bị đổi sang "Ẩn" → vẫn hiện nhưng làm mờ, không tính tiền (qa-log 01 #14)
+      - Hoa trong giỏ đang Ẩn đổi sang "Hiển thị" → hết làm mờ, tính tiền lại (qa-log #79)
     - Thống kê và Quản lý loại hoa
       - Tổng số hoa không đổi sau khi sửa
       - Chuyển hoa duy nhất của 1 loại sang loại khác → xóa được loại cũ
