@@ -39,7 +39,7 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
 | 15 | Phạm vi chức năng bị ảnh hưởng – QA đề xuất: Quản lý sản phẩm hoa (thêm / sửa tên, mô tả, loại, giá, ảnh / ẩn / hiện / xóa mềm → kết quả tìm kiếm), Quản lý loại hoa (thêm / đổi tên / xóa → danh sách Loại hoa, tìm theo loại), Chi tiết sản phẩm (nút Chi tiết), Giỏ hàng (nút Thêm vào giỏ). Đúng / thiếu? | – | ❓ |
-| 16 | Dev phụ trách chức năng Tìm kiếm nâng cao? Thời điểm có build test và ngày go-live? | – | ❓ |
+| 16 | Dev phụ trách chức năng Tìm kiếm nâng cao? Thời điểm có build test và ngày go-live? | BA/PO (10/12, theo qa-log 05 #1): không theo dõi Dev, ngày build test, go-live | ✅ |
 
 ## Bổ sung (27/11) – SRS v3
 
