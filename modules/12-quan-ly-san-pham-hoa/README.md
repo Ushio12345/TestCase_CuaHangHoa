@@ -11,7 +11,7 @@ Quản trị viên xem danh sách, thêm mới, sửa và xóa sản phẩm hoa.
 | 12.1 Danh sách hoa | Danh sách sản phẩm hoa (`/quan-tri/hoa`) | Không có mục chức năng (chỉ ảnh màn hình) | ✅ Test Design + Test Case (29 TC), chưa thực thi |
 | 12.2 Thêm hoa | Thêm hoa mới (`/quan-tri/hoa/them`) | 4.3.4.1 | 🟡 Test Design + Test Case (159 TC); còn ❓ qa-log #82 – #86 (trả lời BA 25/11 lệch câu đã chốt), #89 – #96 (hình ảnh) |
 | 12.3 Sửa hoa | Sửa sản phẩm hoa (`/quan-tri/hoa/sua/[ma_hoa]`) | 4.3.4.2 | 🟡 Test Design + Test Case (73 TC); còn ❓ qa-log #82 – #88, #89 – #96 (hình ảnh) |
-| 12.4 Xóa hoa | Xóa sản phẩm hoa | 4.3.4.3 | 🟡 Test Design + Test Case (21 TC); còn ❓ qa-log #76 (hoa đã xóa trùng trạng thái Ẩn) |
+| 12.4 Xóa hoa | Xóa sản phẩm hoa | 4.3.4.3 | ✅ Test Design + Test Case (23 TC), chưa thực thi |
 
 - **Tác nhân:** Quản trị viên (Khách vãng lai, Thành viên bị từ chối – lỗi 401)
 - **Chức năng liên quan:** Quản lý loại hoa, Xem trang chủ & lọc hoa, Tìm kiếm, Chi tiết sản phẩm, Giỏ hàng, Thống kê tổng quan
@@ -49,14 +49,14 @@ Quản trị viên xem danh sách, thêm mới, sửa và xóa sản phẩm hoa.
 | Sửa – ngoại lệ | Hoa không tồn tại → "Không tìm thấy sản phẩm" (hoặc 404); hoa bị xóa khi đang sửa → báo lỗi, không tạo bản ghi mới (BA 25/11: lưu bình thường – ❓ #87) |
 | Sửa – hoa Ẩn | Sửa được hoa đang Ẩn; đổi Ẩn → Hiển thị → hiện lại trong giỏ hàng và trang chủ (#79) |
 | Sửa – ảnh hưởng | Giỏ hàng đổi giá ngay; đơn hàng cũ giữ `gia_ban` cũ; nội dung popup thành công: ❓ #88 |
-| Xóa | Nút Xóa trên từng dòng; hộp thoại "Bạn có thực sự muốn xóa sản phẩm này không?" (Đồng ý xóa / Huỷ), Esc / bấm ra ngoài không đóng; thành công → "Đã xoá thành công"; xóa mềm: `trang_thai = 0`, không `DELETE` (hoa đã xóa vs hoa Ẩn: ❓ #76) |
+| Xóa | Nút Xóa trên từng dòng; hộp thoại "Bạn có thực sự muốn xóa sản phẩm này không?" (Đồng ý xóa / Huỷ), Esc / bấm ra ngoài không đóng; thành công → "Đã xoá thành công"; xóa mềm: `isDelete = 1`, không `DELETE`, hoa không còn trong danh sách (hoa Ẩn: `trang_thai = 0`, `isDelete = 0`) (#74, #76) |
 | Xóa – ảnh hưởng | Hoa đã trong đơn hàng vẫn xóa được, hiển thị làm mờ trong đơn; trong giỏ → khi thanh toán yêu cầu xóa khỏi giỏ; `/hoa/[id]` → 404; Xóa loại hoa không tính hoa đã xóa; FC_26 tạm bỏ qua |
 | Danh sách | Thuộc module 12 (SRS chỉ có ảnh màn hình); hiển thị cả hoa Ẩn (cột Trạng thái "Ẩn"); sắp xếp theo thời gian tạo (`ngay_d`), mới nhất lên đầu; 20 hoa / trang; giá dạng "450.000đ" |
 | Danh sách – tìm kiếm, lọc | Tìm theo một phần tên, không phân biệt chữ hoa / thường và có dấu / không dấu; bấm "Áp dụng" hoặc Enter; ô trống → toàn bộ; không có kết quả → danh sách rỗng. Lọc: "Tất cả loại hoa" + các loại trong `loai_hoa`; tìm và lọc áp dụng cùng lúc |
 
-**Trạng thái Q&A:** 96 câu – 80 ✅ · 16 ❓.
+**Trạng thái Q&A:** 96 câu – 81 ✅ · 15 ❓.
 
-Chi tiết câu hỏi và trả lời: [qa-log.md](qa-log.md) (96 câu: 80 ✅ · 16 ❓ – #76 hoa đã xóa và hoa Ẩn cùng `trang_thai = 0`; #82 – #88 trả lời BA 25/11 lệch câu đã chốt; #89 – #96 hình ảnh).
+Chi tiết câu hỏi và trả lời: [qa-log.md](qa-log.md) (96 câu: 81 ✅ · 15 ❓ – #82 – #88 trả lời BA 25/11 lệch câu đã chốt; #89 – #96 hình ảnh).
 
 ## Tài liệu
 
@@ -65,7 +65,7 @@ Chi tiết câu hỏi và trả lời: [qa-log.md](qa-log.md) (96 câu: 80 ✅ �
 | Test Design (mindmap) | [test-design.md](test-design.md) | – |
 | Test Case | Google Sheets: [12.1 Danh sách hoa](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1750116678#gid=1750116678) · [12.2 Thêm hoa](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1250044123#gid=1250044123) · [12.3 Sửa hoa](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1967646398#gid=1967646398) · [12.4 Xóa hoa](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1782277388#gid=1782277388) | [test-cases.xlsx](test-cases.xlsx) |
 
-> Test Design 322 node lá (43 node `[Cần xác nhận BA/PO]`), Test Case 282 TC: Thêm 159 · Sửa 73 · Xóa 21 · Danh sách 29. Excel không ghi `[Cần xác nhận BA/PO]`: 24 TC chưa có Expected chốt được bỏ khỏi file (THEM_51, 159, 162–176 · SUA_36, 74, 76, 77 · XOA_06, 22, 24; ID để trống, thêm lại khi BA/PO trả lời qa-log #76, #82 – #96), phần chi tiết chưa chốt trong các TC còn lại đã gỡ. Ô Test Case xuống dòng theo `1.` / `-` / `+` (không nối bằng `;`). Mọi node lá có ≥ 1 TC (trừ node ghi chú: "R + 1 O trùng", "Mô tả không có giá trị sai", "FC_26 tạm bỏ qua").
+> Test Design 322 node lá (40 node `[Cần xác nhận BA/PO]`), Test Case 284 TC: Thêm 159 · Sửa 73 · Xóa 23 · Danh sách 29. Excel không ghi `[Cần xác nhận BA/PO]`: 21 TC chưa có Expected chốt được bỏ khỏi file (THEM_51, 159, 162–176 · SUA_36, 74, 76, 77; ID để trống, thêm lại khi BA/PO trả lời qa-log #82 – #96; XOA_06, 22 đã thêm lại 11/12, XOA_24 đã test ở module 11), phần chi tiết chưa chốt trong các TC còn lại đã gỡ. Ô Test Case xuống dòng theo `1.` / `-` / `+` (không nối bằng `;`). Mọi node lá có ≥ 1 TC (trừ node ghi chú: "R + 1 O trùng", "Mô tả không có giá trị sai", "FC_26 tạm bỏ qua").
 
 ## Thống kê Test Case
 
@@ -136,17 +136,17 @@ File [test-cases.xlsx](test-cases.xlsx): mỗi chức năng con 1 sheet, ID có 
 
 | Kịch bản chính | Số TC |
 |---|---|
-| FUNCTION – Xóa sản phẩm hoa | 5 |
+| FUNCTION – Xóa sản phẩm hoa | 6 |
 | UI – Giao diện mặc định | 3 |
 | UI – Behavior | 3 |
 | UI – Responsive | 1 |
 | PHÂN QUYỀN – Khách vãng lai và Thành viên bị chặn khi xóa sản phẩm hoa | 2 |
 | ẢNH HƯỞNG – Trang khách hàng và tìm kiếm sau khi xóa hoa | 4 |
 | ẢNH HƯỞNG – Giỏ hàng và đơn hàng sau khi xóa hoa | 2 |
-| ẢNH HƯỞNG – Thống kê và Quản lý loại hoa sau khi xóa hoa | 1 |
-| **Tổng** | **21** (HIGH 14 · MEDIUM 0 · LOW 7) |
+| ẢNH HƯỞNG – Thống kê và Quản lý loại hoa sau khi xóa hoa | 2 |
+| **Tổng** | **23** (HIGH 16 · MEDIUM 0 · LOW 7) |
 
-**Cả module: 282 TC** (HIGH 143 · MEDIUM 64 · LOW 75).
+**Cả module: 284 TC** (HIGH 145 · MEDIUM 64 · LOW 75).
 
 ## Kết quả thực thi
 
@@ -155,7 +155,7 @@ File [test-cases.xlsx](test-cases.xlsx): mỗi chức năng con 1 sheet, ID có 
 | R1 | 12.1 Danh sách hoa | – | – | – | 29 | Chưa thực thi |
 | R1 | 12.2 Thêm hoa | – | – | – | 176 | Chưa thực thi |
 | R1 | 12.3 Sửa hoa | – | – | – | 77 | Chưa thực thi |
-| R1 | 12.4 Xóa hoa | – | – | – | 24 | Chưa thực thi |
+| R1 | 12.4 Xóa hoa | – | – | – | 23 | Chưa thực thi |
 
 ## Bug phát hiện
 

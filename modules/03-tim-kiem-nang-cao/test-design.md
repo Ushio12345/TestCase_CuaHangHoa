@@ -34,7 +34,7 @@
     - Enter khi ô Tên sản phẩm có ký tự không hợp lệ → lỗi dưới ô, không tìm [Cần xác nhận BA/PO] (#44, #47)
   - Trống cả 3 tiêu chí → bấm "Tìm kiếm": không tìm, không hiển thị kết quả, không thông báo (SRS v3 4.1.3 Ghi chú; #2)
   - Kết quả tìm kiếm (SRS v3 4.1.3 B3, B4)
-    - Chỉ hoa `trang_thai = 1`: hoa Ẩn và hoa đã xóa (xóa mềm) khớp tiêu chí không xuất hiện, không tính vào n (qa-log 12 #45, #74)
+    - Chỉ hoa `trang_thai = 1`, `isDelete = 0`: hoa Ẩn và hoa đã xóa (xóa mềm) khớp tiêu chí không xuất hiện, không tính vào n (qa-log 12 #45, #74)
     - "Kết quả (n)": n = tổng số hoa phù hợp, không phải số hoa trên trang (#10)
     - Thứ tự: `ngay_d` mới nhất trước; trùng `ngay_d` → tên A → Z (#10; qa-log 02 #20, #27)
     - Tiêu chí không khớp hoa nào → "Kết quả (0)" + FC_37 "Không có sản phẩm nào thỏa mãn các tiêu chí đã nhập" dưới khung tìm kiếm (#9, #43)
@@ -103,7 +103,7 @@
       - `<script>alert(1)</script>` → lỗi dưới ô, không thực thi script
       - Emoji 🌹 → lỗi dưới ô, không tìm
   - Loại hoa (`loai`)
-    - Chọn loại có nhiều hoa → mọi hoa `trang_thai = 1` của loại đó
+    - Chọn loại có nhiều hoa → mọi hoa `trang_thai = 1`, `isDelete = 0` của loại đó
     - Tham số `loai` trên URL không hợp lệ (#36) [Cần xác nhận BA/PO]
       - Mã không tồn tại (999)
       - `loai=abc`
