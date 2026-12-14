@@ -1,0 +1,226 @@
+# Quản lý loại hoa
+
+> Nguồn: SRS v3 – Thêm / Sửa / Xóa loại hoa, bảng `loai_hoa`, ma trận phân quyền, FC_27 – FC_29, FC_36 · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ.
+> Mỗi node ứng với 1 TC (ID trong ngoặc). 40 câu qa-log đã chốt – không còn node `[Cần xác nhận BA/PO]`.
+> FC_29 hiển thị: "Loại đang có hoa. Không được xoá" (qa-log #33).
+
+- Danh sách loại hoa
+  - Function
+    - Xem danh sách loại hoa
+      - Bấm menu "Quản lý loại hoa" → mở /quan-tri/loai-hoa (DS_01)
+      - Truy cập URL trực tiếp khi đã đăng nhập → hiển thị danh sách (DS_02)
+      - Mỗi thẻ gồm #n, tên loại, ID: #n, nút sửa, nút xóa (DS_03)
+      - Hiển thị đủ mọi bản ghi, sắp theo ma_loai tăng dần (DS_04)
+      - Loại chưa có hoa nào → vẫn hiển thị (DS_05)
+      - 30 loại hoa → hiện tất cả trên 1 trang, không phân trang (DS_06)
+      - Chỉ có 1 loại → hiển thị 1 thẻ (DS_07)
+      - Không có loại nào → dòng báo trống, vẫn có nút thêm (DS_08)
+      - Loại được thêm ở tab khác → F5 thì hiển thị (DS_09)
+  - Validation
+    - Không áp dụng: danh sách không có ô nhập
+  - UI
+    - Giao diện mặc định
+      - Có dữ liệu: tiêu đề, nút "Thêm loại hoa mới", lưới thẻ, form thêm đang đóng (DS_10)
+      - Menu bên trái ghi "Quản lý loại hoa" (DS_11)
+      - Tên loại 100 ký tự → thẻ không tràn, không vỡ lưới (DS_12)
+    - Behavior
+      - Tab / Shift+Tab đi qua nút thêm và nút sửa, xóa theo thứ tự thẻ (DS_13)
+      - Enter / Space trên nút "Thêm loại hoa mới" đang focus → mở form (DS_14)
+      - Hover nút thêm, sửa, xóa → con trỏ tay, có hiệu ứng (DS_15)
+      - Cuộn danh sách dài mượt, không vỡ bố cục (DS_16)
+      - Back / Forward giữa Tổng quan và Loại hoa → trang đúng (DS_17)
+      - Zoom 50% – 200% không vỡ bố cục (DS_18)
+      - Mạng chậm → có trạng thái đang tải (DS_19)
+    - Responsive
+      - Tablet 768px: danh sách không vỡ, không cuộn ngang (DS_20)
+      - Mobile 375px: danh sách xếp 1 cột, không cuộn ngang (DS_21)
+  - Phân quyền
+    - Bảo vệ trang Quản lý loại hoa khỏi người không có quyền quản trị
+      - Khách vãng lai mở URL → không thấy dữ liệu trước khi bị chuyển hướng (DS_22)
+      - Cookie admin_token bị sửa giá trị → về trang đăng nhập (DS_23)
+      - Dùng mã xác thực Thành viên làm admin_token → bị chặn (DS_24)
+    - Đã test ở module 09, không viết lại: Khách vãng lai / Thành viên bị chuyển khỏi /quan-tri/loai-hoa (09 TC_61, TC_62), hết phiên khi tải trang (09 TC_28)
+  - Ảnh hưởng
+    - Không có TC riêng: thay đổi của danh sách đã test ở Thêm / Sửa / Xóa; số loại hoa ở khối Thống kê chi tiết đã test ở module 10 (TC_75, TC_76)
+- Thêm loại hoa mới
+  - Function
+    - Mở và đóng form Thêm loại hoa mới
+      - Bấm "Thêm loại hoa mới" → form hiện ô tên, nút "Lưu", nút "Hủy bỏ" (THEM_01)
+      - Đã nhập tên, bấm "Hủy bỏ" → đóng form, không lưu (THEM_02)
+      - Mở lại form sau khi hủy → ô trống (THEM_03)
+    - Thêm loại hoa mới thành công
+      - Tên hợp lệ chưa tồn tại → lưu, báo thành công, form đóng, loại mới ở cuối (THEM_04)
+      - Tên 1 ký tự (min) → lưu thành công (THEM_05)
+      - Tên 100 ký tự (max) → lưu đủ 100 ký tự (THEM_06)
+      - Thêm xong, F5 → loại mới vẫn còn (THEM_07)
+    - Thêm loại hoa thất bại
+      - Để trống tên → FC_27 dưới ô, không lưu (THEM_08)
+      - Tên trùng loại đã có → FC_28 dưới ô, không lưu, giữ giá trị (THEM_09)
+      - Sau lỗi trùng, sửa thành tên mới → lưu thành công (THEM_10)
+      - Server trả lỗi 500 → FC_28, không lưu, giữ giá trị (THEM_11)
+      - Mất mạng khi bấm Lưu → FC_28, không lưu (THEM_12)
+      - Phiên quản trị hết khi bấm Lưu → về trang đăng nhập, không lưu (THEM_13)
+  - Validation
+    - Kiểm tra ô Tên loại hoa mới
+      - Chỉ khoảng trắng → FC_27 (THEM_14)
+      - Khoảng trắng đầu / cuối → bị cắt khi lưu (THEM_15)
+      - 99 ký tự (max − 1) → lưu thành công (THEM_16)
+      - Gõ ký tự thứ 101 (max + 1) → bị chặn (THEM_17)
+      - Dán chuỗi 101 ký tự → ô chỉ nhận 100 (THEM_18)
+      - Chữ có dấu và số → lưu thành công (THEM_19)
+      - Ký tự đặc biệt được phép . _ ; - , : ( ) / ' → lưu thành công (THEM_20)
+      - Ký tự không được phép @ # $ % → "Tên loại hoa không hợp lệ" (THEM_21)
+      - Emoji → "Tên loại hoa không hợp lệ" (THEM_22)
+      - Thẻ HTML / script → không hợp lệ, script không chạy (THEM_23)
+      - Chuỗi ' OR '1'='1 (có dấu =) → không hợp lệ (THEM_24)
+      - Chuỗi SQL chỉ gồm ký tự được phép → lưu nguyên văn, bảng không bị ảnh hưởng (THEM_25)
+      - Trùng tên khác chữ hoa / thường → FC_28 (THEM_26)
+      - Trùng tên có thêm khoảng trắng đầu / cuối → FC_28 (THEM_27)
+      - Tên chỉ khác dấu → không trùng, lưu thành công (THEM_28)
+      - Dán tên hợp lệ → lưu thành công (THEM_29)
+      - 2 khoảng trắng liên tiếp ở giữa tên → giữ nguyên, không trùng tên có 1 khoảng trắng (THEM_30)
+  - UI
+    - Giao diện mặc định
+      - Nhãn "Tên loại hoa mới *", gợi ý "Nhập tên loại hoa...", nút "Lưu" (THEM_31)
+      - Trạng thái mặc định: ô trống, không lỗi (THEM_32)
+      - Thông báo lỗi nằm ngay dưới ô nhập (THEM_33)
+    - Behavior
+      - Tab / Shift+Tab: ô tên ↔ nút "Lưu" (THEM_34)
+      - Enter trong ô tên → gửi form (THEM_35)
+      - Click nhiều lần "Lưu" → chỉ tạo 1 bản ghi (THEM_36)
+      - Hover nút "Lưu", "Hủy bỏ" → con trỏ tay (THEM_37)
+      - Kéo chuột bôi đen, copy / paste trong ô tên (THEM_38)
+      - F5 khi đang nhập → không lưu (THEM_39)
+      - Back sau khi lưu → không gửi lại form (THEM_40)
+      - Zoom 50% – 200% form không vỡ (THEM_41)
+      - Mạng chậm → có trạng thái chờ khi lưu (THEM_42)
+    - Responsive
+      - Tablet 768px: form thêm không vỡ (THEM_43)
+      - Mobile 375px: form thêm không vỡ (THEM_44)
+  - Phân quyền
+    - Chặn người không có quyền thêm loại hoa
+      - Khách vãng lai gọi trực tiếp hàm addCategory → 401, không tạo bản ghi (THEM_45)
+      - Thành viên gọi trực tiếp hàm addCategory → 401, không tạo bản ghi (THEM_46)
+  - Ảnh hưởng
+    - Chức năng khác sau khi thêm loại hoa
+      - Danh mục trang khách có loại mới ở cuối (THEM_47)
+      - Lọc theo loại mới chưa có hoa → FC_36 (THEM_48)
+      - Tìm kiếm nâng cao: ô Loại hoa có loại mới ở cuối (THEM_49)
+      - Form Thêm hoa: chọn được loại mới và lưu hoa (THEM_50)
+      - Bộ lọc loại ở danh sách hoa quản trị có loại mới (THEM_51)
+    - Đã test ở module 10, không viết lại: Tổng Số Loại Hoa +1 (10 TC_75)
+- Sửa loại hoa
+  - Function
+    - Mở và hủy chế độ sửa
+      - Bấm biểu tượng sửa → thẻ có ô điền sẵn tên cũ, nút "Cập nhật", "Hủy" (SUA_01)
+      - Đổi tên rồi bấm "Hủy" → giữ tên cũ (SUA_02)
+    - Sửa loại hoa thành công
+      - Tên mới hợp lệ → cập nhật, báo thành công, danh sách làm mới, ma_loai không đổi (SUA_03)
+      - Tên 1 ký tự (min) → cập nhật thành công (SUA_04)
+      - Tên 100 ký tự (max) → cập nhật thành công (SUA_05)
+      - Không đổi gì, bấm "Cập nhật" → thành công, không báo trùng (SUA_06)
+      - Chỉ đổi hoa / thường tên của chính nó → thành công (SUA_07)
+      - Sửa xong, F5 → tên mới vẫn còn (SUA_08)
+    - Sửa loại hoa thất bại
+      - Để trống tên → FC_27, giữ tên cũ (SUA_09)
+      - Trùng tên loại khác → FC_28, giữ tên cũ (SUA_10)
+      - Loại đã bị xóa ở tab khác → báo lỗi, không tạo lại (SUA_11)
+      - Phiên quản trị hết khi bấm Cập nhật → về trang đăng nhập, không lưu (SUA_12)
+      - Server trả lỗi 500 khi bấm Cập nhật → thông báo lỗi, giữ tên cũ (SUA_13)
+      - Mất mạng khi bấm Cập nhật → thông báo lỗi, giữ tên cũ (SUA_14)
+  - Validation
+    - Kiểm tra ô tên loại hoa khi sửa
+      - Chỉ khoảng trắng → FC_27, giữ tên cũ (SUA_15)
+      - Khoảng trắng đầu / cuối → bị cắt (SUA_16)
+      - 99 ký tự (max − 1) → thành công (SUA_17)
+      - Gõ ký tự thứ 101 → bị chặn (SUA_18)
+      - Dán 101 ký tự → ô chỉ nhận 100 (SUA_19)
+      - Ký tự đặc biệt được phép → thành công (SUA_20)
+      - Ký tự không được phép → "Tên loại hoa không hợp lệ" (SUA_21)
+      - Emoji → "Tên loại hoa không hợp lệ" (SUA_22)
+      - Thẻ script → không hợp lệ, không chạy (SUA_23)
+      - Trùng loại khác, khác hoa / thường → FC_28 (SUA_24)
+      - Trùng loại khác, thêm khoảng trắng đầu / cuối → FC_28 (SUA_25)
+      - Chỉ khác dấu so với loại khác → thành công (SUA_26)
+  - UI
+    - Giao diện mặc định
+      - Chỉ thẻ được chọn chuyển sang chế độ sửa (SUA_27)
+      - Nút "Cập nhật", "Hủy" đúng tên, nằm trong thẻ (SUA_28)
+    - Behavior
+      - Tab / Shift+Tab: ô nhập → "Cập nhật" → "Hủy" (SUA_29)
+      - Enter trong ô nhập → cập nhật (SUA_30)
+      - Click nhiều lần "Cập nhật" → xử lý 1 lần (SUA_31)
+      - Hover nút "Cập nhật", "Hủy" → con trỏ tay (SUA_32)
+      - F5 khi đang sửa → không lưu (SUA_33)
+      - Zoom 50% – 200% chế độ sửa không vỡ (SUA_34)
+      - Mạng chậm → có trạng thái chờ (SUA_35)
+    - Responsive
+      - Tablet 768px: chế độ sửa không vỡ (SUA_36)
+      - Mobile 375px: chế độ sửa không vỡ (SUA_37)
+  - Phân quyền
+    - Chặn người không có quyền sửa loại hoa
+      - Khách vãng lai gọi trực tiếp hàm updateCategory → 401, tên không đổi (SUA_38)
+      - Thành viên gọi trực tiếp hàm updateCategory → 401, tên không đổi (SUA_39)
+  - Ảnh hưởng
+    - Chức năng khác sau khi đổi tên loại hoa
+      - Danh mục trang khách hiển thị tên mới, giữ vị trí (SUA_40)
+      - Lọc theo loại đã đổi tên vẫn ra đúng hoa (SUA_41)
+      - Trang chi tiết hoa hiển thị tên loại mới (SUA_42)
+      - Tìm kiếm nâng cao: ô Loại hoa và thẻ kết quả dùng tên mới (SUA_43)
+      - Form Sửa hoa: hoa giữ đúng loại với tên mới (SUA_44)
+      - Danh sách và bộ lọc hoa quản trị dùng tên mới (SUA_45)
+- Xóa loại hoa
+  - Function
+    - Hộp thoại xác nhận xóa
+      - Bấm nút xóa → hộp thoại có "Xác nhận xóa" và "Hủy", chưa xóa gì (XOA_01)
+      - Bấm "Hủy" → đóng hộp thoại, không xóa (XOA_02)
+      - Nhấn Esc → hộp thoại không đóng (XOA_03)
+      - Bấm ra ngoài hộp thoại → không đóng (XOA_04)
+    - Xóa sản phẩm không làm mất loại hoa
+      - Xóa hết hoa trong loại → loại vẫn còn, không tự bị xóa (XOA_05)
+    - Xóa loại hoa thành công
+      - Loại chưa có hoa → "Đã xoá thành công", mất khỏi danh sách và CSDL (XOA_06)
+      - Loại chỉ còn hoa đã xóa → xóa được, hoa đó có ma_loai = NULL (XOA_07)
+      - Chuyển hết hoa sang loại khác → xóa được loại (XOA_08)
+      - Xóa loại cuối cùng → danh sách báo trống (XOA_09)
+    - Xóa loại hoa bị chặn hoặc thất bại
+      - Loại có đúng 1 hoa Hiển thị → FC_29 (XOA_10)
+      - Loại có nhiều hoa → FC_29 (XOA_11)
+      - Loại chỉ còn hoa Ẩn → FC_29 (XOA_12)
+      - Loại có cả hoa đã xóa và hoa Hiển thị → FC_29 (XOA_13)
+      - Hoa được thêm vào loại khi hộp thoại đang mở → FC_29 khi xác nhận (XOA_14)
+      - Loại đã bị xóa ở tab khác → báo lỗi, tải lại danh sách (XOA_15)
+      - Phiên quản trị hết khi bấm Xác nhận xóa → về trang đăng nhập, không xóa (XOA_16)
+      - Server trả lỗi 500 khi xác nhận xóa → popup báo lỗi, loại vẫn còn (XOA_17)
+      - Mất mạng khi xác nhận xóa → popup báo lỗi, loại vẫn còn (XOA_18)
+  - Validation
+    - Không áp dụng: xóa không có ô nhập
+  - UI
+    - Giao diện mặc định
+      - Hộp thoại nằm giữa màn hình, nền phía sau bị khóa (XOA_19)
+      - FC_29 hiển thị dạng popup / thông báo, đúng nội dung (XOA_20)
+      - Thông báo thành công "Đã xoá thành công" (XOA_21)
+    - Behavior
+      - Tab / Shift+Tab trong hộp thoại, Enter / Space kích hoạt nút (XOA_22)
+      - Click nhiều lần "Xác nhận xóa" → xử lý 1 lần (XOA_23)
+      - Hover nút trong hộp thoại → con trỏ tay (XOA_24)
+      - F5 khi hộp thoại đang mở → không xóa (XOA_25)
+      - Back sau khi xóa → loại đã xóa không hiện lại (XOA_26)
+      - Zoom 50% – 200% hộp thoại không vỡ (XOA_27)
+      - Mạng chậm → có trạng thái chờ khi xóa (XOA_28)
+    - Responsive
+      - Tablet 768px: hộp thoại xóa hiển thị đủ (XOA_29)
+      - Mobile 375px: hộp thoại xóa hiển thị đủ (XOA_30)
+  - Phân quyền
+    - Chặn người không có quyền xóa loại hoa
+      - Khách vãng lai gọi trực tiếp hàm deleteCategory → 401, loại không bị xóa (XOA_31)
+      - Thành viên gọi trực tiếp hàm deleteCategory → 401, loại không bị xóa (XOA_32)
+  - Ảnh hưởng
+    - Chức năng khác sau khi xóa loại hoa
+      - Danh mục trang khách không còn loại đã xóa (XOA_33)
+      - Mở URL lọc /hoa?loai=<mã đã xóa> → FC_36 (XOA_34)
+      - Tìm kiếm nâng cao: ô Loại hoa không còn loại đã xóa (XOA_35)
+      - Form Thêm hoa và bộ lọc hoa không còn loại đã xóa (XOA_36)
+      - Xóa loại "Hoa Chia Buồn" → nút "Làm lại" ở form hoa chọn loại đầu tiên (XOA_37)
+      - Hoa đã xóa thuộc loại vừa xóa: đơn hàng cũ vẫn hiển thị hoa (XOA_38)
+    - Đã test ở module 10, không viết lại: Tổng Số Loại Hoa −1 (10 TC_76)

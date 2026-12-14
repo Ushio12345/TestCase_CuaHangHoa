@@ -15,7 +15,7 @@ Người dùng tìm sản phẩm hoa theo nhiều tiêu chí kết hợp – Tê
 | Câu hỏi | Nội dung | Nguồn |
 |---|---|---|
 | Who | Người dùng: Khách vãng lai, Thành viên (SRS v3 4.1.3). Quản trị viên: 4.1.3 không liệt kê nhưng ma trận phân quyền cho phép, trang khách coi Quản trị viên là chưa đăng nhập → ❓ · Dev phụ trách: không theo dõi | SRS v3 4.1.3, ma trận quyền "Tìm kiếm & lọc hoa" · qa-log 02 #30 · qa-log #16, #17 |
-| What | Tìm kiếm nâng cao; đầu vào: Tên sản phẩm, Mô tả (ô nhập, tối đa 200, chữ / số / khoảng trắng), Loại hoa (danh sách chọn, mặc định "Tất cả các loài") – nhập 1 hoặc nhiều tiêu chí, trống thì bỏ qua; đầu ra: "Kết quả (n)" + thẻ (ảnh, loại hoa, tên, giá, mô tả cắt 20 ký tự, "Chi tiết", "Thêm vào giỏ") của hoa `trang_thai = 1` thỏa đồng thời các tiêu chí, 10 hoa / trang; không có kết quả → "Kết quả (0)" + FC_37; ký tự không hợp lệ → lỗi dưới ô; trống cả 3 → không tìm; dữ liệu test: hoa tên / mô tả có dấu, chữ hoa, cụm nhiều từ, > 20 ký tự; hoa Ẩn và hoa xóa mềm khớp điều kiện; loại có / không có hoa; ≥ 21 hoa cùng từ khóa | SRS v3 4.1.3 · qa-log 12 #45, #74 · qa-log #1 – #45 |
+| What | Tìm kiếm nâng cao; đầu vào: Tên sản phẩm, Mô tả (ô nhập, tối đa 200, chữ / số / khoảng trắng), Loại hoa (danh sách chọn, mặc định "Tất cả các loài") – nhập 1 hoặc nhiều tiêu chí, trống thì bỏ qua; đầu ra: "Kết quả (n)" + thẻ (ảnh, loại hoa, tên, giá, mô tả cắt 20 ký tự, "Chi tiết", "Thêm vào giỏ") của hoa `trang_thai = 1`, `isDelete = 0` thỏa đồng thời các tiêu chí, 10 hoa / trang; không có kết quả → "Kết quả (0)" + FC_37; ký tự không hợp lệ → lỗi dưới ô; trống cả 3 → không tìm; dữ liệu test: hoa tên / mô tả có dấu, chữ hoa, cụm nhiều từ, > 20 ký tự; hoa Ẩn và hoa xóa mềm khớp điều kiện; loại có / không có hoa; ≥ 21 hoa cùng từ khóa | SRS v3 4.1.3 · qa-log 12 #45, #74 · qa-log #1 – #45 |
 | Where | Web; Chrome desktop – https://training-web-flower-sale.vercel.app/tim-kiem-nang-cao; tablet 768px, mobile 375px (DevTools) | docs/test-plan.md |
 | When | Build test / go-live: không theo dõi | qa-log #16 |
 | Why | Bước đầu của luồng mua hàng (tìm → chi tiết → giỏ hàng) → Function, Phân quyền, Ảnh hưởng HIGH · Validation MEDIUM · UI LOW. Lỗi cố ý số 10 không áp cho trang nâng cao (#25, #33) | SRS v3 4.1.3 · docs/test-plan.md |
@@ -39,7 +39,7 @@ Người dùng tìm sản phẩm hoa theo nhiều tiêu chí kết hợp – Tê
 | Kết quả | "Kết quả (n)", n = **tổng** số hoa phù hợp; thứ tự như `/hoa` mặc định "Mới nhất" (`ngay_d` mới nhất trước, trùng ngày → tên A → Z); không có ô Sắp xếp (SRS v3 4.1.3 B4; #10; qa-log 02 #20, #27) |
 | Thẻ kết quả | Ảnh, loại hoa, tên, giá bán, mô tả, nút "Chi tiết", "Thêm vào giỏ"; tên và mô tả tối đa **20** ký tự rồi "…", không tooltip; ảnh lỗi / trống → alt = tên hoa (SRS v3 4.1.3 B4; #11) |
 | Phân trang | **10** sản phẩm / trang; chỉ hiện khi kết quả **> 10**; dạng `< 1 2 3 >` như `/hoa`; trang 1 nút `<` disable, trang cuối nút `>` disable; URL không có tham số trang; tìm với tiêu chí mới → về trang 1 (#10, #37 – #41) |
-| Hoa trong kết quả | Chỉ `trang_thai = 1`; hoa Ẩn / đã xóa (xóa mềm) không hiện (SRS v3 4.1.3 B3; qa-log 12 #45, #74) |
+| Hoa trong kết quả | Chỉ `trang_thai = 1`, `isDelete = 0`; hoa Ẩn / đã xóa (xóa mềm) không hiện (SRS v3 4.1.3 B3; qa-log 12 #45, #74) |
 | Định dạng giá | `150.000đ` (SRS – Định dạng tiền tệ; qa-log 02 #10) |
 | Không có kết quả | Vẫn hiện "Kết quả (0)"; FC_37 "Không có sản phẩm nào thỏa mãn các tiêu chí đã nhập" **dưới khung tìm kiếm** (SRS v3 4.1.3; #9, #43) |
 

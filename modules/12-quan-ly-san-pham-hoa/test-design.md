@@ -281,7 +281,7 @@
       - Trang chi tiết hiển thị đúng thông tin hoa mới
       - Thêm hoa mới vào giỏ → giá đúng
     - Quản lý loại hoa
-      - Xóa loại hoa vừa được gán cho hoa mới → chặn, FC_29
+      - Xóa loại hoa vừa được gán cho hoa mới → chặn, "Loại đang có hoa. Không được xoá" (FC_29, qa-log 11 #33)
     - Thống kê tổng quan
       - Thêm hoa "Hiển thị" → Tổng số hoa tăng 1
       - Thêm hoa "Ẩn" → Tổng số hoa tăng 1
@@ -397,12 +397,12 @@
 - Xóa sản phẩm hoa
   - Function
     - Bấm Xóa tại dòng hoa → hộp thoại "Bạn có thực sự muốn xóa sản phẩm này không?", nút "Đồng ý xóa" / "Huỷ"
-    - Chọn "Đồng ý xóa" → thông báo "Đã xoá thành công"; CSDL: xóa mềm, trang_thai = 0 (qa-log #74)
-      - Hoa đã xóa còn hay không còn trong danh sách quản trị [Cần xác nhận BA/PO] (qa-log #76)
+    - Chọn "Đồng ý xóa" → thông báo "Đã xoá thành công"; CSDL: xóa mềm, isDelete = 1, trang_thai không đổi (qa-log #74)
+      - Hoa đã xóa không còn trong danh sách quản trị (qa-log #76)
     - Chọn "Huỷ" → đóng hộp thoại, hoa vẫn còn
     - Esc / bấm ra ngoài hộp thoại → hộp thoại không đóng
     - Hoa đã có trong đơn hàng → vẫn xóa được, ct_don_dat_hang giữ nguyên (qa-log #64, #74)
-    - Xóa hoa duy nhất ở trang 2 (21 hoa, 20 hoa / trang – qa-log #72) → ở lại trang đó, hiển thị trống hoặc gợi ý thêm hoa (qa-log #63) [Cần xác nhận BA/PO] (qa-log #76)
+    - Xóa hoa duy nhất ở trang 2 (21 hoa, 20 hoa / trang – qa-log #72) → ở lại trang đó, hiển thị trống hoặc gợi ý thêm hoa (qa-log #63, #76)
     - FC_26 "Không thể xóa sản phẩm này": tạm bỏ qua (qa-log #65)
   - UI
     - Giao diện mặc định
@@ -428,6 +428,6 @@
       - Giỏ thành viên có hoa đã xóa, bấm thanh toán → thông báo yêu cầu xóa sản phẩm khỏi giỏ (qa-log #64, #66)
       - Quản lý đơn hàng: đơn có hoa đã xóa → hoa vẫn hiển thị nhưng làm mờ (qa-log #64, #74)
     - Thống kê và Quản lý loại hoa
-      - Tổng số hoa giảm 1 [Cần xác nhận BA/PO] (qa-log #76)
+      - Tổng số hoa giảm 1 (qa-log #76, qa-log 10 #13)
       - Xóa hoa duy nhất của 1 loại → xóa được loại đó (qa-log #75)
-      - Loại chỉ còn hoa Ẩn (chưa xóa) → chặn, FC_29 [Cần xác nhận BA/PO] (qa-log #76)
+      - Loại chỉ còn hoa Ẩn (chưa xóa) → chặn, "Loại đang có hoa. Không được xoá" (qa-log 11 #31, #33; TC ở module 11)

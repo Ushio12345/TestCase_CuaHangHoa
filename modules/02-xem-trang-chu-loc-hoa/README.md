@@ -4,7 +4,7 @@
 
 ## Mô tả chức năng
 
-Người dùng xem trang chủ và danh sách hoa theo loại hoa: chọn một loại ở thanh Danh mục bên trái, hệ thống hiển thị lưới các hoa đang hiển thị (`trang_thai = 1`) thuộc loại đó, kèm giá định dạng tiền Việt Nam. (SRS – Xem trang chủ và lọc hoa)
+Người dùng xem trang chủ và danh sách hoa theo loại hoa: chọn một loại ở thanh Danh mục bên trái, hệ thống hiển thị lưới các hoa đang hiển thị (`trang_thai = 1`, `isDelete = 0`) thuộc loại đó, kèm giá định dạng tiền Việt Nam. (SRS – Xem trang chủ và lọc hoa)
 
 | Sheet | Chức năng con | URL | Trạng thái |
 |---|---|---|---|
@@ -18,7 +18,7 @@ Người dùng xem trang chủ và danh sách hoa theo loại hoa: chọn một 
 
 | Quy tắc | Giá trị |
 |---|---|
-| Hoa được hiển thị | Chỉ `trang_thai = 1`; hoa Ẩn / đã xóa (xóa mềm) không hiện (SRS bước 3; qa-log 12 #45, #74) |
+| Hoa được hiển thị | Chỉ `trang_thai = 1`, `isDelete = 0`; hoa Ẩn / đã xóa (xóa mềm) không hiện (SRS bước 3; qa-log 12 #45, #74) |
 | Loại hoa chưa có sản phẩm | FC_36 "Chưa có sản phẩm nào thuộc loại này" |
 | Định dạng giá | `150.000đ` (SRS – Định dạng tiền tệ) |
 | Phân trang `/hoa` | 8 sản phẩm / trang; URL có tham số trang; dạng `< 1 2 3 >`, trang 1 nút `<` disable, trang cuối nút `>` disable; 1 trang → hiện "1" (#4, #24, #29). Lỗi cố ý số 2: nút 1, 2, 3, Tiếp là phần tử tĩnh |

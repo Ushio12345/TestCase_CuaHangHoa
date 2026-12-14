@@ -6,7 +6,7 @@
     - Thiết Kế Mới Nhất (qa-log #2, #17)
       - Có ≥ 5 hoa đang hiển thị → hiển thị đúng 4 hoa có `ngay_d` mới nhất, mới nhất trước
       - Hai hoa trùng `ngay_d` → sắp theo tên A → Z (qa-log #27)
-      - Hoa Ẩn / đã xóa (`trang_thai = 0`) có `ngay_d` mới nhất → không xuất hiện, lấy hoa hiển thị kế tiếp (qa-log 12 #45, #74)
+      - Hoa Ẩn (`trang_thai = 0`) / đã xóa (`isDelete = 1`) có `ngay_d` mới nhất → không xuất hiện, lấy hoa hiển thị kế tiếp (qa-log 12 #45, #74)
       - Bấm "Xem toàn bộ sưu tập" → chuyển sang `/hoa`
       - Bấm ảnh / tên thẻ hoa → `/hoa/[ma_hoa]` của hoa đó (qa-log #6)
       - Bấm "Thêm vào giỏ" trên thẻ → badge giỏ hàng cập nhật (qa-log #6)
@@ -56,12 +56,12 @@
 - Danh sách & lọc hoa (`/hoa`, `/hoa?loai=N`)
   - Function
     - Xem tất cả (`/hoa`, "Tất cả các loại hoa")
-      - Hiển thị mọi hoa `trang_thai = 1`, kể cả hoa có `ma_loai` NULL (qa-log #13)
+      - Hiển thị mọi hoa `trang_thai = 1`, `isDelete = 0`, kể cả hoa có `ma_loai` NULL (qa-log #13)
       - Hoa Ẩn / đã xóa không xuất hiện (SRS bước 3, qa-log 12 #45, #74)
       - Dòng đếm "N sản phẩm tinh hoa được tìm thấy": N = tổng số hoa hiển thị (qa-log #8)
       - Không có hoa nào đang hiển thị → FC_36 "Chưa có sản phẩm nào thuộc loại này" (qa-log #23)
     - Lọc theo loại (SRS bước 2 – 4)
-      - Chọn loại có hoa → chỉ hiển thị hoa thuộc loại đó, `trang_thai = 1`; URL `/hoa?loai=N`; loại được tô sáng (qa-log #22)
+      - Chọn loại có hoa → chỉ hiển thị hoa thuộc loại đó, `trang_thai = 1`, `isDelete = 0`; URL `/hoa?loai=N`; loại được tô sáng (qa-log #22)
       - Loại có cả hoa Hiển thị và hoa Ẩn → chỉ hiển thị hoa Hiển thị, N không tính hoa Ẩn
       - Loại có 1 hoa → hiển thị 1 thẻ, N = 1
       - Loại chưa có hoa → FC_36 thay lưới, ẩn dòng đếm, ẩn phân trang, vẫn hiện ô Sắp xếp (qa-log #9, #11)
