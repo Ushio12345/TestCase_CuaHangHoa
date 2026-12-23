@@ -1,0 +1,289 @@
+# Quản lý thành viên
+
+> Nguồn: SRS v3 – Quản lý thành viên (Xóa thành viên khách hàng, ảnh "Trang quản lý thành viên"), bảng `khach_hang`, bảng sự kiện, ma trận phân quyền, FC_34, BR-04 · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ.
+> Mỗi node có ID ứng với 1 TC trong [test-cases.xlsx](test-cases.xlsx). Không còn node `[Cần xác nhận BA/PO]`.
+> TC trùng với module khác vẫn được viết (Notes ghi "Trùng <module> TC_xx").
+> Checklist form và checklist trường ảnh: không áp dụng (không có form Thêm / Sửa, không có ảnh). Ô tìm kiếm test ở Validation của 14.2.
+> Lỗi cố ý: không lỗi nào chạm trực tiếp. Số 7 không liệt kê `deleteMember` → test theo qa-log #49 (401). Số 10 (SQL injection) thuộc `/api/products`, ô tìm thành viên vẫn test cùng dạng chuỗi.
+
+- Danh sách thành viên
+  - Function
+    - Mở trang Quản lý thành viên
+      - Bấm menu "Quản lý thành viên" → mở /quan-tri/thanh-vien (DS_01)
+      - Truy cập URL trực tiếp khi đã đăng nhập → hiển thị danh sách (DS_02)
+    - Thông tin hiển thị của từng thành viên
+      - Bảng gồm 4 cột STT, Tên khách hàng, Tên đăng nhập, Thao tác (DS_03)
+      - Danh sách không hiển thị SĐT, email, địa chỉ, mật khẩu (DS_04)
+      - Tên khách hàng hiển thị ho_kh ten_kh (DS_05)
+      - Dưới tên hiển thị "MÃ KH: ma_kh" (DS_06)
+      - Tên đăng nhập hiển thị đúng chữ hoa / thường như đã lưu (DS_07)
+      - Mọi dòng đều có nút "XEM" và "Xóa", kể cả thành viên có đơn (DS_08)
+    - Số lượng, thứ tự và phân trang danh sách
+      - 0 thành viên → một dòng báo trống (DS_09)
+      - 1 thành viên → hiển thị 1 dòng, STT = 1 (DS_10)
+      - Sắp xếp theo ma_kh tăng dần (DS_11)
+      - Mã KH không liên tục → STT vẫn liên tục 1, 2, 3 (DS_12)
+      - 19 thành viên (max − 1) → 1 trang, ẩn thanh phân trang (DS_13)
+      - 20 thành viên (max) → 1 trang 20 dòng, ẩn thanh phân trang (DS_14)
+      - 21 thành viên (max + 1) → trang 1: 20 dòng, trang 2: 1 dòng (DS_15)
+      - STT ở trang 2 bắt đầu từ 21 (DS_16)
+      - Bấm nút trang cuối → hiển thị trang cuối (DS_17)
+      - Bấm ">" ở trang 1 → trang 2 (DS_18)
+      - Bấm "<" ở trang 2 → trang 1 (DS_19)
+      - Trang 1 → nút "<" disable, nút ">" bật (DS_20)
+      - Trang cuối → nút ">" disable, nút "<" bật (DS_21)
+      - Trang giữa → nút "<" và ">" đều bật (DS_22)
+      - 60 thành viên = 3 trang → < 1 2 3 >, không có "..." (DS_23)
+      - 101 thành viên = 6 trang → < 1 2 3 ... 6 > (DS_24)
+    - Nhãn số khách hàng
+      - Nhãn "n KHÁCH HÀNG" = tổng số thành viên trong CSDL, không phải số dòng của trang (DS_25)
+      - 0 thành viên → "0 KHÁCH HÀNG" (DS_26)
+    - Cập nhật và tải danh sách
+      - F5 → danh sách khớp CSDL (DS_27)
+      - Có đăng ký mới khi trang đang mở → không tự hiện, F5 mới hiện (DS_28)
+      - Thành viên bị xóa ở tab khác → tab đang mở vẫn còn dòng đến khi tải lại (DS_29)
+      - Server trả lỗi 500 khi tải danh sách → thông báo lỗi (DS_30)
+  - Validation
+    - Không áp dụng: danh sách không có ô nhập; ô tìm kiếm test ở 14.2
+  - UI
+    - Giao diện mặc định
+      - Tiêu đề trang "Quản lý thành viên" theo SRS (DS_31)
+      - Menu bên trái ghi "Quản lý thành viên" (DS_32)
+      - Họ tên dài 100 ký tự → 1 dòng, cắt "..." (DS_33)
+      - Tên đăng nhập 30 ký tự → không vỡ bảng (DS_34)
+    - Behavior
+      - Tab / Shift+Tab đi đúng thứ tự, có viền focus (DS_35)
+      - Hover nút, số trang → con trỏ tay, có hiệu ứng (DS_36)
+      - Hover nút "<" đang disable → không có hiệu ứng (DS_37)
+      - Click nhiều lần số trang 2 → chuyển 1 lần (DS_38)
+      - Kéo chọn văn bản trong bảng → sao chép được (DS_39)
+      - Cuộn trang 20 dòng mượt, không vỡ bố cục (DS_40)
+      - Back / Forward giữa Tổng quan và Quản lý thành viên (DS_41)
+      - Mở trang ở tab mới → hiển thị đúng (DS_42)
+      - Zoom 50% – 200% không vỡ bố cục (DS_43)
+      - Mạng chậm → có trạng thái đang tải (DS_44)
+    - Responsive
+      - Tablet 768px: bảng không vỡ (DS_45)
+      - Mobile 375px: bảng không vỡ (DS_46)
+  - Phân quyền
+    - Bảo vệ trang Quản lý thành viên khỏi người không có quyền quản trị
+      - Khách vãng lai mở URL → /quan-tri/dang-nhap (DS_47)
+      - Thành viên mở URL → /quan-tri/dang-nhap (DS_48)
+      - Khách vãng lai mở URL → dữ liệu thành viên không lộ trong phản hồi (DS_49)
+      - admin_token hết hạn, F5 → /quan-tri/dang-nhap (DS_50)
+      - Cookie admin_token bị sửa → về trang đăng nhập (DS_51)
+      - Dùng mã xác thực Thành viên làm admin_token → bị chặn (DS_52)
+      - Đăng xuất quản trị rồi mở URL → /quan-tri/dang-nhap (DS_53)
+  - Ảnh hưởng
+    - Dữ liệu từ chức năng khác hiển thị đúng trong danh sách
+      - Đăng ký (05): thành viên mới hiện ở cuối danh sách, đúng họ tên, tên đăng nhập (DS_54)
+      - Thông tin cá nhân (08): đổi họ tên → danh sách hiện họ tên mới (DS_55)
+      - Thống kê (10): nhãn số khách hàng = "Tổng số khách hàng" ở Tổng quan (DS_56)
+      - Thống kê (10): 2 khách hàng mới = 2 thành viên có mã KH lớn nhất trong danh sách (DS_57)
+- Tìm kiếm thành viên
+  - Function
+    - Tìm thấy thành viên theo tên đăng nhập
+      - Nhập đúng toàn bộ tên đăng nhập → 1 kết quả (TIM_01)
+      - Nhập phần đầu của tên đăng nhập → ra mọi thành viên khớp (TIM_02)
+      - Nhập phần giữa của tên đăng nhập (TIM_03)
+      - Nhập phần cuối của tên đăng nhập (TIM_04)
+      - Nhiều kết quả → sắp xếp theo ma_kh tăng dần, STT từ 1 (TIM_05)
+      - Nhãn số khách hàng = số kết quả (TIM_06)
+      - Nhấn Enter trong ô → tìm như bấm "TÌM" (TIM_07)
+    - Chỉ tìm theo tên đăng nhập
+      - Nhập họ tên → không ra kết quả (TIM_08)
+      - Nhập email → không ra kết quả (TIM_09)
+    - Không có kết quả và ô trống
+      - Từ khóa không khớp → một dòng báo không tìm thấy (TIM_10)
+      - Ô trống + "TÌM" → toàn bộ danh sách (TIM_11)
+      - Tìm lần 2 với từ khóa khác → thay kết quả cũ (TIM_12)
+      - Đang có kết quả, xóa từ khóa rồi bấm "TÌM" → toàn bộ danh sách (TIM_13)
+    - Giữ từ khóa và phân trang kết quả
+      - Sau khi tìm, ô giữ từ khóa (TIM_14)
+      - F5 sau khi tìm → toàn bộ danh sách (TIM_15)
+      - Đang ở trang 2 rồi tìm → kết quả về trang 1 (TIM_16)
+      - 20 kết quả (max) → 1 trang, ẩn thanh phân trang (TIM_17)
+      - 21 kết quả (max + 1) → trang 2 vẫn giữ từ khóa và kết quả lọc (TIM_18)
+    - Tìm kiếm thất bại
+      - Server trả lỗi 500 khi tìm → thông báo lỗi, giữ từ khóa (TIM_19)
+      - Mất mạng khi tìm → thông báo lỗi, giữ từ khóa (TIM_20)
+  - Validation
+    - Ô Tên đăng nhập: chữ hoa / thường, có dấu / không dấu
+      - Toàn chữ thường → vẫn ra kết quả (TIM_21)
+      - Toàn chữ hoa → vẫn ra kết quả (TIM_22)
+      - Không dấu → ra tên đăng nhập có dấu (TIM_23)
+      - Có dấu → ra tên đăng nhập có dấu (TIM_24)
+    - Ô Tên đăng nhập: khoảng trắng
+      - Khoảng trắng đầu / cuối → tự cắt rồi tìm (TIM_25)
+      - Khoảng trắng ở giữa → không tự bỏ, không khớp (TIM_26)
+      - Chỉ khoảng trắng → như để trống, hiện toàn bộ (TIM_27)
+    - Ô Tên đăng nhập: độ dài
+      - 1 ký tự (min) → tìm bình thường (TIM_28)
+      - 49 ký tự (max − 1) → nhập và tìm được (TIM_29)
+      - 50 ký tự (max) → nhập và tìm được (TIM_30)
+      - 51 ký tự (max + 1) → không gõ được ký tự thứ 51 (TIM_31)
+      - Dán 60 ký tự → ô không quá 50 ký tự (TIM_32)
+    - Ô Tên đăng nhập: ký tự đặc biệt
+      - "%" → tìm như ký tự thường, không ra toàn bộ (TIM_33)
+      - "_" → tìm như ký tự thường, không ra toàn bộ (TIM_34)
+      - "'" → không gây lỗi (TIM_35)
+      - ' OR '1'='1 → không ra toàn bộ danh sách (TIM_36)
+      - `<script>` → không thực thi (TIM_37)
+      - Emoji → không gây lỗi (TIM_38)
+  - UI
+    - Giao diện mặc định
+      - Ô tìm kiếm trống, có gợi ý "Nhập tên đăng nhập" và nút "TÌM" (TIM_39)
+      - Dòng báo không tìm thấy đọc được, không vỡ bảng (TIM_40)
+      - Từ khóa 50 ký tự → ô không vỡ, không đè nút "TÌM" (TIM_41)
+    - Behavior
+      - Tab từ ô tìm kiếm đến nút "TÌM", Enter / Space → tìm (TIM_42)
+      - Spam nút "TÌM" → kết quả đúng, không trùng dòng (TIM_43)
+      - Hover nút "TÌM" → con trỏ tay (TIM_44)
+      - Copy / paste vào ô tìm kiếm (TIM_45)
+      - F5 khi đang gõ dở → ô trống, toàn bộ danh sách (TIM_46)
+      - Mạng chậm → có trạng thái đang tải khi tìm (TIM_47)
+      - Zoom 50% – 200% khu vực tìm kiếm không vỡ (TIM_48)
+    - Responsive
+      - Tablet 768px: ô tìm kiếm và nút "TÌM" hiển thị đủ (TIM_49)
+      - Mobile 375px: ô tìm kiếm và nút "TÌM" hiển thị đủ (TIM_50)
+  - Phân quyền
+    - Chặn người không có quyền tìm thành viên
+      - Khách vãng lai gọi trực tiếp request tìm kiếm → không nhận dữ liệu thành viên (TIM_51)
+      - Thành viên gọi trực tiếp request tìm kiếm → không nhận dữ liệu thành viên khác (TIM_52)
+  - Ảnh hưởng
+    - Tìm kiếm sau thay đổi ở chức năng khác
+      - Đăng ký (05): tìm ra thành viên vừa đăng ký (TIM_53)
+      - Xóa (14.4): không tìm ra thành viên vừa xóa (TIM_54)
+- Xem chi tiết thành viên
+  - Function
+    - Mở trang chi tiết thành viên
+      - Bấm "XEM" → mở trang chi tiết của thành viên đó (XEM_01)
+      - Xem 2 thành viên khác nhau → mỗi trang đúng người (XEM_02)
+      - Bấm "XEM" từ kết quả tìm kiếm → đúng thành viên (XEM_03)
+      - Bấm "XEM" ở trang 2 của danh sách → đúng thành viên (XEM_04)
+      - Bấm "Trở về" → về trang Quản lý thành viên (XEM_05)
+    - Thông tin hiển thị trên trang chi tiết
+      - Đủ 8 thông tin, khớp CSDL (XEM_06)
+      - gioi_tinh = 0 → "Nữ" (XEM_07)
+      - Không hiển thị mật khẩu, kể cả chuỗi Bcrypt (XEM_08)
+      - Phản hồi từ máy chủ không có mat_khau (XEM_09)
+      - Không hiển thị lịch sử đơn hàng (XEM_10)
+      - Chỉ xem, không có nút sửa / khóa, không có ô nhập (XEM_11)
+    - Mở trang chi tiết thất bại
+      - Mã thành viên không tồn tại → trang 404 (XEM_12)
+      - Mã thành viên không phải số → trang 404 (XEM_13)
+      - Thành viên bị xóa ở tab khác rồi bấm "XEM" → trang 404 (XEM_14)
+      - Server trả lỗi 500 khi mở chi tiết → thông báo lỗi (XEM_15)
+  - Validation
+    - Không áp dụng: trang chi tiết chỉ xem, không có ô nhập; mã trên URL test ở Function
+  - UI
+    - Giao diện mặc định
+      - Địa chỉ 200 ký tự → hiển thị đủ, không vỡ (XEM_16)
+      - Họ 50, tên 50 ký tự → hiển thị đủ, không vỡ (XEM_17)
+      - Nhãn và giá trị thẳng hàng, có nút "Trở về" (XEM_18)
+    - Behavior
+      - Tab đến nút "XEM", Enter → mở chi tiết (XEM_19)
+      - Click nhiều lần "XEM" → mở 1 lần (XEM_20)
+      - Hover nút "Trở về" → con trỏ tay (XEM_21)
+      - Back trình duyệt → về danh sách thành viên (XEM_22)
+      - F5 trên trang chi tiết → vẫn hiển thị đúng thành viên (XEM_23)
+      - Mở chi tiết ở tab mới → hiển thị đúng (XEM_24)
+      - Kéo chọn email, SĐT → sao chép được (XEM_25)
+      - Zoom 50% – 200% trang chi tiết không vỡ (XEM_26)
+      - Mạng chậm → có trạng thái đang tải (XEM_27)
+    - Responsive
+      - Tablet 768px: thông tin hiển thị đủ (XEM_28)
+      - Mobile 375px: thông tin hiển thị đủ (XEM_29)
+  - Phân quyền
+    - Bảo vệ thông tin cá nhân của thành viên
+      - Khách vãng lai mở URL chi tiết → /quan-tri/dang-nhap (XEM_30)
+      - Thành viên mở URL chi tiết của người khác → /quan-tri/dang-nhap (XEM_31)
+      - Thành viên mở URL chi tiết của chính mình → /quan-tri/dang-nhap (XEM_32)
+      - Phiên quản trị hết hạn, F5 trang chi tiết → /quan-tri/dang-nhap (XEM_33)
+      - Khách vãng lai gọi trực tiếp request chi tiết → không nhận dữ liệu (XEM_34)
+      - Thành viên gọi trực tiếp request chi tiết của người khác → không nhận dữ liệu (XEM_35)
+  - Ảnh hưởng
+    - Chi tiết thành viên sau thay đổi ở chức năng khác
+      - Đăng ký (05): chi tiết đúng toàn bộ thông tin đã đăng ký (XEM_36)
+      - Thông tin cá nhân (08): thành viên cập nhật → chi tiết hiện dữ liệu mới (XEM_37)
+- Xóa thành viên khách hàng
+  - Function
+    - Hộp thoại xác nhận xóa
+      - Bấm "Xóa" thành viên chưa có đơn → hộp thoại xác nhận, chưa xóa (XOA_01)
+      - Bấm "Đóng" → đóng hộp thoại, thành viên còn (XOA_02)
+      - Nhấn Esc → đóng hộp thoại, thành viên còn (XOA_03)
+      - Bấm ra ngoài → đóng hộp thoại, thành viên còn (XOA_04)
+    - Xóa thành công thành viên chưa có đơn hàng
+      - 0 đơn → "Đã xoá thành công", dòng mất ngay, bản ghi bị xóa khỏi CSDL (XOA_05)
+      - Xóa xong, F5 → thành viên không xuất hiện lại (XOA_06)
+      - STT đánh lại liên tục sau khi xóa dòng giữa (XOA_07)
+      - Nhãn số khách hàng giảm 1 sau khi xóa (XOA_08)
+      - Xóa 1 thành viên không ảnh hưởng thành viên khác (XOA_09)
+      - Thành viên đã xóa hết đơn (count = 0) → xóa được (XOA_10)
+      - Xóa thành viên duy nhất → một dòng báo trống (XOA_11)
+      - 21 thành viên, xóa 1 ở trang 1 → còn 20, ẩn thanh phân trang (XOA_12)
+      - Xóa thành viên duy nhất ở trang cuối → ở lại trang đó, hiện trống (XOA_13)
+      - Xóa khi đang tìm → giữ từ khóa, kết quả bớt 1 dòng (XOA_14)
+    - Chặn xóa thành viên đã có lịch sử đặt hàng
+      - 1 đơn chưa giao → popup FC_34 ngay, không hiện hộp thoại (XOA_15)
+      - 1 đơn đã giao → popup FC_34 (XOA_16)
+      - 3 đơn gồm cả 2 trạng thái → popup FC_34 (XOA_17)
+      - Xóa 1 trong 2 đơn, còn 1 đơn → vẫn FC_34 (XOA_18)
+      - Đóng popup FC_34 → ở lại danh sách, thành viên còn (XOA_19)
+    - Xóa thành viên thất bại
+      - Đã bị xóa ở tab khác → báo lỗi, tải lại danh sách (XOA_20)
+      - Thành viên đặt hàng khi hộp thoại đang mở → chặn FC_34 (XOA_21)
+      - Server trả lỗi 500 → popup báo lỗi, thành viên còn (XOA_22)
+      - Mất mạng khi xóa → popup báo lỗi, thành viên còn (XOA_23)
+      - Phiên quản trị hết khi xác nhận xóa → về trang đăng nhập, không xóa (XOA_24)
+  - Validation
+    - Kiểm tra tham số khi gọi trực tiếp deleteMember
+      - Thành viên có đơn → máy chủ chặn FC_34 (XOA_25)
+      - ma_kh không tồn tại → báo lỗi, không xóa gì (XOA_26)
+      - ma_kh là chữ → báo lỗi, không xóa gì (XOA_27)
+      - ma_kh = 0 / -1 → báo lỗi, không xóa gì (XOA_28)
+      - ma_kh trống → báo lỗi, không xóa gì (XOA_29)
+      - ma_kh chứa câu lệnh SQL → báo lỗi, không xóa gì (XOA_30)
+  - UI
+    - Giao diện mặc định
+      - Nút xóa có chữ "Xóa" theo SRS (XOA_31)
+      - Hộp thoại xác nhận: giữa màn hình, đọc được, đủ 2 nút (XOA_32)
+      - Popup FC_34 đúng nội dung, giữa màn hình (XOA_33)
+      - Thông báo "Đã xoá thành công" đúng nội dung (XOA_34)
+    - Behavior
+      - Tab đến nút "Xóa", Enter → mở hộp thoại (XOA_35)
+      - Tab trong hộp thoại, Enter / Space trên nút đang focus → thực hiện (XOA_36)
+      - Double click "Xóa" → chỉ 1 hộp thoại (XOA_37)
+      - Spam "Xác nhận xóa" → xóa 1 lần, 1 thông báo (XOA_38)
+      - Spam "Xóa" thành viên có đơn → chỉ 1 popup FC_34 (XOA_39)
+      - Hover nút "Xóa" và nút trong hộp thoại → con trỏ tay (XOA_40)
+      - Mạng chậm → có trạng thái chờ, nút bị khóa (XOA_41)
+      - F5 khi hộp thoại đang mở → không xóa (XOA_42)
+      - Back sau khi xóa → thành viên đã xóa không hiện lại (XOA_43)
+      - Zoom 50% – 200% hộp thoại không vỡ (XOA_44)
+    - Responsive
+      - Tablet 768px: nút "Xóa", hộp thoại, popup hiển thị đủ (XOA_45)
+      - Mobile 375px: nút "Xóa", hộp thoại, popup hiển thị đủ (XOA_46)
+  - Phân quyền
+    - Chặn người không có quyền xóa thành viên
+      - Khách vãng lai gọi deleteMember → 401 (XOA_47)
+      - Thành viên gọi deleteMember xóa người khác → 401 (XOA_48)
+      - Thành viên gọi deleteMember xóa chính mình → 401 (XOA_49)
+      - admin_token bị sửa → từ chối (XOA_50)
+  - Ảnh hưởng
+    - Phiên đăng nhập của thành viên bị xóa
+      - Đăng nhập (06): đang đăng nhập → đăng xuất ngay, popup, 5 giây → /dang-nhap (XOA_51)
+      - Đăng nhập (06): dùng tài khoản đã xóa → FC_15 (XOA_52)
+      - Thanh toán (07): bị xóa khi đang ở trang thanh toán → đăng xuất, không tạo đơn (XOA_53)
+      - Thông tin cá nhân (08): bị xóa khi đang sửa → popup, /dang-nhap, không lưu (XOA_54)
+    - Đăng ký lại và giỏ hàng của thành viên bị xóa
+      - Đăng ký (05): đăng ký lại tên đăng nhập đã xóa → thành công, mã KH mới (XOA_55)
+      - Đăng ký (05): đăng ký lại email đã xóa → thành công (XOA_56)
+      - Đăng ký (05): đăng ký lại SĐT đã xóa → thành công (XOA_57)
+      - Giỏ hàng (01): xóa rồi đăng ký lại cùng tên đăng nhập → giỏ trống (XOA_58)
+    - Thống kê và đơn hàng sau khi xóa thành viên
+      - Thống kê (10): xóa thành công → tổng khách hàng −1, rời danh sách khách hàng mới (XOA_59)
+      - Thống kê (10): xóa bị chặn → số liệu không đổi (XOA_60)
+      - Thanh toán (07): thành viên vừa đặt đơn đầu tiên → FC_34 (XOA_61)
+      - Đơn hàng (13): đơn vừa xác nhận giao → vẫn FC_34 (XOA_62)
+      - Đơn hàng (13): xóa bị chặn → đơn và khách hàng ở danh sách đơn không đổi (XOA_63)
