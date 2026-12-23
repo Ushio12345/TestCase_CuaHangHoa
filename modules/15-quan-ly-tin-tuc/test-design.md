@@ -1,0 +1,290 @@
+# Quản lý tin tức
+
+> Nguồn: SRS v3 – Quản lý tin tức khuyến mãi (Đăng tin tức; ảnh "Trang quản lý tin tức", "Trang đăng tin tức mới", "Trang tin tức phía khách hàng"), bảng `tin_tuc`, ma trận phân quyền, FC_35 · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ.
+> Mỗi node có ID ứng với 1 TC trong [test-cases.xlsx](test-cases.xlsx). Không có node `[Cần xác nhận BA/PO]`.
+> Phạm vi (qa-log #4): Danh sách · Đăng tin tức · Trang khách. **Không test** Tìm kiếm, Sửa, Xóa: ô tìm, nút "SỬA", "XÓA" chỉ kiểm tra hiển thị.
+> Ảnh đại diện chỉ kiểm tra link, không upload file (#20) → các case file từ máy (dung lượng, đổi đuôi file) của checklist hình ảnh không áp dụng. Nội dung lưu dạng text, không viết case chèn mã (#34).
+> Lỗi cố ý: số 7 (`addNews` không kiểm tra quyền quản trị) → đối chiếu ở Phân quyền của Đăng tin tức.
+> TC trùng với module khác vẫn được viết (Notes ghi "Trùng <module> TC_xx").
+
+- Danh sách tin tức
+  - Function
+    - Mở trang và chuyển sang Đăng tin tức
+      - Bấm menu "Quản lý tin tức khuyến mãi" → mở /quan-tri/tin-tuc (DS_01)
+      - Truy cập URL trực tiếp khi đã đăng nhập → hiển thị danh sách (DS_02)
+      - Bấm "THÊM TIN TỨC MỚI" → mở form Đăng tin tức (DS_03)
+    - Thông tin hiển thị của từng tin
+      - Bảng gồm 4 cột STT, Mã tin tức, Tiêu đề, Thao tác (DS_04)
+      - Mã tin tức hiển thị dạng #ma_tt (DS_05)
+      - Tiêu đề khớp tieu_de trong CSDL (DS_06)
+      - Tin không có ảnh vẫn hiển thị đủ dòng (DS_07)
+    - Số lượng, thứ tự và phân trang danh sách
+      - 0 tin → một dòng báo trống (DS_08)
+      - 1 tin → hiển thị 1 dòng, STT = 1 (DS_09)
+      - Sắp xếp theo ngay_dang giảm dần (DS_10)
+      - Cùng ngay_dang → ma_tt giảm dần (DS_11)
+      - Mã tin không liên tục → STT vẫn liên tục 1, 2, 3 (DS_12)
+      - 19 tin (max − 1) → 1 trang, ẩn thanh phân trang (DS_13)
+      - 20 tin (max) → 1 trang 20 dòng, ẩn thanh phân trang (DS_14)
+      - 21 tin (max + 1) → trang 1: 20 dòng, trang 2: 1 dòng (DS_15)
+      - STT ở trang 2 bắt đầu từ 21 (DS_16)
+      - Bấm nút trang cuối → hiển thị trang cuối (DS_17)
+      - Bấm ">" ở trang 1 → trang 2 (DS_18)
+      - Bấm "<" ở trang 2 → trang 1 (DS_19)
+      - Trang 1 → nút "<" disable, nút ">" bật (DS_20)
+      - Trang cuối → nút ">" disable, nút "<" bật (DS_21)
+      - Trang giữa → nút "<" và ">" đều bật (DS_22)
+      - 60 tin = 3 trang → < 1 2 3 >, không có "..." (DS_23)
+      - 101 tin = 6 trang → < 1 2 3 ... 6 > (DS_24)
+    - Cập nhật và tải danh sách
+      - F5 → danh sách khớp CSDL (DS_25)
+      - Có tin mới đăng ở tab khác → không tự hiện, F5 mới hiện (DS_26)
+      - Server trả lỗi 500 khi tải danh sách → thông báo lỗi (DS_27)
+  - Validation
+    - Không áp dụng: không có ô nhập liệu trong phạm vi test (ô "TÌM KIẾM TIN" chỉ kiểm tra hiển thị, qa-log #4)
+  - UI
+    - Giao diện mặc định
+      - Tiêu đề trang "Quản lý tin tức khuyến mãi" theo SRS (DS_28)
+      - Menu bên trái ghi "Quản lý tin tức khuyến mãi" (DS_29)
+      - Có ô "TÌM KIẾM TIN", nút "TÌM", nút "THÊM TIN TỨC MỚI" (DS_30)
+      - Mọi dòng đều có nút "SỬA" và "XÓA" (DS_31)
+      - Tiêu đề dài 200 ký tự → 1 dòng, cắt "..." (DS_32)
+    - Behavior
+      - Tab / Shift+Tab đi đúng thứ tự, có viền focus (DS_33)
+      - Tab đến "THÊM TIN TỨC MỚI", Enter → mở form (DS_34)
+      - Hover nút, số trang → con trỏ tay, có hiệu ứng (DS_35)
+      - Hover nút "<" đang disable → không có hiệu ứng (DS_36)
+      - Click nhiều lần số trang 2 → chuyển 1 lần (DS_37)
+      - Click nhiều lần "THÊM TIN TỨC MỚI" → mở 1 form (DS_38)
+      - Kéo chọn tiêu đề trong bảng → sao chép được (DS_39)
+      - Cuộn trang 20 dòng mượt, không vỡ bố cục (DS_40)
+      - Back / Forward giữa Tổng quan và Quản lý tin tức (DS_41)
+      - Mở trang ở tab mới → hiển thị đúng (DS_42)
+      - Zoom 50% – 200% không vỡ bố cục (DS_43)
+      - Mạng chậm → có trạng thái đang tải (DS_44)
+    - Responsive
+      - Tablet 768px: bảng không vỡ (DS_45)
+      - Mobile 375px: bảng không vỡ (DS_46)
+  - Phân quyền
+    - Bảo vệ trang Quản lý tin tức khỏi người không có quyền quản trị
+      - Khách vãng lai mở URL → /quan-tri/dang-nhap (DS_47)
+      - Thành viên mở URL → /quan-tri/dang-nhap (DS_48)
+      - admin_token hết hạn, F5 → /quan-tri/dang-nhap (DS_49)
+      - Cookie admin_token bị sửa → về trang đăng nhập (DS_50)
+      - Dùng mã xác thực Thành viên làm admin_token → bị chặn (DS_51)
+      - Đăng xuất quản trị rồi mở URL → /quan-tri/dang-nhap (DS_52)
+  - Ảnh hưởng
+    - Số tin trong danh sách khớp khối "Thống kê chi tiết"
+      - Thống kê (10): "Số Tin Tức" = số tin trong danh sách, không hiển thị "--" (DS_53)
+- Đăng tin tức
+  - Function
+    - Đăng tin thành công khi nhập dữ liệu hợp lệ
+      - Bộ min: tiêu đề 1 ký tự, nội dung 1 ký tự → lưu đúng (DANG_01)
+      - Bộ max: tiêu đề 200, link 500, nội dung 5.000 ký tự → lưu đúng (DANG_02)
+      - Nhập đủ 3 trường (R + O) → lưu đủ 3 trường (DANG_03)
+      - Chỉ nhập trường R (không có ảnh) → lưu, hinh_anh trống (DANG_04)
+      - ngay_dang = thời điểm bấm đăng (DANG_05)
+      - Hiển thị thông báo đăng thành công (DANG_06)
+      - Về danh sách, tin mới ở dòng đầu tiên (DANG_07)
+    - Đăng tin thất bại khi thiếu trường bắt buộc hoặc có trường không hợp lệ
+      - Thiếu Tiêu đề → FC_35 dưới ô Tiêu đề (DANG_08)
+      - Thiếu Nội dung → FC_35 dưới ô Nội dung (DANG_09)
+      - Ảnh đại diện không phải link → "Đường dẫn ảnh không hợp lệ" (DANG_10)
+      - Thiếu cả Tiêu đề và Nội dung → FC_35 dưới cả 2 ô (DANG_11)
+      - Thiếu Tiêu đề, Nội dung và ảnh không phải link → báo lỗi cả 3 ô (DANG_12)
+      - Đăng thất bại → các ô giữ giá trị vừa nhập (DANG_13)
+      - Sửa lỗi rồi đăng lại → thành công (DANG_14)
+    - Kiểm tra đường dẫn ảnh bằng nút "UPLOAD"
+      - Link ảnh JPG + "UPLOAD" → hợp lệ (DANG_15)
+      - Link ảnh JPEG + "UPLOAD" → hợp lệ (DANG_16)
+      - Link ảnh PNG + "UPLOAD" → hợp lệ (DANG_17)
+      - Link ảnh GIF / WEBP + "UPLOAD" → hợp lệ (DANG_18)
+      - Link ảnh SVG / BMP + "UPLOAD" → hợp lệ (DANG_19)
+      - Chuỗi không phải link + "UPLOAD" → báo lỗi (DANG_20)
+      - Link 404 + "UPLOAD" → báo lỗi (DANG_21)
+      - Link tới file không phải ảnh (.pdf, .txt) + "UPLOAD" → báo lỗi (DANG_22)
+      - Link phản hồi quá 10 giây + "UPLOAD" → báo lỗi, trang không treo (DANG_23)
+      - "UPLOAD" không mở hộp chọn file từ máy (DANG_24)
+      - Link 404, không bấm "UPLOAD" mà đăng → vẫn lưu (DANG_25)
+      - Link không phải ảnh, không bấm "UPLOAD" mà đăng → vẫn lưu (DANG_26)
+      - Ảnh kích thước pixel rất lớn → vẫn đăng được (DANG_27)
+    - Thanh công cụ của ô Nội dung chỉ lưu chữ thuần
+      - Bôi đen chữ, bấm B, I, U, S → trang chi tiết chỉ hiện chữ thuần (DANG_28)
+      - Bôi đen chữ, bấm Link → trang chi tiết chỉ hiện chữ thuần (DANG_29)
+      - Bấm HTML rồi nhập chữ → trang chi tiết chỉ hiện chữ thuần (DANG_30)
+    - Làm lại form Đăng tin tức
+      - "LÀM LẠI" → 3 ô trống, không lưu (DANG_31)
+      - "LÀM LẠI" → xóa thông báo lỗi đang hiện (DANG_32)
+    - Rời khỏi form Đăng tin tức bằng nút quay lại
+      - Chưa nhập gì, bấm quay lại → về danh sách, không hỏi (DANG_33)
+      - Đã nhập dở, bấm quay lại, chọn "Không" → về danh sách, không lưu (DANG_34)
+      - Đã nhập dở, bấm quay lại, chọn "Có" → lưu tin (DANG_35)
+    - Đăng tin thất bại do hệ thống hoặc hết phiên
+      - Server trả lỗi 500 khi đăng → thông báo lỗi, không lưu, giữ dữ liệu (DANG_36)
+      - Mất mạng khi đăng → thông báo lỗi, không lưu, giữ dữ liệu (DANG_37)
+      - Hết phiên quản trị khi bấm đăng → /quan-tri/dang-nhap, không lưu (DANG_38)
+  - Validation
+    - Kiểm tra validate trường Tiêu đề
+      - Rời ô khi để trống → FC_35 (DANG_39)
+      - Chỉ khoảng trắng → FC_35 (DANG_40)
+      - Khoảng trắng đầu / cuối → tự cắt (DANG_41)
+      - = 1 ký tự (min) → hợp lệ (DANG_42)
+      - = 2 ký tự (min + 1) → hợp lệ (DANG_43)
+      - = 199 ký tự (max − 1) → hợp lệ (DANG_44)
+      - = 200 ký tự (max) → hợp lệ (DANG_45)
+      - Gõ ký tự thứ 201 (max + 1) → bị chặn (DANG_46)
+      - Dán 250 ký tự → tự cắt về 200 (DANG_47)
+      - Ký tự đặc biệt → lưu và hiển thị như chữ thường (DANG_48)
+      - Emoji → chấp nhận (DANG_49)
+      - Toàn chữ số → chấp nhận (DANG_50)
+      - Trùng tiêu đề tin đã có → vẫn đăng được (DANG_51)
+    - Kiểm tra validate trường ảnh đại diện
+      - Link có ký tự : / ? & = % # _ - . → chấp nhận (DANG_52)
+      - Link ảnh không có đuôi file → chấp nhận (DANG_53)
+      - Khoảng trắng đầu / cuối → tự cắt (DANG_54)
+      - = 499 ký tự (max − 1) → hợp lệ (DANG_55)
+      - = 500 ký tự (max) → hợp lệ (DANG_56)
+      - = 501 ký tự (max + 1) → báo lỗi, không lưu (DANG_57)
+    - Kiểm tra validate trường Nội dung
+      - Rời ô khi để trống → FC_35 (DANG_58)
+      - Chỉ khoảng trắng → FC_35 (DANG_59)
+      - Chỉ xuống dòng → FC_35 (DANG_60)
+      - Nhập rồi xóa hết chữ → FC_35 (DANG_61)
+      - = 1 ký tự (min) → hợp lệ (DANG_62)
+      - Nội dung rất dài (50.000 ký tự) → lưu đủ (DANG_63)
+      - Nhiều dòng → giữ xuống dòng (DANG_64)
+      - Ký tự đặc biệt → chấp nhận (DANG_65)
+      - Emoji → chấp nhận (DANG_66)
+      - Dán chữ có định dạng từ Word / web → chỉ lưu chữ (DANG_67)
+    - Kiểm tra dữ liệu khi gọi trực tiếp addNews
+      - tieu_de trống → máy chủ chặn, không lưu (DANG_68)
+      - noi_dung trống → máy chủ chặn, không lưu (DANG_69)
+      - tieu_de chỉ khoảng trắng → máy chủ chặn, không lưu (DANG_70)
+      - tieu_de 201 ký tự → máy chủ chặn, không lưu (DANG_71)
+      - hinh_anh 501 ký tự → máy chủ chặn, không lưu (DANG_72)
+      - hinh_anh không phải link → máy chủ chặn, không lưu (DANG_73)
+  - UI
+    - Giao diện mặc định
+      - Form trống, đủ 3 ô Tiêu đề, ảnh đại diện, Nội dung (DANG_74)
+      - Nhãn ô ảnh là "ảnh đại diện" theo SRS (DANG_75)
+      - Gợi ý nhập của 3 ô (DANG_76)
+      - Nút đăng ghi "Đăng tin tức" theo SRS (DANG_77)
+      - Có nút "LÀM LẠI", nút quay lại, thanh công cụ B, I, U, S, Link, HTML (DANG_78)
+      - Ô ảnh trống → nút "UPLOAD" mờ, không bấm được (DANG_79)
+      - Ô ảnh có nội dung → nút "UPLOAD" bấm được; xóa hết → mờ lại (DANG_80)
+      - Bấm "UPLOAD" → form không có ảnh xem trước (DANG_81)
+      - Thông báo lỗi dài không vỡ form (DANG_82)
+    - Behavior
+      - Tab / Shift+Tab đi đúng thứ tự, có viền focus (DANG_83)
+      - Enter / Space trên nút đang focus → thực hiện (DANG_84)
+      - Enter trong ô Tiêu đề → gửi form (DANG_85)
+      - Enter trong ô Nội dung → xuống dòng, không gửi form (DANG_86)
+      - Spam "Đăng tin tức" → khóa nút, chỉ 1 tin (DANG_87)
+      - Spam "UPLOAD" → không lỗi (DANG_88)
+      - Spam "LÀM LẠI" → form trống, không lỗi (DANG_89)
+      - Hover các nút → con trỏ tay; "UPLOAD" mờ không có hiệu ứng (DANG_90)
+      - Kéo thả file ảnh vào form → không upload (DANG_91)
+      - Kéo chọn chữ trong ô nhập (DANG_92)
+      - Copy / paste vào các ô (DANG_93)
+      - Gửi form lỗi → cuộn đến ô lỗi đầu tiên (DANG_94)
+      - Cuộn trong ô Nội dung dài (DANG_95)
+      - F5 khi đang nhập → popup hỏi, chọn "Không" thì mất dữ liệu (DANG_96)
+      - Đóng tab khi đang nhập → popup hỏi, chọn "Không" thì không lưu (DANG_97)
+      - F5 ngay sau khi bấm đăng → tối đa 1 tin (DANG_98)
+      - Back sau khi đăng → không tạo tin thứ 2 (DANG_99)
+      - Resize, zoom 50% – 200% → form không vỡ (DANG_100)
+      - Mạng chậm → có trạng thái đang xử lý (DANG_101)
+    - Responsive
+      - Tablet 768px: form hiển thị đủ (DANG_102)
+      - Mobile 375px: form hiển thị đủ (DANG_103)
+  - Phân quyền
+    - Chặn người không có quyền đăng tin
+      - Khách vãng lai mở URL form → /quan-tri/dang-nhap (DANG_104)
+      - Thành viên mở URL form → /quan-tri/dang-nhap (DANG_105)
+      - Khách vãng lai gọi addNews → 401, không tạo tin (DANG_106)
+      - Thành viên gọi addNews → 401, không tạo tin (DANG_107)
+      - người dùng có admin_token bị sửa gọi addNews → 401, không tạo tin (DANG_108)
+  - Ảnh hưởng
+    - Tin vừa đăng hiển thị ở trang khách và thống kê
+      - Trang khách (15.3): tin mới ở đầu /tin-tuc (DANG_109)
+      - Trang khách (15.3): chi tiết tin mới đúng nội dung (DANG_110)
+      - Trang khách (15.3): tin không ảnh → alt = tiêu đề (DANG_111)
+      - Thống kê (10): đăng thành công → "Số Tin Tức" +1 (DANG_112)
+      - Thống kê (10): đăng thất bại → "Số Tin Tức" không đổi (DANG_113)
+- Trang tin tức phía khách hàng
+  - Function
+    - Mở trang tin tức
+      - Bấm menu "TIN TỨC" ở trang chủ → /tin-tuc (KH_01)
+      - Truy cập URL /tin-tuc → hiển thị danh sách thẻ tin (KH_02)
+    - Thông tin trên thẻ tin
+      - Thẻ gồm ảnh, ngày đăng, tiêu đề, đoạn trích, "ĐỌC TIẾP →" (KH_03)
+      - Ngày đăng dạng dd/MM/yyyy (KH_04)
+      - Nội dung dài → đoạn trích 3 dòng, kết thúc "..." (KH_05)
+      - Nội dung ngắn → hiện đủ, không có "..." (KH_06)
+      - Đoạn trích chỉ có chữ, không hiện thẻ HTML (KH_07)
+      - Tin không có ảnh → alt = tiêu đề (KH_08)
+      - Ảnh lỗi (404) → alt = tiêu đề (KH_09)
+    - Số lượng, thứ tự và cập nhật danh sách tin
+      - 0 tin → một dòng báo trống (KH_10)
+      - 1 tin → hiển thị 1 thẻ (KH_11)
+      - 25 tin → hiện tất cả, không phân trang (KH_12)
+      - Tin mới nhất đứng trước (KH_13)
+      - Cùng ngay_dang → ma_tt lớn hơn đứng trước (KH_14)
+      - Có tin mới khi trang đang mở → F5 mới hiện (KH_15)
+      - Server trả lỗi 500 → thông báo lỗi (KH_16)
+    - Mở trang chi tiết tin
+      - Bấm "ĐỌC TIẾP →" → mở trang chi tiết của tin đó (KH_17)
+      - Mở 2 tin khác nhau → mỗi trang đúng tin (KH_18)
+      - Mở URL chi tiết trực tiếp → hiển thị đúng tin (KH_19)
+      - ma_tt không tồn tại → trang 404 (KH_20)
+      - Tin đã bị xóa khỏi CSDL → trang 404 (KH_21)
+      - ma_tt là chữ → trang 404 (KH_22)
+      - ma_tt = 0 / -1 → trang 404 (KH_23)
+      - Server trả lỗi 500 khi mở chi tiết → thông báo lỗi (KH_24)
+    - Thông tin trên trang chi tiết tin
+      - Đủ tiêu đề, ngày đăng, ảnh, toàn bộ nội dung (KH_25)
+      - Nội dung dài → hiện đủ, không cắt "..." (KH_26)
+      - Nội dung nhiều dòng → giữ xuống dòng (KH_27)
+      - Tin dùng thanh công cụ → chỉ hiện chữ thuần (KH_28)
+      - Ký tự đặc biệt, emoji → hiển thị đúng (KH_29)
+      - Tin không có ảnh → alt = tiêu đề (KH_30)
+      - Ảnh lỗi (404) → alt = tiêu đề (KH_31)
+  - Validation
+    - Không áp dụng: không có ô nhập liệu trong phạm vi test
+  - UI
+    - Giao diện mặc định
+      - Tiêu đề trang "Tin tức & Sự kiện" và dòng giới thiệu (KH_32)
+      - Các thẻ cùng hàng thẳng nhau dù nội dung dài ngắn khác nhau (KH_33)
+      - Tiêu đề 200 ký tự trên thẻ → xuống dòng, không vỡ (KH_34)
+      - Tiêu đề 200 ký tự ở trang chi tiết → không vỡ (KH_35)
+      - Ảnh lớn ở trang chi tiết → vừa khung, không méo (KH_36)
+    - Behavior
+      - Tab đến "ĐỌC TIẾP →", Enter → mở chi tiết (KH_37)
+      - Hover "ĐỌC TIẾP →" → con trỏ tay (KH_38)
+      - Click nhiều lần "ĐỌC TIẾP →" → mở 1 lần (KH_39)
+      - Cuộn trang 25 tin mượt (KH_40)
+      - Kéo chọn nội dung → sao chép được (KH_41)
+      - Back từ chi tiết → về /tin-tuc (KH_42)
+      - F5 ở trang chi tiết → vẫn đúng tin (KH_43)
+      - Mở "ĐỌC TIẾP →" ở tab mới → đúng tin (KH_44)
+      - Zoom 50% – 200% trang tin tức và chi tiết không vỡ (KH_45)
+      - Mạng chậm → có trạng thái đang tải (KH_46)
+    - Responsive
+      - Tablet 768px: danh sách thẻ tin không vỡ (KH_47)
+      - Tablet 768px: trang chi tiết không vỡ (KH_48)
+      - Mobile 375px: danh sách thẻ tin không vỡ (KH_49)
+      - Mobile 375px: trang chi tiết không vỡ (KH_50)
+  - Phân quyền
+    - Khách vãng lai và Thành viên được xem tin tức
+      - Khách vãng lai xem danh sách tin → được phép (KH_51)
+      - Khách vãng lai xem chi tiết tin → được phép (KH_52)
+      - Thành viên xem danh sách tin → được phép (KH_53)
+      - Thành viên xem chi tiết tin → được phép (KH_54)
+      - Trang khách không có nút đăng, sửa, xóa tin (KH_55)
+  - Ảnh hưởng
+    - Tài khoản quản trị không vào được trang tin tức phía khách
+      - Quản trị viên mở /tin-tuc → /quan-tri/tong-quan (KH_56)
+      - Quản trị viên mở URL chi tiết tin → /quan-tri/tong-quan (KH_57)
+      - Đang mở /tin-tuc, đăng nhập quản trị ở tab khác, F5 → /quan-tri/tong-quan (KH_58)
+      - Đăng xuất quản trị rồi mở /tin-tuc → xem được như Khách vãng lai (KH_59)
+      - Đăng nhập Thành viên trong cùng trình duyệt → phiên quản trị bị đăng xuất, xem được /tin-tuc (KH_60)

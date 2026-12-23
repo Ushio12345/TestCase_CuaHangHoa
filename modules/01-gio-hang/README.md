@@ -14,17 +14,21 @@ Người dùng xem và điều chỉnh danh sách sản phẩm trong giỏ hàng
 | Quy tắc | Giá trị |
 |---|---|
 | Số lượng tối đa / sản phẩm | 99 (đạt max thì nút (+) disable) |
+| Nhập số lượng sai | 0, số âm, chữ, ký tự đặc biệt, số thập phân, khoảng trắng → không nhập được; để trống hoặc trên 99 → về 1 (qa-log #7) |
 | Số lượng = 1, bấm (−) | Về 0 và tự xóa sản phẩm khỏi giỏ |
-| Số sản phẩm khác nhau tối đa | 20, phân trang 10 sản phẩm/trang |
+| Số sản phẩm khác nhau tối đa | 20, phân trang 10 sản phẩm/trang, dạng `< 1 2 >`; sản phẩm thứ 21 → "Giỏ hàng đã đầy. Vui lòng xoá bớt sản phẩm để tiếp tục."; xóa hết trang 2 → về trang 1 (qa-log #11, #12, #30) |
 | Xóa sản phẩm | Không có popup xác nhận |
 | Sản phẩm bị ẩn | Vẫn hiện nhưng làm mờ, không tính tiền; thanh toán → yêu cầu xóa khỏi giỏ; hiển thị lại → dùng bình thường (qa-log #14, #16) |
 | Nút "Cập nhật giỏ hàng" | Cập nhật lại giá khi giá sản phẩm thay đổi |
 | Giá đổi, chưa bấm cập nhật | Khi thanh toán: popup "Giá đã được cập nhật", dùng giá mới (qa-log #15) |
 | Sản phẩm bị xóa | Khi thanh toán: yêu cầu xóa sản phẩm khỏi giỏ (qa-log #16) |
-| Lưu giỏ hàng | Theo tài khoản |
-| Tổng tiền | sum(đơn giá × số lượng), định dạng 150.000đ |
+| Đổi tên / ảnh hoa | Giỏ hiển thị theo dữ liệu mới sau khi tải lại trang (qa-log #28) |
+| Lưu giỏ hàng | Theo tài khoản; khách đăng nhập → gộp giỏ khách vào giỏ tài khoản; mở 2 tab không tự đồng bộ (qa-log #19, #20) |
+| Giỏ hàng trống | Ẩn nút "Thực hiện thanh toán" (qa-log #31) |
+| Giỏ của người khác | Gọi API xem / sửa → từ chối (qa-log #29) |
+| Tổng tiền | sum(đơn giá × số lượng), định dạng 150.000đ; tính lại khi rời ô số lượng hoặc nhấn Enter; F5 khi đang nhập → giữ số cũ (qa-log #26, #27) |
 
-**Trạng thái Q&A:** 26 câu – 20 ✅ · 6 ❓.
+**Trạng thái Q&A:** 31 câu – 31 ✅.
 
 Chi tiết câu hỏi và trả lời: [qa-log.md](qa-log.md)
 
@@ -45,27 +49,27 @@ Chi tiết câu hỏi và trả lời: [qa-log.md](qa-log.md)
 | FUNCTION | Truy cập và hiển thị trang giỏ hàng | 6 |
 | FUNCTION | Tăng số lượng bằng nút (+) | 7 |
 | FUNCTION | Giảm số lượng bằng nút (−) | 6 |
-| VALIDATION | Nhập trực tiếp số lượng từ bàn phím | 12 |
+| VALIDATION | Nhập trực tiếp số lượng từ bàn phím | 19 |
 | FUNCTION | Xóa sản phẩm khỏi giỏ hàng | 4 |
 | FUNCTION | Giới hạn số sản phẩm và phân trang | 10 |
 | FUNCTION | Tính tiền và nút "Cập nhật giỏ hàng" | 6 |
 | ẢNH HƯỞNG | Sản phẩm bị ẩn / bị xóa sau khi vào giỏ | 6 |
-| FUNCTION | Lưu giỏ hàng theo tài khoản | 6 |
-| FUNCTION | Thực hiện thanh toán từ giỏ hàng | 3 |
-| PHÂN QUYỀN | Phân quyền truy cập giỏ hàng | 3 |
-| ẢNH HƯỞNG | Ảnh hưởng và hồi quy các chức năng liên quan | 4 |
-| UI | Giao diện mặc định | 6 |
+| FUNCTION | Lưu giỏ hàng theo tài khoản | 8 |
+| FUNCTION | Thực hiện thanh toán từ giỏ hàng | 5 |
+| PHÂN QUYỀN | Phân quyền truy cập giỏ hàng | 4 |
+| ẢNH HƯỞNG | Ảnh hưởng và hồi quy các chức năng liên quan | 5 |
+| UI | Giao diện mặc định | 7 |
 | UI | Responsive | 1 |
-| UI | Behavior | 14 |
-| **Tổng** | | **94** (HIGH 60 · MEDIUM 13 · LOW 21) |
+| UI | Behavior | 15 |
+| **Tổng** | | **109** (HIGH 66 · MEDIUM 20 · LOW 23) |
 
-Theo nhóm: FUNCTION 48 · VALIDATION 12 · UI 21 · PHÂN QUYỀN 3 · ẢNH HƯỞNG 10. Excel không ghi `[Cần xác nhận BA/PO]`: 15 TC chưa có Expected chốt được bỏ khỏi file (ID `TC_27, 31–34, 37, 38, 70, 72, 75, 76, 81, 85, 92, 106` để trống, thêm lại khi BA/PO trả lời, xem node `[Cần xác nhận BA/PO]` trong test-design.md). File theo template mới (giữ thứ tự kịch bản cũ, nên một nhóm có thể xuất hiện nhiều lần).
+Theo nhóm: FUNCTION 52 · VALIDATION 19 · UI 23 · PHÂN QUYỀN 4 · ẢNH HƯỞNG 11. 23/12: đã thêm lại 15 TC từng chờ BA/PO (`TC_27, 31–34, 37, 38, 70, 72, 75, 76, 81, 85, 92, 106`). File theo template mới (giữ thứ tự kịch bản cũ, nên một nhóm có thể xuất hiện nhiều lần).
 
 ## Kết quả thực thi
 
 | Lần chạy | Ngày | Pass | Fail | Untested | Ghi chú |
 |---|---|---|---|---|---|
-| R1 | – | – | – | 94 | Chưa thực thi |
+| R1 | – | – | – | 109 | Chưa thực thi |
 
 ## Bug phát hiện
 

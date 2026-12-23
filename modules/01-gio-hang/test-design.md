@@ -12,7 +12,7 @@
             - 11 – 20 sản phẩm (phân trang 10 sản phẩm / trang)
       - Phân trang
         - Chuyển trang 1 ↔ trang 2, dữ liệu và số lượng giữ đúng
-        - Xoá sản phẩm duy nhất ở trang 2 → quay về trang 1 [Cần xác nhận BA/PO]
+        - Xoá sản phẩm duy nhất ở trang 2 → quay về trang 1, không còn phân trang
       - Kiểm tra thành tiền của từng sản phẩm
         - Thành tiền = Đơn giá × Số lượng
       - Kiểm tra tổng tiền của toàn bộ sản phẩm trong giỏ
@@ -64,41 +64,43 @@
     - Bấm "Thực hiện thanh toán"
       - Đã đăng nhập → /thanh-toan
       - Chưa đăng nhập → /dang-nhap
-        - Đăng nhập xong quay về /gio-hang hay /thanh-toan [Cần xác nhận BA/PO]
-      - Giỏ hàng trống → ẩn / disable nút [Cần xác nhận BA/PO]
+        - Đăng nhập xong → về /gio-hang (qa-log 07 #36)
+      - Giỏ hàng trống → ẩn nút
+      - Giỏ hàng trống, mở thẳng /thanh-toan → popup báo không có sản phẩm, về /gio-hang (qa-log 07 #30, #37)
+      - Số lượng bị sửa thành 0, -1, 100 → không đặt được hàng (qa-log 07 #26)
   - Lưu giỏ hàng theo tài khoản
     - Kiểm tra dữ liệu giỏ hàng sau khi đóng và mở lại trình duyệt
     - Đăng xuất rồi đăng nhập lại cùng tài khoản → giữ nguyên giỏ
     - Đăng nhập cùng tài khoản trên trình duyệt khác → thấy cùng giỏ
     - Tài khoản A đăng xuất, tài khoản B đăng nhập cùng trình duyệt → không thấy giỏ của A
-    - Guest thêm sản phẩm rồi đăng nhập → gộp / bỏ / thay giỏ [Cần xác nhận BA/PO]
+    - Guest thêm sản phẩm rồi đăng nhập → gộp vào giỏ tài khoản
     - Guest đăng nhập khi đang ở giỏ hàng → giữ nguyên ở trang giỏ hàng
-    - Mở 2 tab, thay đổi ở 1 tab → tab còn lại đồng bộ [Cần xác nhận BA/PO]
+    - Mở 2 tab, thay đổi ở 1 tab → tab còn lại không tự đồng bộ, tải lại trang mới thấy
 - Validation
   - Số lượng
-    - = 0 → xoá sản phẩm hay báo lỗi [Cần xác nhận BA/PO]
+    - = 0 → không nhập được, về 1
     - = 1
     - = 2
-    - -1
+    - -1 → không nhập được dấu "-"
     - = 98 (max - 1)
     - = 99 (max)
-    - = 100 (max + 1) → chặn / tự về 99 / báo lỗi [Cần xác nhận BA/PO]
-    - Số lượng là số thập phân
-    - Số lượng giá trị rất lớn
-    - Không phải là number
+    - = 100 (max + 1) → về 1
+    - Số lượng là số thập phân → không nhập được dấu "." ","
+    - Số lượng giá trị rất lớn → về 1
+    - Không phải là number → không nhập được
       - Chữ cái
       - Ký tự đặc biệt (@#$, e, +, -)
-    - Để trống / chỉ nhập khoảng trắng [Cần xác nhận BA/PO]
-    - Khoảng trắng đầu / cuối [Cần xác nhận BA/PO]
+    - Để trống / chỉ nhập khoảng trắng → về 1
+    - Khoảng trắng đầu / cuối → không nhập được khoảng trắng
     - Số 0 đứng đầu ("07")
     - Paste dữ liệu vào ô input
-    - Thời điểm tính lại tiền (onChange / onBlur / Enter) [Cần xác nhận BA/PO]
+    - Tính lại tiền khi rời ô hoặc nhấn Enter, đang gõ chưa tính lại
   - Số sản phẩm khác nhau trong giỏ
     - = 10 (đủ 1 trang)
     - = 11 (sang trang 2)
     - = 19 (max - 1)
     - = 20 (max)
-    - = 21 (max + 1) → không thêm được, thông báo [Cần xác nhận BA/PO]
+    - = 21 (max + 1) → không thêm được, "Giỏ hàng đã đầy. Vui lòng xoá bớt sản phẩm để tiếp tục."
   - Tổng tiền
     - Không âm
     - Giá trị lớn nhất (20 sản phẩm × 99 × 7.000.000đ) hiển thị đúng, không tràn
@@ -134,7 +136,7 @@
   - Thông tin sản phẩm
     - STT
     - Hình ảnh sản phẩm (chỉ đọc, không có link)
-      - Sản phẩm không có ảnh / đường dẫn ảnh lỗi
+      - Sản phẩm không có ảnh / đường dẫn ảnh lỗi → alt = tên hoa (qa-log 02 #25)
     - Tên sản phẩm (chỉ đọc, không có link)
       - Tên tiếng Việt có dấu, tên dài tối đa
     - Đơn giá (chỉ đọc)
@@ -153,7 +155,7 @@
     - Tìm
   - Phân trang
     - 10 sản phẩm / trang
-    - Nút số trang, trang trước / sau [Cần xác nhận BA/PO]
+    - Dạng < 1 2 >; "<" disable ở trang đầu, ">" disable ở trang cuối
     - Trang hiện tại được đánh dấu active
   - Tổng tiền thanh toán (chỉ đọc) và format theo định dạng VNĐ (150.000đ)
   - Thông báo
@@ -193,7 +195,7 @@
     - Trình duyệt
       - Back / Forward → giỏ hiển thị dữ liệu mới nhất
       - Mở giỏ hàng trong tab mới → đúng giỏ của tài khoản
-      - F5 khi đang nhập số lượng (chưa rời ô) → giữ giá trị cũ hay giá trị đang nhập [Cần xác nhận BA/PO]
+      - F5 khi đang nhập số lượng (chưa rời ô) → giữ giá trị cũ
     - Tắt và bật lại trình duyệt
       - Vẫn lưu đúng và hiển thị được danh sách sản phẩm trong giỏ
     - Cửa sổ
@@ -216,12 +218,12 @@
     - Thanh toán
     - Đặt hàng thành công → xoá giỏ hàng
     - Phiên đăng nhập hết hạn khi đang ở giỏ → chặn thanh toán (đối chiếu lỗi cố ý số 6)
-    - Không xem / sửa được giỏ của Member khác (giao diện và API)
+    - Không xem / sửa được giỏ của Member khác (giao diện và API) → bị từ chối, giỏ của Member khác không đổi
   - Admin
     - Thêm sản phẩm vào giỏ
     - Xem giỏ hàng
     - Cập nhật giỏ hàng
-    - Chặn thanh toán [Cần xác nhận BA/PO: ẩn nút / chuyển hướng / thông báo]
+    - Chặn thanh toán → chuyển về trang chủ / (qa-log 07 #5)
     - Chặn đặt hàng
 - Ảnh hưởng
   - Danh sách hoa / Tìm kiếm hoa
@@ -239,7 +241,7 @@
     - Sản phẩm bị ẩn trước khi thêm vào giỏ
     - Thông tin sản phẩm bị thay đổi sau khi thêm vào giỏ
       - Giá → xem "Cập nhật giỏ hàng"
-      - Tên / hình ảnh [Cần xác nhận BA/PO]
+      - Tên / hình ảnh → hiển thị theo dữ liệu mới sau khi tải lại trang
     - Ẩn sản phẩm sau khi thêm vào giỏ → vẫn hiện nhưng làm mờ, không tính tiền; bấm thanh toán → yêu cầu xóa
       - Hiện lại sản phẩm → hết làm mờ, tính tiền lại
     - Xoá sản phẩm (Admin) sau khi thêm vào giỏ → bấm thanh toán bị chặn, popup yêu cầu xóa sản phẩm khỏi giỏ

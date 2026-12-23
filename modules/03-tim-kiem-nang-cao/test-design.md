@@ -1,6 +1,6 @@
 # Tìm kiếm nâng cao
 
-> Nguồn: SRS v3 4.1.3 · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ (VD: qa-log 02 #27). Node chưa chốt: `[Cần xác nhận BA/PO]`.
+> Nguồn: SRS v3 4.1.3 · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ (VD: qa-log 02 #27).
 > Kết quả tìm kiếm so với Query Data trên môi trường test (N = số dòng), không ghi cứng số lượng / tên hoa; ví dụ tên hoa trong node chỉ minh họa điều kiện data.
 
 - Function
@@ -23,15 +23,15 @@
     - Thất bại khi 1 trường không hợp lệ → lỗi dưới ô đó, không tìm (#44, #45)
       - Tên sản phẩm có ký tự đặc biệt, Mô tả hợp lệ
       - Mô tả có ký tự đặc biệt, Tên sản phẩm hợp lệ
-    - Thất bại khi cả Tên sản phẩm và Mô tả không hợp lệ → không tìm; lỗi dưới cả 2 ô hay chỉ ô đầu [Cần xác nhận BA/PO] (#46)
+    - Thất bại khi cả Tên sản phẩm và Mô tả không hợp lệ → không tìm; lỗi dưới cả 2 ô (#46)
   - Thực hiện tìm kiếm bằng nút "Tìm kiếm" và phím Enter
     - Click chuột nút "Tìm kiếm" → tìm, URL `/tim-kiem-nang-cao?ten=...&mota=...&loai=...` (SRS v3 4.1.3 B2)
-    - Enter trong ô Tên sản phẩm → tìm như bấm "Tìm kiếm" [Cần xác nhận BA/PO] (#47)
-    - Enter trong ô Mô tả → tìm như bấm "Tìm kiếm" [Cần xác nhận BA/PO] (#48)
-    - Enter khi focus ô Loại hoa → tìm hay chỉ mở / chọn danh sách [Cần xác nhận BA/PO] (#49)
+    - Enter trong ô Tên sản phẩm → tìm như bấm "Tìm kiếm" (#47)
+    - Enter trong ô Mô tả → tìm như bấm "Tìm kiếm" (#48)
+    - Enter khi focus ô Loại hoa → chỉ mở / chọn danh sách, không tìm ngay (#49)
     - Tab đến nút "Tìm kiếm" rồi nhấn Enter → tìm như click chuột (checklist UI Behavior)
-    - Enter khi trống cả 3 tiêu chí → không tìm [Cần xác nhận BA/PO] (#47; SRS v3 4.1.3 Ghi chú)
-    - Enter khi ô Tên sản phẩm có ký tự không hợp lệ → lỗi dưới ô, không tìm [Cần xác nhận BA/PO] (#44, #47)
+    - Enter khi trống cả 3 tiêu chí → không tìm (#47; SRS v3 4.1.3 Ghi chú)
+    - Enter khi ô Tên sản phẩm có ký tự không hợp lệ → lỗi dưới ô, không tìm (#44, #47)
   - Trống cả 3 tiêu chí → bấm "Tìm kiếm": không tìm, không hiển thị kết quả, không thông báo (SRS v3 4.1.3 Ghi chú; #2)
   - Kết quả tìm kiếm (SRS v3 4.1.3 B3, B4)
     - Chỉ hoa `trang_thai = 1`, `isDelete = 0`: hoa Ẩn và hoa đã xóa (xóa mềm) khớp tiêu chí không xuất hiện, không tính vào n (qa-log 12 #45, #74)
@@ -47,16 +47,19 @@
     - Bấm số trang "2" → hiển thị kết quả 11 – 20 theo đúng thứ tự, URL không có tham số trang (#39)
     - Ở trang 1 → nút `<` disable; ở trang cuối → nút `>` disable (#38, #41)
     - Bấm `>` từ trang 1 → trang 2; bấm `<` từ trang 2 → trang 1
-    - Đang ở trang 2, bấm F5 / Back → về trang 1 hay giữ trang 2 [Cần xác nhận BA/PO] (#42)
+    - Đang ở trang 2, bấm F5 / Back → về trang 1, giữ kết quả tìm (#42)
   - Trạng thái sau khi tìm (#26, #34, #35)
     - Ô Tên sản phẩm, Mô tả xóa trắng; Loại hoa về "Tất cả các loài"; kết quả vẫn hiển thị
     - F5 → giữ kết quả tìm (form vẫn trống)
     - Sang trang khác rồi Back → giữ kết quả tìm
     - Mở trực tiếp URL `?ten=hồng&mota=&loai=` → tìm theo tham số, ô trống
     - Mở trực tiếp URL `?loai=N` (N tồn tại) → kết quả của loại N
+  - Danh mục bên trái (#18)
+    - Chọn Loại hoa → Danh mục tô sáng loại đã chọn
+    - Bấm một loại ở Danh mục → chuyển sang `/hoa?loai=N`
   - Thẻ kết quả (#11, #12)
-    - Bấm "Chi tiết" → `/hoa/[ma_hoa]` của hoa đó [Cần xác nhận BA/PO] (#12)
-    - Bấm "Thêm vào giỏ" → badge giỏ hàng tăng (quy tắc giỏ hàng module 01) [Cần xác nhận BA/PO] (#12)
+    - Bấm "Chi tiết" → `/hoa/[ma_hoa]` của hoa đó (#12)
+    - Bấm "Thêm vào giỏ" → badge giỏ hàng tăng (chỉ kiểm tra badge; quy tắc giỏ hàng: module 01) (#12)
 - Validation
   - Tên sản phẩm (`ten`)
     - Khớp
@@ -104,7 +107,7 @@
       - Emoji 🌹 → lỗi dưới ô, không tìm
   - Loại hoa (`loai`)
     - Chọn loại có nhiều hoa → mọi hoa `trang_thai = 1`, `isDelete = 0` của loại đó
-    - Tham số `loai` trên URL không hợp lệ (#36) [Cần xác nhận BA/PO]
+    - Tham số `loai` trên URL không hợp lệ → "Kết quả (0)" + FC_37 (#36)
       - Mã không tồn tại (999)
       - `loai=abc`
       - `loai=-1`
@@ -136,9 +139,9 @@
 - Phân quyền
   - Khách vãng lai → vào trang và tìm được (SRS v3 4.1.3)
   - Thành viên đã đăng nhập → vào trang và tìm được (SRS v3 4.1.3)
-  - Quản trị viên (đã đăng nhập trang quản trị) mở `/tim-kiem-nang-cao` → được tìm hay bị chặn (cách chặn) [Cần xác nhận BA/PO] (#17)
+  - Quản trị viên (đã đăng nhập trang quản trị) mở `/tim-kiem-nang-cao` → chuyển về `/quan-tri/tong-quan` (#17)
   - Cả 3 tác nhân: hoa Ẩn khớp tiêu chí không xuất hiện (qa-log 12 #45)
-- Ảnh hưởng (phạm vi theo đề xuất QA – [Cần xác nhận BA/PO] #15)
+- Ảnh hưởng (#15)
   - Quản lý sản phẩm hoa
     - Thêm hoa "Hiển thị" khớp từ khóa → xuất hiện đầu kết quả, n tăng 1
     - Thêm hoa "Ẩn" khớp từ khóa → không xuất hiện, n không đổi

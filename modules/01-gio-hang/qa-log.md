@@ -14,7 +14,7 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | 4 | Thêm cùng sản phẩm (cộng dồn) vượt max thì xử lý thế nào? | Vẫn thông báo thêm vào giỏ thành công, nhưng số lượng trong giỏ không tăng | ✅ |
 | 5 | Số lượng đang là 1, bấm (−) thì disable nút hay xóa sản phẩm? | Cập nhật số lượng = 0 rồi tự động xóa sản phẩm khỏi giỏ | ✅ |
 | 6 | SRS cho giảm về 0 và số âm, nhưng web chặn cứng ở 1? | Theo SRS và câu trả lời số 5 | ✅ |
-| 7 | Nhập số lượng 0, số âm, trên 99, để trống, chữ, số thập phân thì xử lý thế nào? | – | ❓ |
+| 7 | Nhập số lượng 0, số âm, trên 99, để trống, chữ, số thập phân thì xử lý thế nào? | BA/PO (23/12): theo đề xuất QA – 0, số âm, chữ, ký tự đặc biệt, số thập phân, khoảng trắng → **không nhập được**; để trống → về **1**; trên 99 → về **1** (như qa-log 04 #11 – #15) | ✅ |
 
 ## 2. Danh sách sản phẩm trong giỏ
 
@@ -23,8 +23,8 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | 8 | Có giới hạn tổng số sản phẩm khác nhau trong 1 giỏ không? | Có, tối đa **20** sản phẩm, phân trang **10 sản phẩm/trang** | ✅ |
 | 9 | Khi xóa sản phẩm có popup xác nhận không? | Không có | ✅ |
 | 10 | Có xem được chi tiết sản phẩm từ giỏ hàng không? | Không cho xem | ✅ |
-| 11 | Thêm sản phẩm thứ 21 thì xử lý thế nào? | – | ❓ |
-| 12 | Xóa sản phẩm duy nhất ở trang 2 thì có tự quay về trang 1 không? | – | ❓ |
+| 11 | Thêm sản phẩm thứ 21 thì xử lý thế nào? | BA/PO (23/12): theo đề xuất QA – không thêm, báo "Giỏ hàng đã đầy. Vui lòng xoá bớt sản phẩm để tiếp tục." (như qa-log 04 #20) | ✅ |
+| 12 | Xóa sản phẩm duy nhất ở trang 2 thì có tự quay về trang 1 không? | BA/PO (23/12): theo đề xuất QA – tự về **trang 1** | ✅ |
 
 ## 3. Giá và trạng thái sản phẩm
 
@@ -41,8 +41,8 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 |---|---|---|---|
 | 17 | Giỏ hàng lưu theo tài khoản hay theo trình duyệt? | Theo tài khoản (tài khoản B không thấy giỏ của tài khoản A) | ✅ |
 | 18 | Guest đang ở trang giỏ hàng rồi đăng nhập thì ở lại giỏ hay về trang chủ? | Giữ nguyên ở trang giỏ hàng | ✅ |
-| 19 | Guest thêm sản phẩm rồi đăng nhập thì giỏ được gộp, bỏ hay thay? | – | ❓ |
-| 20 | Mở giỏ ở 2 tab, thay đổi ở 1 tab thì tab kia có đồng bộ không? | – | ❓ |
+| 19 | Guest thêm sản phẩm rồi đăng nhập thì giỏ được gộp, bỏ hay thay? | BA/PO (23/12): theo đề xuất QA – **gộp** giỏ khách vào giỏ tài khoản (như qa-log 04 #23) | ✅ |
+| 20 | Mở giỏ ở 2 tab, thay đổi ở 1 tab thì tab kia có đồng bộ không? | BA/PO (23/12): theo đề xuất QA – **không** tự đồng bộ, tải lại trang mới thấy | ✅ |
 
 ## 5. Khác
 
@@ -58,4 +58,14 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
-| 26 | Đang nhập số lượng (chưa rời ô, chưa nhấn Enter) mà nhấn F5 thì số lượng sau khi tải lại là giá trị cũ hay giá trị đang nhập? | – | ❓ |
+| 26 | Đang nhập số lượng (chưa rời ô, chưa nhấn Enter) mà nhấn F5 thì số lượng sau khi tải lại là giá trị cũ hay giá trị đang nhập? | BA/PO (23/12): theo đề xuất QA – giữ **giá trị cũ** | ✅ |
+
+## Bổ sung (23/12) – Khi chốt các câu còn mở
+
+| # | Câu hỏi | Trả lời | Trạng thái |
+|---|---|---|---|
+| 27 | Khi nhập số lượng, thành tiền và tổng tiền tính lại lúc nào (đang gõ / rời ô / nhấn Enter)? | BA/PO (23/12): theo đề xuất QA – khi **rời ô hoặc nhấn Enter** | ✅ |
+| 28 | Quản trị viên sửa tên / hình ảnh hoa đang có trong giỏ thì giỏ có đổi theo không? | BA/PO (23/12): theo đề xuất QA – có, **sau khi tải lại trang** | ✅ |
+| 29 | Thành viên A gọi API xem / sửa giỏ hàng của Thành viên B thì xử lý thế nào? | BA/PO (23/12): theo đề xuất QA – **từ chối**, giỏ của B không đổi | ✅ |
+| 30 | Phân trang giỏ hàng gồm những nút nào? | BA/PO (23/12): theo đề xuất QA – dạng `< 1 2 >`; `<` disable ở trang đầu, `>` disable ở trang cuối | ✅ |
+| 31 | Giỏ hàng trống thì nút "Thực hiện thanh toán" ẩn hay disable? | BA/PO (23/12): theo đề xuất QA – **ẩn** | ✅ |

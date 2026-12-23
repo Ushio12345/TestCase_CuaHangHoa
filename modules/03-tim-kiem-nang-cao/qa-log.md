@@ -6,6 +6,8 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 
 <!-- Số # chỉ tăng, không chèn giữa, không đánh lại. Câu mới thêm ở cuối (mục "Bổ sung …" nếu cần). -->
 
+> 23/12: BA/PO đồng ý đề xuất QA cho 11 câu còn mở (#12, #14, #15, #17, #18, #36, #42, #46 – #49).
+>
 > 28/11: BA/PO trả lời các câu #8 – #11, #19 – #41, #43 – #45 → ghi "BA/PO (28/11): …" và chuyển ✅.
 >
 > 27/11: SRS v3 bổ sung mục **4.1.3 Tìm kiếm nâng cao** → các câu SRS v3 trả lời được ghi "SRS v3 4.1.3: …"; phần chưa trả lời ghi "Còn hỏi: …" và giữ ❓.
@@ -30,23 +32,23 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | 9 | Không có kết quả → FC_37 "Không tìm thấy sản phẩm phù hợp" hiển thị ở đâu (vị trí khối kết quả)? Có hiện "KẾT QUẢ (0)" không? (srs-review #79) | SRS v3 4.1.3: không có sản phẩm thỏa tiêu chí → **FC_37** (nội dung: #43). BA/PO (28/11): vẫn hiện **"Kết quả (0)"**; FC_37 hiện **dưới khung tìm kiếm** | ✅ |
 | 10 | "KẾT QUẢ (N)": N = tổng số hoa phù hợp? Kết quả sắp theo thứ tự nào? Có phân trang (8 hoa / trang như qa-log 02 #4) và ô Sắp xếp không? (srs-review #80) | SRS v3 4.1.3: hiển thị "Kết quả (n)" và danh sách sản phẩm phù hợp. BA/PO (28/11): **n = tổng số hoa phù hợp** (không phải số hoa trên trang); thứ tự **như trang danh sách hoa** – mặc định "Mới nhất": `ngay_d` mới nhất trước, trùng ngày → tên A → Z (qa-log 02 #5, #20, #27); **không có ô Sắp xếp**; **có phân trang** kiểu `/hoa` (số trang 1, 2, 3… + nút chuyển trang), ẩn khi kết quả < 11 sản phẩm (chi tiết #37 – #42) | ✅ |
 | 11 | Thẻ kết quả gồm những thông tin nào (ảnh, loại, tên, giá, mô tả)? Tên / mô tả dài cắt mấy dòng, có tooltip không? Giá theo SRS `150.000đ` (trang đang hiển thị `880.000 đ`)? Ảnh lỗi → alt = tên hoa (qa-log 02 #25)? (srs-review #80) | SRS v3 4.1.3: thẻ gồm ảnh, loại hoa, tên, giá bán, mô tả, nút "Chi tiết", "Thêm vào giỏ"; giá `150.000đ`. BA/PO (28/11): tên và mô tả hiện **tối đa 20 ký tự** rồi "…" (≤ 20 ký tự hiện đủ); **không có tooltip**; ảnh lỗi / trống → **alt = tên hoa** (như 02 #25) | ✅ |
-| 12 | Nút "Chi tiết" (và bấm ảnh / tên) → `/hoa/[ma_hoa]`? Nút "Thêm vào giỏ" ở module 03 chỉ kiểm tra badge giỏ hàng (như qa-log 02 #6)? | SRS v3 4.1.3: thẻ có nút **"Chi tiết"** và **"Thêm vào giỏ"**; chức năng liên quan: Xem chi tiết sản phẩm và thêm vào giỏ hàng. Còn hỏi: "Chi tiết" / ảnh / tên → `/hoa/[ma_hoa]`?; "Thêm vào giỏ" chỉ kiểm tra badge? | ❓ |
+| 12 | Nút "Chi tiết" (và bấm ảnh / tên) → `/hoa/[ma_hoa]`? Nút "Thêm vào giỏ" ở module 03 chỉ kiểm tra badge giỏ hàng (như qa-log 02 #6)? | SRS v3 4.1.3: thẻ có nút **"Chi tiết"** và **"Thêm vào giỏ"**; chức năng liên quan: Xem chi tiết sản phẩm và thêm vào giỏ hàng. BA/PO (23/12): theo đề xuất QA – "Chi tiết" / ảnh / tên → `/hoa/[ma_hoa]`; "Thêm vào giỏ" chỉ kiểm tra badge | ✅ |
 | 13 | Sau khi tìm, các ô giữ giá trị đã nhập? F5 / Back / mở trực tiếp URL `?ten=&mota=&loai=` → tìm lại theo tham số? `loai` không tồn tại / là chữ → FC_37 (như qa-log 02 #12)? | SRS v3 4.1.3: tìm kiếm gọi `/tim-kiem-nang-cao?ten=...&mota=...&loai=...`. Phần còn hỏi đã tách theo trường → Tên sản phẩm #26 · Mô tả #34 · Loại hoa #35, #36 | ⤵ |
-| 14 | Các khối khác trên trang – cột trái "Giá sản phẩm" (10 khoảng giá), "Thống kê"; cột phải Thành viên, "Tìm kiếm nhanh" (nút "+", link "Tìm Kiếm Nâng Cao"), "Hoa đặc biệt" – test ở module 03 hay module khác? (srs-review #82) | SRS v3 4.1.3 bước 1: vào trang bằng link "Tìm kiếm nâng cao" ở khối "Tìm kiếm nhanh" (→ test điều hướng ở 03). Còn hỏi: các khối khác test ở module nào | ❓ |
+| 14 | Các khối khác trên trang – cột trái "Giá sản phẩm" (10 khoảng giá), "Thống kê"; cột phải Thành viên, "Tìm kiếm nhanh" (nút "+", link "Tìm Kiếm Nâng Cao"), "Hoa đặc biệt" – test ở module 03 hay module khác? (srs-review #82) | SRS v3 4.1.3 bước 1: vào trang bằng link "Tìm kiếm nâng cao" ở khối "Tìm kiếm nhanh" (→ test điều hướng ở 03). BA/PO (23/12): theo đề xuất QA – test ở module 02; module 03 chỉ test link vào trang | ✅ |
 
 ## C. Phân quyền & Ảnh hưởng
 
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
-| 15 | Phạm vi chức năng bị ảnh hưởng – QA đề xuất: Quản lý sản phẩm hoa (thêm / sửa tên, mô tả, loại, giá, ảnh / ẩn / hiện / xóa mềm → kết quả tìm kiếm), Quản lý loại hoa (thêm / đổi tên / xóa → danh sách Loại hoa, tìm theo loại), Chi tiết sản phẩm (nút Chi tiết), Giỏ hàng (nút Thêm vào giỏ). Đúng / thiếu? | – | ❓ |
+| 15 | Phạm vi chức năng bị ảnh hưởng – QA đề xuất: Quản lý sản phẩm hoa (thêm / sửa tên, mô tả, loại, giá, ảnh / ẩn / hiện / xóa mềm → kết quả tìm kiếm), Quản lý loại hoa (thêm / đổi tên / xóa → danh sách Loại hoa, tìm theo loại), Chi tiết sản phẩm (nút Chi tiết), Giỏ hàng (nút Thêm vào giỏ). Đúng / thiếu? | BA/PO (23/12): theo đề xuất QA – đúng phạm vi đã nêu | ✅ |
 | 16 | Dev phụ trách chức năng Tìm kiếm nâng cao? Thời điểm có build test và ngày go-live? | BA/PO (10/12, theo qa-log 05 #1): không theo dõi Dev, ngày build test, go-live | ✅ |
 
 ## Bổ sung (27/11) – SRS v3
 
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
-| 17 | SRS v3 4.1.3 ghi tác nhân chỉ gồm **Khách vãng lai, Thành viên**, trong khi ma trận phân quyền "Tìm kiếm & lọc hoa" cho phép cả Quản trị viên. Quản trị viên có bị chặn Tìm kiếm nâng cao không? Nếu có, chặn thế nào (ẩn link / chuyển hướng / thông báo)? Trang khách coi Quản trị viên là chưa đăng nhập (qa-log 02 #30) → phân biệt bằng cách nào? (srs-review #83) | – | ❓ |
-| 18 | Ảnh màn hình v3: chọn Loại hoa = "Hoa Hồng" thì Danh mục bên trái tô sáng "Hoa Hồng". Danh mục có đồng bộ theo Loại hoa đã chọn không? Ngược lại, bấm một loại ở Danh mục khi đang ở trang nâng cao thì đổi Loại hoa / kết quả hay chuyển sang `/hoa?loai=N`? (srs-review #85) | – | ❓ |
+| 17 | SRS v3 4.1.3 ghi tác nhân chỉ gồm **Khách vãng lai, Thành viên**, trong khi ma trận phân quyền "Tìm kiếm & lọc hoa" cho phép cả Quản trị viên. Quản trị viên có bị chặn Tìm kiếm nâng cao không? Nếu có, chặn thế nào (ẩn link / chuyển hướng / thông báo)? Trang khách coi Quản trị viên là chưa đăng nhập (qa-log 02 #30) → phân biệt bằng cách nào? (srs-review #83) | BA/PO (23/12): theo đề xuất QA – **có**, chuyển về `/quan-tri/tong-quan` | ✅ |
+| 18 | Ảnh màn hình v3: chọn Loại hoa = "Hoa Hồng" thì Danh mục bên trái tô sáng "Hoa Hồng". Danh mục có đồng bộ theo Loại hoa đã chọn không? Ngược lại, bấm một loại ở Danh mục khi đang ở trang nâng cao thì đổi Loại hoa / kết quả hay chuyển sang `/hoa?loai=N`? (srs-review #85) | BA/PO (23/12): theo đề xuất QA – Danh mục **tô sáng theo** Loại hoa đã chọn; bấm một loại ở Danh mục → sang `/hoa?loai=N` | ✅ |
 
 ## D. Câu hỏi theo từng trường (tách từ #3 – #6, #13 – 27/11)
 
@@ -81,7 +83,7 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
 | 35 | Sau khi tìm, ô Loại hoa có **giữ lựa chọn** không? F5 / Back → giữ lựa chọn và kết quả? Mở trực tiếp URL `?loai=N` (N là mã loại tồn tại) → tự chọn loại N và tìm theo loại đó? (từ #13) | BA/PO (28/11): sau khi tìm Loại hoa **về "Tất cả các loài"**; F5 / Back → **giữ kết quả**; mở trực tiếp URL `?loai=N` (N tồn tại) → **tìm theo loại N** | ✅ |
-| 36 | Tham số `loai` trên URL **không hợp lệ** – mã không tồn tại (999), loại vừa bị xóa, chữ (`abc`), số âm, `' OR '1'='1` → hiển thị FC_37, bỏ qua tiêu chí Loại hoa (như "Tất cả các loài"), hay báo lỗi? (từ #6, #13) | – | ❓ |
+| 36 | Tham số `loai` trên URL **không hợp lệ** – mã không tồn tại (999), loại vừa bị xóa, chữ (`abc`), số âm, `' OR '1'='1` → hiển thị FC_37, bỏ qua tiêu chí Loại hoa (như "Tất cả các loài"), hay báo lỗi? (từ #6, #13) | BA/PO (23/12): theo đề xuất QA – "Kết quả (0)" + **FC_37** | ✅ |
 
 ## Bổ sung (28/11) – Phân trang kết quả (từ #10)
 
@@ -97,7 +99,7 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
 | 41 | Nút chuyển trang hiển thị chữ "Trước" / "Tiếp" (câu trả lời #10 ngày 28/11) hay biểu tượng `<` `>` như `/hoa` (qa-log 02 #24)? (từ #38) | BA/PO (28/11): **như trang danh sách hoa** – biểu tượng `<` `>` (dạng `< 1 2 3 >`) | ✅ |
-| 42 | URL không có tham số trang (#39) → đang ở trang ≥ 2 bấm F5 / Back thì về trang 1 (giữ kết quả tìm) hay giữ trang đang xem? (từ #39) | – | ❓ |
+| 42 | URL không có tham số trang (#39) → đang ở trang ≥ 2 bấm F5 / Back thì về trang 1 (giữ kết quả tìm) hay giữ trang đang xem? (từ #39) | BA/PO (23/12): theo đề xuất QA – về **trang 1**, giữ kết quả tìm | ✅ |
 | 43 | Nội dung FC_37 khác nhau ở 3 chỗ trong SRS v3: 4.1.2 "Không có sản phẩm nào khớp với từ khóa" · 4.1.3 "Không có sản phẩm nào thỏa mãn các tiêu chí đã nhập" · Danh mục thông báo "Không tìm thấy sản phẩm phù hợp". Trang nâng cao hiển thị nội dung nào? (srs-review #86) | BA/PO (28/11): **"Không có sản phẩm nào thỏa mãn các tiêu chí đã nhập"** | ✅ |
 
 ## Bổ sung (28/11) – Ký tự không hợp lệ (tách từ #24, #32)
@@ -118,7 +120,7 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
-| 46 | Cả ô Tên sản phẩm và ô Mô tả cùng có ký tự không hợp lệ rồi bấm "Tìm kiếm" → hiện lỗi dưới **cả 2 ô** cùng lúc, hay chỉ ô đầu tiên? (#44, #45) | – | ❓ |
+| 46 | Cả ô Tên sản phẩm và ô Mô tả cùng có ký tự không hợp lệ rồi bấm "Tìm kiếm" → hiện lỗi dưới **cả 2 ô** cùng lúc, hay chỉ ô đầu tiên? (#44, #45) | BA/PO (23/12): theo đề xuất QA – lỗi dưới **cả 2 ô** | ✅ |
 
 ## Bổ sung (28/11) – Phím Enter
 
@@ -128,16 +130,16 @@ SRS 4.1.3 B2 chỉ ghi "bấm nút 'Tìm kiếm'" ([Sự kiện: Bấm gửi bi�
 
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
-| 47 | Đang ở ô Tên sản phẩm nhấn Enter → có tìm kiếm như bấm "Tìm kiếm" không (gồm báo lỗi ký tự không hợp lệ #44, không tìm khi trống cả 3 tiêu chí)? | – | ❓ |
+| 47 | Đang ở ô Tên sản phẩm nhấn Enter → có tìm kiếm như bấm "Tìm kiếm" không (gồm báo lỗi ký tự không hợp lệ #44, không tìm khi trống cả 3 tiêu chí)? | BA/PO (23/12): theo đề xuất QA – **có**, như bấm "Tìm kiếm" | ✅ |
 
 ### Mô tả (`mota`)
 
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
-| 48 | Đang ở ô Mô tả nhấn Enter → có tìm kiếm như bấm "Tìm kiếm" không (gồm báo lỗi ký tự không hợp lệ #45, không tìm khi trống cả 3 tiêu chí)? | – | ❓ |
+| 48 | Đang ở ô Mô tả nhấn Enter → có tìm kiếm như bấm "Tìm kiếm" không (gồm báo lỗi ký tự không hợp lệ #45, không tìm khi trống cả 3 tiêu chí)? | BA/PO (23/12): theo đề xuất QA – **có**, như bấm "Tìm kiếm" | ✅ |
 
 ### Loại hoa (`loai`)
 
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
-| 49 | Đang focus ô Loại hoa nhấn Enter → tìm kiếm ngay, hay chỉ mở / chọn danh sách loại hoa? | – | ❓ |
+| 49 | Đang focus ô Loại hoa nhấn Enter → tìm kiếm ngay, hay chỉ mở / chọn danh sách loại hoa? | BA/PO (23/12): theo đề xuất QA – chỉ mở / chọn danh sách, **không** tìm ngay | ✅ |
