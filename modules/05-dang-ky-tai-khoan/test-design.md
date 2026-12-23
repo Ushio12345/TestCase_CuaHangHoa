@@ -178,7 +178,7 @@
   - Gọi trực tiếp `POST /api/auth/register` với `gioi_tinh` = 2 → máy chủ từ chối, không tạo bản ghi (#49)
 - Ảnh hưởng (#13)
   - Đăng nhập khách hàng: tài khoản vừa đăng ký đăng nhập được bằng Tên đăng nhập + Mật khẩu đã nhập
-  - Quản lý thành viên: thành viên mới xuất hiện trong danh sách `/quan-tri/thanh-vien` với thông tin đã đăng ký
+  - Quản lý thành viên: thành viên mới xuất hiện trong danh sách `/quan-tri/thanh-vien` (họ tên, tên đăng nhập); bấm "XEM" → đúng SĐT, email, địa chỉ, giới tính đã đăng ký
   - Thống kê tổng quan: "Tổng số khách hàng" tăng 1, thành viên mới có trong "khách hàng mới" (SRS v3 4.2.2 B4, B5)
   - Thống kê trang khách: "Số khách hàng" ở khối "Thống kê" tăng 1
   - Cập nhật thông tin cá nhân: `/tai-khoan` hiển thị đúng Họ, Tên, Số điện thoại, Email, Địa chỉ, Giới tính đã đăng ký

@@ -147,5 +147,5 @@
     - Email / SĐT cũ của Thành viên A (đã đổi) → đăng ký được
     - Email mới của Thành viên A → FC_10
   - Thanh toán (07): Địa chỉ điền sẵn, họ tên / SĐT người nhận = dữ liệu mới (qa-log 07 #3, #7)
-  - Quản lý thành viên (14): hiển thị dữ liệu mới của Thành viên A
+  - Quản lý thành viên (14): danh sách hiển thị họ tên mới của Thành viên A; bấm "XEM" → SĐT, email, địa chỉ mới
   - Header / khung tài khoản: "Chào, <Tên đăng nhập>!" không đổi sau cập nhật (#5)
