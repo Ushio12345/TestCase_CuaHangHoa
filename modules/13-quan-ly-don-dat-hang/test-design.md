@@ -1,0 +1,264 @@
+# Quản lý đơn đặt hàng
+
+> Nguồn: SRS v3 – Quản lý đơn đặt hàng (Xác nhận giao đơn hàng, Xóa đơn hàng, ảnh "Trang quản lý đơn đặt hàng"), sơ đồ trạng thái, bảng `don_dat_hang` / `ct_don_dat_hang`, ma trận phân quyền, FC_33, BR-03 · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ.
+> Mỗi node có ID ứng với 1 TC trong [test-cases.xlsx](test-cases.xlsx). Node `[Cần xác nhận BA/PO]` chưa có TC, chờ trả lời qa-log.
+> TC trùng với module khác vẫn được viết (Notes ghi "Trùng <module> TC_xx").
+> Checklist form: không áp dụng (module không có ô nhập). Checklist trường ảnh: chỉ áp dụng phần hiển thị ảnh hoa ở chi tiết đơn (ảnh lỗi / trống → alt tên hoa, qa-log #36).
+> Lỗi cố ý: số 9 (đơn không có chi tiết – DS_10, XOA_09, CT_15), số 11 (`/api/orders` – DS_56). Số 7 không liệt kê `updateOrderStatus`, `deleteOrder` → test theo ma trận (401).
+
+- Danh sách đơn đặt hàng
+  - Function
+    - Mở trang Quản lý đơn đặt hàng
+      - Bấm menu "Quản lý đơn đặt hàng" → mở /quan-tri/don-hang (DS_01)
+      - Truy cập URL trực tiếp khi đã đăng nhập → hiển thị danh sách (DS_02)
+    - Thông tin hiển thị của từng đơn hàng
+      - Bảng gồm 6 cột Mã ĐH, Khách hàng, Ngày đặt, Nơi giao, Trạng thái, Hành động (DS_03)
+      - Mã ĐH hiển thị dạng #ma_dh (DS_04)
+      - Khách hàng hiển thị ho_kh ten_kh của người đặt (DS_05)
+      - Ngày đặt hiển thị dd/MM/yyyy HH:mm (DS_06)
+      - Nơi giao hiển thị đúng noi_giao của đơn (DS_07)
+      - Đơn chưa giao → nhãn "Chưa giao", nút "Xác nhận đã giao" và "Xóa" (DS_08)
+      - Đơn đã giao → nhãn "Đã giao hàng", không có nút xác nhận, có nút "Xóa" (DS_09)
+      - Đơn không có chi tiết (lỗi cố ý số 9) vẫn hiển thị trong danh sách (DS_10)
+    - Số lượng, thứ tự và phân trang danh sách
+      - Không có đơn → "Chưa có đơn hàng nào." (DS_11)
+      - 1 đơn → hiển thị 1 dòng (DS_12)
+      - Sắp xếp theo ngày đặt mới → cũ (DS_13)
+      - Mã đơn nhỏ hơn nhưng ngày đặt mới hơn → đứng trên (DS_14)
+      - 19 đơn (max − 1) → 1 trang (DS_15)
+      - 20 đơn (max) → 1 trang 20 dòng (DS_16)
+      - 21 đơn (max + 1) → trang 1: 20 đơn, trang 2: 1 đơn (DS_17)
+      - Bấm số trang 2 → hiển thị đơn thứ 21 – 40 (DS_18)
+      - Bấm nút trang cuối → hiển thị trang cuối (DS_19)
+      - Bấm ">" ở trang 1 → trang 2 (DS_20)
+      - Bấm "<" ở trang 2 → trang 1 (DS_21)
+      - Nhiều trang → thanh phân trang dạng < 1 2 3 ... cuối > (DS_22)
+      - Trang 1 → nút "<" disable, nút ">" bật (DS_23)
+      - Trang cuối → nút ">" disable, nút "<" bật (DS_24)
+      - Trang giữa → nút "<" và ">" đều bật (DS_25)
+      - 3 trang (60 đơn) → < 1 2 3 >, không có "..." (DS_26)
+      - 1 đơn (1 trang) → ẩn thanh phân trang (DS_27)
+    - Cập nhật danh sách theo thời gian thực
+      - Thành viên đặt đơn mới → đơn tự hiện đầu trang 1, không cần tải lại (DS_28)
+      - F5 → danh sách khớp CSDL (DS_29)
+      - Đơn được xác nhận giao ở tab khác → tab đang mở tự đổi "Đã giao hàng" (DS_30)
+      - Đơn bị xóa ở tab khác → tab đang mở tự bỏ dòng đơn (DS_31)
+  - Validation
+    - Không áp dụng: danh sách không có ô nhập, không có tìm kiếm / lọc (qa-log #12)
+  - UI
+    - Giao diện mặc định
+      - Tiêu đề trang "Quản lý đơn đặt hàng" theo SRS (DS_32)
+      - Menu bên trái ghi "Quản lý đơn đặt hàng" (DS_33)
+      - Nhãn "Chưa giao" màu cam, "Đã giao hàng" màu xanh (DS_34)
+      - Nơi giao 200 ký tự → 1 dòng, cắt "..." theo độ rộng cột (DS_35)
+      - Nơi giao bị cắt "..." → xem đầy đủ ở trang chi tiết đơn (13.4, qa-log #41)
+      - Họ tên khách hàng dài 100 ký tự → không vỡ bảng (DS_36)
+    - Behavior
+      - Tab / Shift+Tab đi qua nút theo thứ tự dòng, có viền focus (DS_37)
+      - Enter trên nút "Xác nhận đã giao" đang focus → mở popup xác nhận (DS_38)
+      - Hover nút, số trang → con trỏ tay, có hiệu ứng (DS_39)
+      - Hover nút "<" đang disable → không có hiệu ứng (DS_40)
+      - Click nhiều lần số trang 2 → chuyển 1 lần (DS_41)
+      - Kéo chọn văn bản trong bảng → sao chép được (DS_42)
+      - Cuộn trang 20 dòng mượt, không vỡ bố cục (DS_43)
+      - Back / Forward giữa Tổng quan và Quản lý đơn đặt hàng (DS_44)
+      - Mở trang ở tab mới → hiển thị đúng (DS_45)
+      - Zoom 50% – 200% không vỡ bố cục (DS_46)
+      - Mạng chậm → có trạng thái đang tải (DS_47)
+    - Responsive
+      - Tablet 768px: bảng không vỡ (DS_48)
+      - Mobile 375px: bảng không vỡ (DS_49)
+  - Phân quyền
+    - Bảo vệ trang Quản lý đơn đặt hàng khỏi người không có quyền quản trị
+      - Khách vãng lai mở URL → /quan-tri/dang-nhap (DS_50)
+      - Thành viên mở URL → /quan-tri/dang-nhap (DS_51)
+      - admin_token hết hạn, F5 → /quan-tri/dang-nhap (DS_52)
+      - Khách vãng lai mở URL → không thấy dữ liệu trước khi chuyển hướng (DS_53)
+      - Cookie admin_token bị sửa → về trang đăng nhập (DS_54)
+      - Dùng mã xác thực Thành viên làm admin_token → bị chặn (DS_55)
+      - Thành viên gọi /api/orders không userId → chỉ thấy đơn của mình (DS_56)
+  - Ảnh hưởng
+    - Đơn hàng từ chức năng khác hiển thị đúng
+      - Thanh toán (07): đơn mới "Chưa giao", nơi giao đúng địa chỉ đã nhập (DS_57)
+      - Thanh toán (07): địa chỉ nhiều dòng → nơi giao hiển thị 1 dòng gộp (DS_58)
+      - Thống kê (10): tổng số đơn = số đơn trong danh sách (DS_59)
+- Xác nhận giao đơn hàng
+  - Function
+    - Popup xác nhận giao đơn hàng
+      - Bấm "Xác nhận đã giao" → popup xác nhận, đơn chưa đổi trạng thái (GIAO_01)
+      - Bấm "Đóng" trên popup → đóng popup, vẫn "Chưa giao" (GIAO_02)
+      - Nhấn Esc khi popup mở → đóng popup, vẫn "Chưa giao" (GIAO_03)
+      - Bấm ra ngoài popup → đóng popup, vẫn "Chưa giao" (GIAO_04)
+    - Xác nhận giao đơn hàng thành công
+      - Đồng ý trên popup → popup thành công, nhãn "Đã giao hàng", hien_trang = 1, ngay_gh = NOW() (GIAO_05)
+      - Sau khi xác nhận, F5 → vẫn "Đã giao hàng" (GIAO_06)
+      - Sau khi xác nhận, ngày giao không hiển thị trên danh sách (GIAO_07)
+      - Đơn nhiều sản phẩm → xác nhận thành công, chi tiết đơn không đổi (GIAO_08)
+      - Xác nhận 1 đơn không ảnh hưởng đơn khác (GIAO_09)
+      - Xác nhận đơn ở trang 2 → vị trí đơn không đổi (GIAO_10)
+    - Đơn hàng đã giao không xác nhận lại được
+      - Đơn đã giao → không có nút "Xác nhận đã giao" (GIAO_11)
+      - Đơn đã giao → không có thao tác đổi về "Chưa giao" (GIAO_12)
+    - Xác nhận giao đơn hàng thất bại
+      - Đơn đã được xác nhận ở tab khác → báo lỗi, ngay_gh không đổi, tải lại dòng (GIAO_13)
+      - Đơn đã bị xóa sau khi trang đã tải → báo lỗi, không tạo lại đơn (GIAO_14)
+      - Server trả lỗi 500 → thông báo lỗi, giữ "Chưa giao" (GIAO_15)
+      - Mất mạng khi xác nhận → thông báo lỗi, giữ "Chưa giao" (GIAO_16)
+      - Phiên quản trị hết khi xác nhận → về trang đăng nhập, không cập nhật (GIAO_17)
+  - Validation
+    - Kiểm tra tham số khi gọi trực tiếp updateOrderStatus
+      - Trạng thái = 0 cho đơn đã giao → từ chối (GIAO_18)
+      - Trạng thái = 2 → từ chối (GIAO_19)
+      - Trạng thái = -1 → từ chối (GIAO_20)
+      - Trạng thái là chữ → từ chối (GIAO_21)
+      - Trạng thái = 1 cho đơn đã giao → báo lỗi, ngay_gh không đổi (GIAO_22)
+      - ma_dh không tồn tại → báo lỗi (GIAO_23)
+      - ma_dh là chữ → báo lỗi (GIAO_24)
+      - ma_dh = 0 / -1 → báo lỗi (GIAO_25)
+      - ma_dh trống → báo lỗi (GIAO_26)
+  - UI
+    - Giao diện mặc định
+      - Nút "Xác nhận đã giao" đúng tên SRS, chỉ ở đơn chưa giao (GIAO_27)
+      - Popup xác nhận: giữa màn hình, nội dung đọc được, đủ nút (GIAO_28)
+      - Popup thành công: nội dung phù hợp, đọc được (GIAO_29)
+    - Behavior
+      - Tab vào popup, Enter / Space trên nút đang focus → thực hiện (GIAO_30)
+      - Double click "Xác nhận đã giao" → chỉ 1 popup (GIAO_31)
+      - Spam nút "Xác nhận giao" → cập nhật 1 lần, 1 popup thành công (GIAO_32)
+      - Hover nút "Xác nhận đã giao" và nút trong popup → con trỏ tay (GIAO_33)
+      - F5 khi popup xác nhận đang mở → không cập nhật (GIAO_34)
+      - Mạng chậm → có trạng thái chờ, nút bị khóa (GIAO_35)
+      - Zoom 50% – 200% popup không vỡ (GIAO_36)
+    - Responsive
+      - Tablet 768px: nút và popup hiển thị đủ (GIAO_37)
+      - Mobile 375px: nút và popup hiển thị đủ (GIAO_38)
+  - Phân quyền
+    - Chặn người không có quyền xác nhận giao đơn hàng
+      - Khách vãng lai gọi updateOrderStatus → 401 (GIAO_39)
+      - Thành viên gọi updateOrderStatus → 401 (GIAO_40)
+      - admin_token bị sửa → từ chối (GIAO_41)
+  - Ảnh hưởng
+    - Chức năng khác sau khi xác nhận giao
+      - Thống kê (10): doanh thu tăng đúng tổng tiền đơn (GIAO_42)
+      - Thống kê (10): tổng số đơn không đổi (GIAO_43)
+      - Thống kê (10): trạng thái đơn trong 5 đơn mới nhất → "Đã giao hàng" (GIAO_44)
+      - Thành viên (14): đơn đã giao vẫn chặn xóa thành viên (FC_34) (GIAO_45)
+- Xóa đơn hàng
+  - Function
+    - Hộp thoại xác nhận xóa
+      - Bấm "Xóa" đơn đã giao → hiển thị hộp thoại xác nhận, đơn chưa bị xóa (XOA_01)
+      - Bấm "Đóng" trên hộp thoại → đóng, đơn còn (XOA_02)
+      - Nhấn Esc khi hộp thoại mở → đóng, đơn còn (XOA_03)
+      - Bấm ra ngoài hộp thoại → đóng, đơn còn (XOA_04)
+    - Xóa đơn hàng đã giao thành công
+      - Xóa đơn đã giao 3 sản phẩm → "Đã xoá thành công", xóa đơn và 3 dòng chi tiết (XOA_05)
+      - Xóa đơn đã giao 1 sản phẩm → xóa đơn và 1 dòng chi tiết (XOA_06)
+      - Xóa xong, F5 → đơn không xuất hiện lại (XOA_07)
+      - Đơn có hoa đã xóa → xóa đơn thành công, bản ghi hoa giữ nguyên (XOA_08)
+      - Đơn không có chi tiết (lỗi cố ý số 9) → xóa thành công (XOA_09)
+      - Xóa 1 đơn không ảnh hưởng đơn khác của cùng khách hàng (XOA_10)
+      - Xóa đơn duy nhất → "Chưa có đơn hàng nào." (XOA_11)
+      - 21 đơn, xóa 1 đơn ở trang 1 → trang 1 còn 20 đơn, hết trang 2 (XOA_12)
+      - Xóa đơn duy nhất ở trang cuối → ở lại trang đó, không còn đơn (XOA_13)
+    - Xóa đơn hàng sau khi xác nhận giao
+      - Đơn chưa giao → xác nhận giao → xóa thành công (XOA_14)
+    - Xóa đơn hàng chưa giao bị chặn
+      - Đơn chưa giao có nút "Xóa" (XOA_15)
+      - Bấm "Xóa" đơn chưa giao → popup FC_33 ngay, đơn còn (XOA_16)
+      - Đóng popup FC_33 → ở lại danh sách, đơn vẫn "Chưa giao" (XOA_17)
+    - Xóa đơn hàng thất bại
+      - Lỗi giữa 2 lệnh DELETE → rollback, đơn và chi tiết còn nguyên, thông báo lỗi (XOA_18)
+      - Đơn đã bị xóa ở tab khác → lỗi "Không tìm thấy sản phẩm" (XOA_19)
+      - Server trả lỗi 500 → popup báo lỗi, đơn còn (XOA_20)
+      - Mất mạng khi xóa → popup báo lỗi, đơn còn (XOA_21)
+      - Phiên quản trị hết khi xóa → về trang đăng nhập, không xóa (XOA_22)
+  - Validation
+    - Kiểm tra tham số khi gọi trực tiếp deleteOrder
+      - Gọi trực tiếp với đơn chưa giao → máy chủ chặn FC_33 (XOA_23)
+      - ma_dh không tồn tại → báo lỗi, không xóa gì (XOA_24)
+      - ma_dh là chữ → báo lỗi, không xóa gì (XOA_25)
+      - ma_dh = 0 / -1 → báo lỗi, không xóa gì (XOA_26)
+      - ma_dh trống → báo lỗi, không xóa gì (XOA_27)
+  - UI
+    - Giao diện mặc định
+      - Nút "Xóa" đúng tên SRS, có ở mọi dòng (XOA_28)
+      - Popup FC_33 đúng nội dung, giữa màn hình (XOA_29)
+      - Thông báo "Đã xoá thành công" đúng nội dung (XOA_30)
+    - Behavior
+      - Tab đến nút "Xóa", Enter → thực hiện như bấm chuột (XOA_31)
+      - Spam "Xóa" đơn chưa giao → chỉ 1 popup FC_33 (XOA_32)
+      - Bấm liên tục khi xóa đơn đã giao → xử lý 1 lần (XOA_33)
+      - Hover nút "Xóa" → con trỏ tay, đổi màu (XOA_34)
+      - Mạng chậm khi xóa → có trạng thái chờ, nút bị khóa (XOA_35)
+      - F5 khi đang xử lý xóa → đơn bị xóa hết hoặc giữ nguyên hết (XOA_36)
+      - Back sau khi xóa → đơn đã xóa không hiện lại (XOA_37)
+      - Zoom 50% – 200% popup FC_33 không vỡ (XOA_38)
+    - Responsive
+      - Tablet 768px: nút "Xóa" và popup hiển thị đủ (XOA_39)
+      - Mobile 375px: nút "Xóa" và popup hiển thị đủ (XOA_40)
+  - Phân quyền
+    - Chặn người không có quyền xóa đơn hàng
+      - Khách vãng lai gọi deleteOrder → 401 (XOA_41)
+      - Thành viên gọi deleteOrder → 401 (XOA_42)
+      - admin_token bị sửa → từ chối (XOA_43)
+  - Ảnh hưởng
+    - Chức năng khác sau khi xóa đơn hàng
+      - Thanh toán (07): đơn vừa đặt → xóa bị chặn FC_33 (XOA_44)
+      - Thống kê (10): tổng số đơn −1, đơn rời 5 đơn mới nhất (XOA_45)
+      - Thống kê (10): doanh thu giảm đúng tổng tiền đơn (XOA_46)
+      - Thống kê (10): xóa đơn chưa giao bị chặn → số liệu không đổi (XOA_47)
+      - Thành viên (14): xóa hết đơn → xóa được thành viên (XOA_48)
+      - Thành viên (14): còn 1 đơn → vẫn FC_34 (XOA_49)
+      - Sản phẩm hoa (12): xóa đơn → hoa trong đơn vẫn còn ở danh sách hoa (XOA_50)
+- Chi tiết đơn hàng
+  - Function
+    - Mở chi tiết đơn hàng
+      - Bấm vào dòng đơn → hiển thị chi tiết đơn đó (CT_01)
+      - Mở chi tiết 2 đơn khác nhau → mỗi đơn đúng hoa của đơn đó (CT_02)
+      - Bấm "Trở về" → quay về trang Quản lý đơn đặt hàng (CT_03)
+      - URL chi tiết với mã đơn không tồn tại → trang 404 (CT_04)
+      - URL chi tiết với mã đơn không phải số → trang 404 (CT_05)
+    - Thông tin chi tiết đơn hàng
+      - Thông tin chung: mã đơn, khách hàng, ngày đặt, nơi giao, trạng thái (CT_06)
+      - Nơi giao 200 ký tự → hiển thị đầy đủ trên trang chi tiết (CT_07)
+      - Mỗi dòng gồm ảnh, tên hoa, đơn giá, số lượng, thành tiền (CT_08)
+      - Thành tiền = gia_ban × sl_dat (CT_09)
+      - Tổng tiền = tổng thành tiền các dòng (CT_10)
+      - Đơn giá lấy gia_ban lúc đặt (CT_11)
+      - Đơn 1 sản phẩm → 1 dòng (CT_12)
+      - Hoa đã xóa → vẫn hiển thị, làm mờ (CT_13)
+      - Hoa đã xóa vẫn tính vào tổng tiền (CT_14)
+      - Đơn không có chi tiết (lỗi cố ý số 9) → hiển thị phù hợp, không lỗi (CT_15)
+    - Ảnh hoa trong chi tiết đơn hàng
+      - Hoa có ảnh hợp lệ → hiển thị ảnh (CT_16)
+      - Ảnh hoa lỗi (link 404) → hiển thị alt tên hoa (CT_17)
+      - Hoa không có ảnh (hinh_anh NULL) → hiển thị alt tên hoa (CT_18)
+  - Validation
+    - Không áp dụng: chi tiết đơn chỉ xem, không có ô nhập
+  - UI
+    - Giao diện mặc định
+      - Tiền dạng 150.000đ ở đơn giá, thành tiền, tổng tiền (CT_19)
+      - Tên hoa dài 20 ký tự → không vỡ bố cục (CT_20)
+      - Đơn 20 sản phẩm → hiển thị đủ 20 dòng (CT_21)
+    - Behavior
+      - Hover nút "Trở về" → con trỏ tay, đổi màu (CT_22)
+      - Hover dòng đơn → con trỏ tay (CT_23)
+      - Click nhiều lần vào dòng → mở chi tiết 1 lần (CT_24)
+      - Bấm nút "Xóa" trên dòng → không mở nhầm chi tiết (CT_25)
+      - Back trình duyệt → về danh sách đơn (CT_26)
+      - F5 trên trang chi tiết → vẫn hiển thị chi tiết đơn (CT_27)
+      - Zoom 50% – 200% chi tiết không vỡ (CT_28)
+      - Mạng chậm → có trạng thái đang tải khi mở chi tiết (CT_29)
+    - Responsive
+      - Tablet 768px: chi tiết hiển thị đủ (CT_30)
+      - Mobile 375px: chi tiết hiển thị đủ (CT_31)
+  - Phân quyền
+    - Bảo vệ trang chi tiết đơn hàng khỏi người không có quyền quản trị
+      - Khách vãng lai mở URL trang chi tiết → /quan-tri/dang-nhap (CT_32)
+      - Thành viên mở URL trang chi tiết → /quan-tri/dang-nhap (CT_33)
+  - Ảnh hưởng
+    - Chi tiết đơn sau thay đổi ở chức năng khác
+      - Thanh toán (07): đơn mới → chi tiết đúng hoa, số lượng, đơn giá trong giỏ (CT_34)
+      - Sản phẩm hoa (12): sửa giá sau khi đặt → đơn giá giữ giá cũ (CT_35)
+      - Sản phẩm hoa (12): xóa hoa sau khi đặt → hoa làm mờ, tổng tiền không đổi (CT_36)
+      - Xác nhận giao (13.2): chi tiết đơn không đổi sau khi xác nhận (CT_37)
