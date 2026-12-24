@@ -36,6 +36,7 @@
       - Trang giữa → nút "<" và ">" đều bật (DS_22)
       - 60 tin = 3 trang → < 1 2 3 >, không có "..." (DS_23)
       - 101 tin = 6 trang → < 1 2 3 ... 6 > (DS_24)
+      - Đang ở trang 5 / 10 → < 1 ... 4 5 6 ... 10 > (DS_54)
     - Cập nhật và tải danh sách
       - F5 → danh sách khớp CSDL (DS_25)
       - Có tin mới đăng ở tab khác → không tự hiện, F5 mới hiện (DS_26)
@@ -117,8 +118,8 @@
       - "LÀM LẠI" → xóa thông báo lỗi đang hiện (DANG_32)
     - Rời khỏi form Đăng tin tức bằng nút quay lại
       - Chưa nhập gì, bấm quay lại → về danh sách, không hỏi (DANG_33)
-      - Đã nhập dở, bấm quay lại, chọn "Không" → về danh sách, không lưu (DANG_34)
-      - Đã nhập dở, bấm quay lại, chọn "Có" → lưu tin (DANG_35)
+      - Đã nhập dở, bấm quay lại, chọn không thoát → ở lại form, giữ dữ liệu (DANG_34)
+      - Đã nhập dở, bấm quay lại, đồng ý thoát → về danh sách, không lưu (DANG_35)
     - Đăng tin thất bại do hệ thống hoặc hết phiên
       - Server trả lỗi 500 khi đăng → thông báo lỗi, không lưu, giữ dữ liệu (DANG_36)
       - Mất mạng khi đăng → thông báo lỗi, không lưu, giữ dữ liệu (DANG_37)
@@ -188,8 +189,9 @@
       - Copy / paste vào các ô (DANG_93)
       - Gửi form lỗi → cuộn đến ô lỗi đầu tiên (DANG_94)
       - Cuộn trong ô Nội dung dài (DANG_95)
-      - F5 khi đang nhập → popup hỏi, chọn "Không" thì mất dữ liệu (DANG_96)
-      - Đóng tab khi đang nhập → popup hỏi, chọn "Không" thì không lưu (DANG_97)
+      - F5 khi đang nhập → popup hỏi có muốn thoát không, đồng ý thì mất dữ liệu (DANG_96)
+      - Đóng tab khi đang nhập → popup hỏi có muốn thoát không, đồng ý thì không lưu (DANG_97)
+      - Back khi đang nhập → popup hỏi có muốn thoát không: đồng ý thì không lưu, không thì ở lại form (DANG_114)
       - F5 ngay sau khi bấm đăng → tối đa 1 tin (DANG_98)
       - Back sau khi đăng → không tạo tin thứ 2 (DANG_99)
       - Resize, zoom 50% – 200% → form không vỡ (DANG_100)
@@ -283,8 +285,8 @@
       - Trang khách không có nút đăng, sửa, xóa tin (KH_55)
   - Ảnh hưởng
     - Tài khoản quản trị không vào được trang tin tức phía khách
-      - Quản trị viên mở /tin-tuc → /quan-tri/tong-quan (KH_56)
-      - Quản trị viên mở URL chi tiết tin → /quan-tri/tong-quan (KH_57)
-      - Đang mở /tin-tuc, đăng nhập quản trị ở tab khác, F5 → /quan-tri/tong-quan (KH_58)
+      - Quản trị viên mở /tin-tuc → popup, về trang chủ / (KH_56)
+      - Quản trị viên mở URL chi tiết tin → popup, về trang chủ / (KH_57)
+      - Đang mở /tin-tuc, đăng nhập quản trị ở tab khác, F5 → popup, về trang chủ / (KH_58)
       - Đăng xuất quản trị rồi mở /tin-tuc → xem được như Khách vãng lai (KH_59)
       - Đăng nhập Thành viên trong cùng trình duyệt → phiên quản trị bị đăng xuất, xem được /tin-tuc (KH_60)

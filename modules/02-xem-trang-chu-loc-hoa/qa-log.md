@@ -10,7 +10,7 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
-| 1 | Phạm vi test của trang chủ gồm những khối nào (banner + nút "Khám phá ngay", "Thiết Kế Mới Nhất", Danh mục, khung Thành viên, Tìm kiếm nhanh, Hoa đặc biệt)? Khung Thành viên và Tìm kiếm nhanh thuộc module 06 / 03 hay test ở module 02? (srs-review #66) | Khung Thành viên và Tìm kiếm nhanh thực hiện ở module sau (ngoài phạm vi 02) | ✅ |
+| 1 | Phạm vi test của trang chủ gồm những khối nào (banner + nút "Khám phá ngay", "Thiết Kế Mới Nhất", Danh mục, khung Thành viên, Tìm kiếm nhanh, Hoa đặc biệt)? Khung Thành viên và Tìm kiếm nhanh thuộc module 06 / 03 hay test ở module 02? (srs-review #66) | Khung Thành viên và Tìm kiếm nhanh thực hiện ở module sau (ngoài phạm vi 02). BA/PO (23/12, qa-log 03 #14): khối "Giá Sản Phẩm", "Thống Kê", "Tìm Kiếm Nhanh" **thuộc module 02** (#31 – #35) | ✅ |
 | 2 | "Thiết Kế Mới Nhất" hiển thị bao nhiêu hoa, sắp theo `ngay_d` giảm dần? "Hoa đặc biệt" chọn theo tiêu chí nào, bao nhiêu hoa? Nút "Khám phá ngay" chuyển đến đâu? | "Thiết Kế Mới Nhất": mặc định **4** thẻ; sau khi mở rộng (sổ ra toàn bộ) thì phân trang **8 thẻ / trang**. "Hoa đặc biệt": sẽ có danh sách riêng, hiện tạm **fix cứng**. Thứ tự sắp xếp, cách mở rộng, nút "Khám phá ngay": chưa trả lời → #17 – #19 | ✅ |
 | 3 | Bấm một loại trong Danh mục ở trang chủ → chuyển sang `/hoa?loai=N` hay lọc tại chỗ? "Tất cả các loại hoa" → `/hoa`? | Danh mục ở trang chủ mặc định lọc "Tất cả các loại hoa"; bấm vào loại hoa → chuyển sang `/hoa` | ✅ |
 
@@ -72,3 +72,26 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | 28 | (#22) Danh mục sắp theo thời gian tạo **tăng** hay **giảm** dần? Bảng `loai_hoa` không có cột ngày tạo (chỉ `ma_loai`, `ten_loai`) → QA kiểm tra bằng `ma_loai`? (srs-review #72) | Loại mới thêm hiện **cuối** danh sách (thêm vào cuối, không xét ngày tạo) → thứ tự theo thứ tự thêm (`ma_loai` tăng dần) | ✅ |
 | 29 | (#4, #24) Ở trang cuối, nút `>` bị **disable** (như `<` ở trang 1) hay **ẩn** (#4)? | Có, trang cuối nút `>` **disable** | ✅ |
 | 30 | (#26) Quản trị viên đã đăng nhập trang quản trị rồi mở trang khách (`/`, `/hoa`): khung bên phải hiển thị ô đăng nhập hay thông tin tài khoản? | Hiển thị **ô đăng nhập** (trang khách coi như chưa đăng nhập) | ✅ |
+
+## Bổ sung (23/12) – Rà soát mâu thuẫn toàn dự án
+
+| # | Câu hỏi | Trả lời | Trạng thái |
+|---|---|---|---|
+| 31 | Khối "Giá Sản Phẩm" (10 khoảng giá – qa-log 03 #14): bấm vào một khoảng giá thì ra gì? | BA/PO (23/12, rà soát): theo đề xuất QA – mở `/hoa`, lọc theo khoảng giá đó | ✅ |
+| 32 | Khối "Thống Kê": Tổng Số Hoa có tính hoa Ẩn / đã xóa không? | BA/PO (23/12, rà soát): theo đề xuất QA – **không**, chỉ tính hoa Hiển thị (khác thẻ Tổng số hoa ở trang quản trị – module 10) | ✅ |
+| 33 | Khối "Tìm Kiếm Nhanh": dấu "+" ở tiêu đề khối dùng để làm gì? QA xem trang chủ ngày 23/12: "+" chỉ là biểu tượng, không bấm được. Đề xuất: biểu tượng trang trí, không kiểm tra thao tác bấm | BA/PO (23/12, rà soát): theo đề xuất QA – chỉ là **biểu tượng trang trí**, không test bấm | ✅ |
+| 34 | (#31) Hoa có giá **đúng mốc** (VD 200.000đ) thuộc khoảng "100.000đ - 200.000đ", "200.000đ - 300.000đ" hay cả hai? Giá đúng 100.000đ và 900.000đ thì sao? | BA/PO (23/12, rà soát): theo đề xuất QA – mốc chung hiện ở **cả 2 khoảng** liền kề; 100.000đ không thuộc "Dưới 100.000đ", 900.000đ không thuộc "Trên 900.000đ" | ✅ |
+| 35 | (#31) Khoảng giá **không có hoa** nào thì hiển thị gì? Đề xuất: FC_36 như loại hoa chưa có sản phẩm (#11) | BA/PO (23/12, rà soát): theo đề xuất QA – **FC_36**, cách hiển thị như #11 | ✅ |
+| 36 | (#24) `/hoa` nhiều trang, đang ở trang giữa (VD trang 5 / 10) thì thanh phân trang hiện những số nào? | BA/PO (23/12, rà soát): theo đề xuất QA – như trang quản trị (qa-log 13 #52): `< 1 ... 4 5 6 ... 10 >` | ✅ |
+| 37 | (#31) Đang lọc theo **loại hoa** mà bấm khoảng giá (hoặc ngược lại) thì lọc theo cả hai hay chỉ theo giá? | BA/PO (23/12, rà soát): ~~chỉ lọc theo giá, bỏ lọc loại~~. Sửa cùng ngày: lọc theo **cả hai (AND)**, bấm theo thứ tự nào cũng vậy; Danh mục vẫn tô sáng loại đang chọn | ✅ |
+| 38 | (#31) Đang lọc theo khoảng giá mà đổi sắp xếp, chuyển trang hoặc F5 thì có giữ khoảng giá không? | BA/PO (23/12, rà soát): theo đề xuất QA – **giữ** khoảng giá ở cả 3 trường hợp | ✅ |
+| 39 | (#37, #35) Lọc theo cả loại và khoảng giá mà **không có hoa** nào thỏa cả hai thì hiển thị gì? | BA/PO (23/12, rà soát): theo đề xuất QA – **FC_36**, cách hiển thị như #11 | ✅ |
+| 40 | (#37) Đang lọc theo cả loại và khoảng giá mà bấm **"Tất cả các loại hoa"** thì có giữ khoảng giá không? | BA/PO (23/12, rà soát): ~~bỏ cả hai, hiển thị toàn bộ hoa~~. Sửa 24/12: **chỉ bỏ loại hoa, giữ khoảng giá** (AND) | ✅ |
+| 41 | (#27, #38) Đang lọc theo cả loại và khoảng giá mà đổi sắp xếp, chuyển trang hoặc F5 thì có giữ cả hai không? | BA/PO (23/12, rà soát): theo đề xuất QA – **giữ** cả hai | ✅ |
+| 42 | (#22, #31) Khoảng giá đang chọn ở khối "Giá Sản Phẩm" có được **tô sáng** như loại hoa không? | BA/PO (23/12, rà soát): theo đề xuất QA – **có** tô sáng khoảng giá đang chọn. Bổ sung 24/12: màu chữ, viền, **shadow** giống loại hoa đang chọn | ✅ |
+| 43 | (#12, #31) Tham số `?gia=` **không hợp lệ** (chữ, giá đầu lớn hơn giá cuối) → hiển thị gì? | BA/PO (23/12, rà soát): theo đề xuất QA – **FC_36**, như `?loai=` không hợp lệ (#12) | ✅ |
+| 44 | (#22, #37) Bấm lại **loại hoa** đang chọn trong Danh mục ở `/hoa` thì sao? | BA/PO (24/12): **bỏ chọn** loại hoa ("Tất cả các loại hoa" tô sáng); khoảng giá đang chọn giữ nguyên (AND) | ✅ |
+| 45 | (#31, #37) Bấm lại **khoảng giá** đang chọn thì sao? | BA/PO (24/12): **bỏ chọn** khoảng giá; loại hoa đang chọn giữ nguyên (AND) | ✅ |
+| 46 | (#42) Khoảng giá có hiệu ứng **hover** không? | BA/PO (24/12): **có**, giống loại hoa trong Danh mục | ✅ |
+| 47 | (#44) Bấm lại **"Tất cả các loại hoa"** khi mục này đang chọn thì sao? | BA/PO (24/12): theo đề xuất QA – **không đổi** gì | ✅ |
+| 48 | (#27, #45) Chọn / bỏ chọn **khoảng giá** thì giữ kiểu sắp xếp đang chọn hay về "Mới nhất"? | BA/PO (24/12): theo đề xuất QA – **giữ** kiểu sắp xếp, như khi đổi loại hoa (#27) | ✅ |

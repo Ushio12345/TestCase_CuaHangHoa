@@ -14,6 +14,12 @@
     - Danh mục (qa-log #3)
       - Mặc định chọn "Tất cả các loại hoa"
       - Bấm một loại hoa → chuyển sang `/hoa`
+    - Khối "Giá Sản Phẩm" (qa-log #31)
+      - Bấm một khoảng giá → chuyển sang `/hoa`, lọc theo khoảng giá đó
+    - Khối "Thống Kê" (qa-log #32)
+      - Tổng Số Loại Hoa, Tổng Số Hoa, Số Khách Hàng khớp CSDL; Tổng Số Hoa chỉ tính hoa Hiển thị
+    - Khối "Tìm Kiếm Nhanh"
+      - Ghi chú: dấu "+" ở tiêu đề khối chỉ là biểu tượng trang trí, không test bấm (qa-log #33)
     - Hoa đặc biệt – danh sách đang fix cứng, không kiểm tra lấy đúng danh sách (qa-log #19)
       - Hiển thị ảnh, tên, giá của từng hoa
       - Bấm một hoa → `/hoa/[ma_hoa]` của hoa đó
@@ -25,13 +31,15 @@
       - Header: logo, menu (TRANG CHỦ … LIÊN HỆ), icon giỏ hàng, icon tài khoản; menu "TRANG CHỦ" đang chọn
       - Banner: nhãn "XU HƯỚNG MÙA XUÂN 2026", tiêu đề "Đánh thức Giác quan", mô tả, nút "KHÁM PHÁ NGAY"
       - Danh mục: "Tất cả các loại hoa" tô sáng + toàn bộ loại hoa theo thứ tự thêm (qa-log #9, #28)
+      - Khối "Giá Sản Phẩm": 10 khoảng giá, từ "Dưới 100.000đ" đến "Trên 900.000đ" (qa-log 03 #14)
+      - Khối "Thống Kê": 3 dòng Tổng Số Loại Hoa, Tổng Số Hoa, Số Khách Hàng (qa-log 03 #14)
       - Thẻ hoa: ảnh, tên loại, tên hoa, giá dạng "150.000đ" (qa-log #10)
       - Hoa không có ảnh / ảnh lỗi → hiển thị alt = tên hoa (qa-log #14, #25)
       - Khung bên phải: chưa đăng nhập → ô đăng nhập (Tên đăng nhập, Mật khẩu, nút "ĐĂNG NHẬP") (qa-log #26)
     - Behavior
       - Tab / Shift+Tab: focus lần lượt menu → nút banner → Danh mục → thẻ hoa; Enter trên nút / link đang focus → thực hiện như bấm
       - Click nhiều lần: spam "Thêm vào giỏ" trên thẻ → không lỗi trang, badge cập nhật (số lượng theo quy tắc giỏ hàng module 01)
-      - Hover: thẻ hoa, nút, mục Danh mục đổi màu / con trỏ bàn tay; tên bị cắt → tooltip
+      - Hover: thẻ hoa, nút, mục Danh mục, khoảng giá (qa-log #46) đổi màu / con trỏ bàn tay; tên bị cắt → tooltip
       - Kéo thả: kéo ảnh / tên thẻ hoa → không làm hỏng giao diện
       - Cuộn: cuộn trang mượt, header giữ nguyên vị trí theo thiết kế
       - Bàn phím: Ctrl + C tên hoa / giá → dán ra được nội dung đúng
@@ -53,6 +61,10 @@
     - Admin sửa giá / tên / ảnh một hoa ở "Thiết Kế Mới Nhất" → thẻ hiển thị giá trị mới
     - Admin thêm loại hoa mới → loại xuất hiện cuối Danh mục (qa-log #28)
     - Admin đổi tên loại hoa → Danh mục và tên loại trên thẻ hiển thị tên mới
+    - Tổng Số Hoa ở khối "Thống Kê" (qa-log #32)
+      - Thêm hoa Hiển thị → +1; thêm hoa Ẩn → không đổi
+      - Ẩn một hoa đang Hiển thị → −1
+      - Xóa một hoa đang Hiển thị → −1
 - Danh sách & lọc hoa (`/hoa`, `/hoa?loai=N`)
   - Function
     - Xem tất cả (`/hoa`, "Tất cả các loại hoa")
@@ -66,9 +78,32 @@
       - Loại có 1 hoa → hiển thị 1 thẻ, N = 1
       - Loại chưa có hoa → FC_36 thay lưới, ẩn dòng đếm, ẩn phân trang, vẫn hiện ô Sắp xếp (qa-log #9, #11)
       - Loại chỉ có hoa Ẩn → FC_36
+      - Bấm lại loại hoa đang chọn → bỏ chọn, hiển thị toàn bộ hoa, "Tất cả các loại hoa" tô sáng (qa-log #44)
+      - Bấm lại "Tất cả các loại hoa" khi đang chọn → không đổi (qa-log #47)
       - Đổi từ loại A sang loại B → lưới, dòng đếm, URL, mục tô sáng cập nhật theo loại B
       - Chọn lại "Tất cả các loại hoa" → hiển thị toàn bộ hoa
       - Truy cập trực tiếp `/hoa?loai=N` (N hợp lệ) → lọc đúng loại N
+    - Lọc theo khoảng giá ở khối "Giá Sản Phẩm" (qa-log #31)
+      - "100.000đ - 200.000đ" → chỉ hiển thị hoa trong khoảng giá, dòng đếm đúng
+      - "Dưới 100.000đ" (khoảng thấp nhất) → chỉ hiển thị hoa giá dưới 100.000đ
+      - "Trên 900.000đ" (khoảng cao nhất) → chỉ hiển thị hoa giá trên 900.000đ
+      - Hoa Ẩn có giá trong khoảng → không hiển thị
+      - Hoa giá đúng mốc 200.000đ → hiển thị ở cả 2 khoảng liền kề (qa-log #34)
+      - Hoa giá 100.000đ / 900.000đ → không thuộc "Dưới 100.000đ" / "Trên 900.000đ" (qa-log #34)
+      - Kết hợp loại hoa và khoảng giá (AND) (qa-log #37)
+        - Đang lọc theo loại, bấm khoảng giá → hoa thỏa cả loại và giá, Danh mục vẫn tô sáng loại đang chọn
+        - Đang lọc theo khoảng giá, bấm một loại → hoa thỏa cả loại và giá
+        - Không có hoa thỏa cả hai → FC_36 (qa-log #39)
+        - Bấm "Tất cả các loại hoa" → chỉ bỏ loại hoa, giữ khoảng giá (qa-log #40)
+        - Bấm lại loại hoa đang chọn → bỏ chọn loại, giữ khoảng giá (qa-log #44)
+        - Bấm lại khoảng giá đang chọn → bỏ chọn khoảng giá, giữ loại hoa (qa-log #45)
+        - Sắp xếp, chuyển trang, F5 → giữ cả hai (qa-log #41)
+      - Chỉ lọc theo khoảng giá, bấm lại khoảng giá đang chọn → bỏ chọn, hiển thị toàn bộ hoa (qa-log #45)
+      - Giữ khoảng giá khi đổi sắp xếp (qa-log #38)
+      - Giữ kiểu sắp xếp khi chọn / bỏ chọn khoảng giá (qa-log #48)
+      - Giữ khoảng giá khi chuyển sang trang 2 (qa-log #38)
+      - Giữ khoảng giá khi F5 (qa-log #38)
+      - Khoảng giá không có hoa → FC_36, ẩn dòng đếm và phân trang (qa-log #35)
     - Sắp xếp (qa-log #5, #20, #27)
       - Mặc định "Mới nhất" → `ngay_d` giảm dần
       - "Giá tăng dần" → giá nhỏ đến lớn
@@ -77,6 +112,7 @@
       - Đang chọn "Giá tăng dần" rồi đổi loại hoa → giữ "Giá tăng dần"
       - Đang chọn "Giá giảm dần" rồi chuyển trang 2 → giữ "Giá giảm dần", trang 2 tiếp nối thứ tự
     - Phân trang 8 hoa / trang, dạng `< 1 2 3 >` (qa-log #4, #24, #29) – đối chiếu lỗi cố ý số 2
+      - Đang ở trang 5 / 10 → `< 1 ... 4 5 6 ... 10 >` (qa-log #36)
       - 8 hoa (max 1 trang) → 1 trang, hiển thị "1"
       - 9 hoa (max + 1) → 2 trang: trang 1 có 8, trang 2 có 1
       - Bấm trang "2" → hiển thị hoa 9 – 16, URL có tham số trang 2
@@ -95,20 +131,24 @@
       - `loai=abc` → FC_36
       - `loai=` (rỗng) → FC_36
       - `loai=' OR '1'='1` → FC_36, không lỗi hệ thống, không trả về toàn bộ hoa
+    - Tham số `gia` không hợp lệ (qa-log #43)
+      - `gia=abc` → FC_36
+      - `gia=200000-100000` (giá đầu > giá cuối) → FC_36
     - Hiển thị giá: 5.000 (min) → "5.000đ"; 7.000.000 (max) → "7.000.000đ" (qa-log #10)
     - Tên hoa 20 ký tự (max) → cắt 1 dòng "…", hover → tooltip tên đầy đủ (qa-log #7, #21)
   - UI
     - Giao diện mặc định
       - Tiêu đề "Bộ Sưu Tập Hoa", dòng đếm, ô "SẮP XẾP" mặc định "Mới nhất" (3 tùy chọn)
       - Danh mục: "Tất cả các loại hoa" + toàn bộ loại theo thứ tự thêm, loại đang chọn tô sáng (qa-log #9, #22, #28)
+      - Khối "Giá Sản Phẩm": khoảng giá đang chọn có màu chữ, viền, shadow giống loại hoa đang chọn; các khoảng khác không (qa-log #42)
       - Thẻ: ảnh, icon giỏ, tên loại, tên hoa, giá "150.000đ", nút "THÊM VÀO GIỎ" (qa-log #6, #10)
       - Ảnh lỗi / không có ảnh → alt = tên hoa (qa-log #14, #25)
       - Phân trang `< 1 2 3 >`, trang hiện tại được đánh dấu (qa-log #24)
       - Khung FC_36: chỉ khung thông báo, không dòng đếm, không phân trang, vẫn có ô Sắp xếp (qa-log #11)
     - Behavior
       - Tab / Shift+Tab: focus Danh mục → Sắp xếp → thẻ hoa → phân trang; Enter / Space trên mục đang focus → thực hiện
-      - Click nhiều lần: spam một loại trong Danh mục / số trang → không lỗi, kết quả đúng loại / trang
-      - Hover: mục Danh mục, thẻ, nút, số trang đổi màu / con trỏ bàn tay; nút `<` / `>` disable không có hiệu ứng hover
+      - Click nhiều lần: bấm nhanh 5 lần một loại trong Danh mục → chọn / bỏ chọn luân phiên, lần thứ 5 là đang chọn (qa-log #44); spam số trang → không lỗi, đúng trang
+      - Hover: mục Danh mục, khoảng giá (qa-log #46), thẻ, nút, số trang đổi màu / con trỏ bàn tay; nút `<` / `>` disable không có hiệu ứng hover
       - Kéo thả: kéo ảnh / tên thẻ → không làm hỏng giao diện
       - Cuộn: danh sách dài cuộn mượt, Danh mục và header giữ nguyên theo thiết kế
       - Bàn phím: mở ô Sắp xếp bằng bàn phím, chọn bằng phím mũi tên + Enter → sắp xếp đúng

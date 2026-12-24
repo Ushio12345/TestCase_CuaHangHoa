@@ -65,3 +65,4 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | 21 | "Tổng Số Loại Hoa" = số bản ghi bảng `loai_hoa`? Hiển thị `--` như ảnh màn hình là lỗi? (srs-review #135) | BA/PO (10/12): **Đúng** – hiển thị `--` là lỗi | ✅ |
 | 22 | "Số Tin Tức" = số bản ghi bảng `tin_tuc`? Hiển thị `--` là lỗi? (srs-review #135) | BA/PO (10/12): **Đúng** – hiển thị `--` là lỗi | ✅ |
 | 23 | "Số Góp Ý" đếm từ đâu (CSDL không có bảng góp ý)? (srs-review #135) | BA/PO (10/12): **Không test** "Số Góp Ý" | ✅ |
+| 24 | (#3) Tên các mục menu lấy theo SRS hay theo màn hình (VD "Quản lý sản phẩm hoa" hay "Hoa")? (srs-review #138) | BA/PO (23/12, rà soát): theo đề xuất QA – theo **SRS**: "Quản lý loại hoa", "Quản lý sản phẩm hoa", "Quản lý đơn đặt hàng", "Quản lý thành viên", "Quản lý tin tức khuyến mãi" | ✅ |

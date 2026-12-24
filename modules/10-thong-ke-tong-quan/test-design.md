@@ -1,7 +1,7 @@
 # Thống kê tổng quan
 
 > Nguồn: SRS v3 – Xem thống kê tổng quan (kèm ảnh màn hình), ma trận phân quyền, thiết kế CSDL · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ.
-> Mỗi node có ID ứng với 1 TC. 23 câu qa-log đã chốt – không còn node `[Cần xác nhận BA/PO]`.
+> Mỗi node có ID ứng với 1 TC. 24 câu qa-log đã chốt – không còn node `[Cần xác nhận BA/PO]`.
 > Lỗi cố ý số 9 (đơn không có chi tiết) có thể làm lệch số đơn / doanh thu – không test lại ở module này.
 
 - Function
@@ -9,7 +9,7 @@
     - Đăng nhập quản trị thành công → hiển thị 4 thẻ chỉ số và 2 danh sách (TC_01)
     - Truy cập URL khi đã đăng nhập → hiển thị trang thống kê (TC_02)
     - Tải trang → gọi GET /api/admin/stats trả 200 (TC_03)
-    - Bấm 6 mục menu sidebar → chuyển đúng trang (TC_04)
+    - Bấm 6 mục menu sidebar (tên theo SRS, #24) → chuyển đúng trang (TC_04)
     - Góc trên hiển thị họ tên quản trị viên đang đăng nhập (TC_05)
   - Thẻ Tổng số đơn hàng
     - Không có đơn hàng → 0 (TC_06)

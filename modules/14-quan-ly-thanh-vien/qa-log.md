@@ -115,3 +115,9 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
 | 53 | Số điện thoại của thành viên đã xóa có đăng ký lại được không? | Theo đề xuất QA – **Được** (như #40, #41) | ✅ |
+
+## Bổ sung (23/12) – Rà soát mâu thuẫn toàn dự án
+
+| # | Câu hỏi | Trả lời | Trạng thái |
+|---|---|---|---|
+| 54 | (#8) Đang ở trang giữa (VD trang 5 / 10) thì thanh phân trang hiện những số nào? | BA/PO (23/12, rà soát): theo đề xuất QA – `< 1 ... 4 5 6 ... 10 >` | ✅ |

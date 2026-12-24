@@ -1,6 +1,6 @@
 # Đăng ký tài khoản
 
-> Nguồn: SRS v3 4.1.6, Phụ lục (Danh sách thông báo, lỗi cố ý số 4) · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ. Tất cả 63 câu qa-log đã ✅ – không còn node `[Cần xác nhận BA/PO]`.
+> Nguồn: SRS v3 4.1.6, Phụ lục (Danh sách thông báo, lỗi cố ý số 4) · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ. Tất cả 64 câu qa-log đã ✅ – không còn node `[Cần xác nhận BA/PO]`.
 > "Lỗi dưới ô (nội dung không cố định)" = SRS chưa có mã, BA/PO yêu cầu thông báo phù hợp; chỉ kiểm tra có lỗi dưới đúng ô và không lưu.
 > Dữ liệu có sẵn: **TV_A** (Thành viên): `ten_dn` = `thanhvienA001`, `email` = `tva001@gmail.com`, `sdt` = `0911000001`.
 
@@ -140,6 +140,7 @@
     - 201 ký tự → nhập được, FC_12 (#46)
     - Nhấn Enter trong ô → không xuống dòng (#48)
     - Dán chuỗi nhiều dòng → không xuống dòng (#48)
+    - Ký tự `, . / - #` → hợp lệ; `@ $ % ^ * < >` → không nhập được, không báo lỗi (#64)
     - Khoảng trắng đầu / cuối → cắt (#47)
   - Captcha (`captcha`)
     - Trống → FC_13
@@ -172,7 +173,7 @@
 - Phân quyền
   - Khách vãng lai mở `/dang-ky` → hiển thị form, đăng ký được (SRS v3 ma trận quyền)
   - Thành viên đã đăng nhập mở `/dang-ky` → chuyển về trang chủ `/` (#10, #59)
-  - Quản trị viên đã đăng nhập mở `/dang-ky` → chuyển về `/quan-tri/tong-quan` (#11, #60)
+  - Quản trị viên đã đăng nhập mở `/dang-ky` → popup, chuyển về trang chủ `/` (#11, #60)
   - Tài khoản vừa đăng ký đăng nhập `/quan-tri/dang-nhap` → không vào được trang quản trị (chỉ role khách) (#11)
   - Gọi trực tiếp `POST /api/auth/register` thiếu `ten_dn` → máy chủ từ chối, không tạo bản ghi (đối chiếu lỗi cố ý số 4)
   - Gọi trực tiếp `POST /api/auth/register` với `gioi_tinh` = 2 → máy chủ từ chối, không tạo bản ghi (#49)
@@ -181,5 +182,5 @@
   - Quản lý thành viên: thành viên mới xuất hiện trong danh sách `/quan-tri/thanh-vien` (họ tên, tên đăng nhập); bấm "XEM" → đúng SĐT, email, địa chỉ, giới tính đã đăng ký
   - Thống kê tổng quan: "Tổng số khách hàng" tăng 1, thành viên mới có trong "khách hàng mới" (SRS v3 4.2.2 B4, B5)
   - Thống kê trang khách: "Số khách hàng" ở khối "Thống kê" tăng 1
-  - Cập nhật thông tin cá nhân: `/tai-khoan` hiển thị đúng Họ, Tên, Số điện thoại, Email, Địa chỉ, Giới tính đã đăng ký
+  - Cập nhật thông tin cá nhân: `/thanh-vien` hiển thị đúng Họ, Tên, Số điện thoại, Email, Địa chỉ, Giới tính đã đăng ký
   - Thanh toán: tài khoản vừa đăng ký (đã đăng nhập) truy cập `/thanh-toan` được (ma trận quyền: Thành viên Cho phép)

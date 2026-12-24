@@ -26,8 +26,8 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | 10 | Nhiều trường sai: lỗi dưới tất cả ô, cuộn đến ô lỗi đầu tiên? | BA/PO (03/12): **hiện lỗi dưới các ô tương ứng**, **cuộn đến ô lỗi đầu tiên** | ✅ |
 | 11 | Lưu thất bại: các ô giữ giá trị vừa nhập, khôi phục dữ liệu cũ, hay xóa? | BA/PO (03/12): **lấy dữ liệu cũ** (chi tiết #58) | ✅ |
 | 12 | Kiểm tra định dạng khi rời ô và / hoặc khi bấm "Cập nhật thông tin"? | BA/PO (03/12): **cả 2** | ✅ |
-| 13 | Hết phiên khi đang sửa rồi bấm "Cập nhật thông tin" → popup → `/dang-nhap`; dữ liệu? Đăng nhập lại về đâu? (srs-review #124) | BA/PO (03/12): popup hết phiên (qa-log 06 #29) → `/dang-nhap`; **không lưu** (giữ dữ liệu cũ); đăng nhập xong về **trang chủ `/`** (srs-review #125) | ✅ |
-| 14 | Quản trị viên mở `/thanh-vien` / `/tai-khoan` → chặn thế nào (theo qa-log 05 #60)? (srs-review #43) | BA/PO (03/12): **chuyển về trang quản trị** `/quan-tri/tong-quan` | ✅ |
+| 13 | Hết phiên khi đang sửa rồi bấm "Cập nhật thông tin" → popup → `/dang-nhap`; dữ liệu? Đăng nhập lại về đâu? (srs-review #124) | BA/PO (03/12): popup hết phiên (qa-log 06 #29) → `/dang-nhap`; **không lưu** (giữ dữ liệu cũ); đăng nhập xong **quay lại form sửa** `/thanh-vien?edit=true` (#66; sửa 23/12, rà soát: theo qa-log 06 #5; trước đó về `/`) (srs-review #125) | ✅ |
+| 14 | Quản trị viên mở `/thanh-vien` / `/tai-khoan` → chặn thế nào (theo qa-log 05 #60)? (srs-review #43) | BA/PO (03/12): chuyển về trang quản trị `/quan-tri/tong-quan`. BA/PO (23/12, rà soát): hiện **popup** rồi chuyển về **trang chủ `/`** (thay `/quan-tri/tong-quan`) | ✅ |
 | 15 | Khách vãng lai bị chuyển từ `/thanh-vien?edit=true` → đăng nhập xong quay lại đâu? | BA/PO (03/12): khách vãng lai **không truy cập được** `/thanh-vien`; bấm 👤 / mở URL → `/dang-nhap`. Đích sau đăng nhập → #54 | ✅ |
 | 16 | Thành viên bị Quản trị viên xóa khi đang ở form sửa, bấm "Cập nhật thông tin" → như qa-log 06 #11 / #36? | BA/PO (03/12): **popup, sau 5 giây chuyển `/dang-nhap`, không lưu** | ✅ |
 | 17 | Phạm vi ảnh hưởng – QA đề xuất: Đăng nhập (06), Quên mật khẩu (06), Đăng ký (05 – trùng email / SĐT), Thanh toán (07 – địa chỉ điền sẵn, họ tên / SĐT người nhận), Quản lý thành viên (14), header "Chào, …". Đúng / thiếu? | BA/PO (03/12): **đúng** | ✅ |
@@ -107,7 +107,7 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
-| 54 | (#13, #15) Bị chuyển `/dang-nhap` từ `/thanh-vien` (hết phiên / khách vãng lai): đăng nhập xong về `/` hay quay lại `/thanh-vien` (qa-log 06 #5)? | BA/PO (03/12): chuyển sang đăng nhập; đăng nhập xong về **`/`** (#13). Khác qa-log 06 #5 → srs-review #125 | ✅ |
+| 54 | (#13, #15) Bị chuyển `/dang-nhap` từ `/thanh-vien` (hết phiên / khách vãng lai): đăng nhập xong về `/` hay quay lại `/thanh-vien` (qa-log 06 #5)? | BA/PO (03/12): chuyển sang đăng nhập; đăng nhập xong về `/`. BA/PO (23/12, rà soát): theo đề xuất QA – **quay lại trang đó** như qa-log 06 #5 (srs-review #125; đối chiếu lỗi cố ý số 3) | ✅ |
 | 55 | (#18) Không sửa ô Mật khẩu mới (giữ `••••`) → giữ mật khẩu cũ hay báo lỗi? Xóa trống → FC_41? | BA/PO (03/12): **không nhập → giữ mật khẩu cũ**; xóa trống → **FC_41** | ✅ |
 | 56 | (#20) Có ô "Nhập lại mật khẩu mới"? | BA/PO (03/12): **không có** | ✅ |
 | 57 | (#18, #25) Mỗi lần cập nhật đều phải đổi mật khẩu? Đổi mật khẩu → sau màn hình thành công chuyển `/dang-nhap`? | BA/PO (03/12): **đúng** – có đổi mật khẩu → "CẬP NHẬT THÀNH CÔNG!" → đăng xuất → `/dang-nhap`; **sửa 1 trường bất kỳ cũng được** (không bắt buộc đổi mật khẩu) → test từng trường và kết hợp các trường | ✅ |
@@ -122,3 +122,11 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 |---|---|---|---|
 | 62 | (#19, #20, #55) Popup "Mật khẩu cũ" hiện mọi lần bấm "Cập nhật thông tin" (kể cả chỉ sửa Họ) hay chỉ khi có đổi Mật khẩu mới? | BA/PO (03/12): **chỉ khi đổi Mật khẩu mới**; sửa trường khác → lưu ngay, không hiện popup | ✅ |
 | 63 | (#10, #58) Bấm "Cập nhật thông tin" khi có ô sai: lỗi dưới ô (#10) rồi các ô về dữ liệu cũ, xóa lỗi (#58)? Hay #58 chỉ áp dụng khi máy chủ từ chối (sai Mật khẩu cũ, lỗi máy chủ)? | BA/PO (03/12): **ý 1** – hiện lỗi dưới ô sai, cuộn đến ô lỗi đầu tiên; sau đó các ô hiện lại dữ liệu cũ, thông báo lỗi bị xóa | ✅ |
+
+## Bổ sung (23/12) – Rà soát mâu thuẫn toàn dự án
+
+| # | Câu hỏi | Trả lời | Trạng thái |
+|---|---|---|---|
+| 64 | (#58, #63) Lỗi hiện dưới ô rồi các ô về dữ liệu cũ: **sau bao lâu**? | BA/PO (23/12, rà soát): theo đề xuất QA – sau **3 giây** | ✅ |
+| 65 | Ô Địa chỉ ở Cập nhật thông tin có loại ký tự đặc biệt như ô Địa chỉ nhận hoa ở Thanh toán (qa-log 07 #9) không? | BA/PO (23/12, rà soát): theo đề xuất QA – **có**: chữ có dấu, số, `, . / - #` hợp lệ; `@ $ % ^ * < >`, emoji, HTML bị loại bỏ, không báo lỗi | ✅ |
+| 66 | (#13, #54) Bị chuyển đăng nhập từ **form sửa** `/thanh-vien?edit=true`: đăng nhập xong về form sửa hay trang xem? | BA/PO (23/12, rà soát): theo đề xuất QA – về lại **form sửa** `/thanh-vien?edit=true`, hiển thị dữ liệu cũ | ✅ |

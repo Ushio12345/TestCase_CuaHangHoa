@@ -43,8 +43,8 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | 16 | Có kiểm tra định dạng đường dẫn, đuôi file ảnh không? | Không, chỉ cần là link | ✅ |
 | 17 | Để trống hoặc ảnh không tải được thì hiển thị gì (trang quản lý và trang khách)? | **Cập nhật 19/11:** hiển thị alt = tên hoa (thay câu trả lời cũ "Hiển thị ảnh mặc định"; qa-log 02 #25) | ✅ |
 | 18 | Nút Tải lên (không có trong SRS) hoạt động thế nào? | Nhập URL, bấm Tải lên → kiểm tra có lấy được ảnh không | ✅ |
-| 19 | Tải lên thành công có tự điền vào ô Đường dẫn hình ảnh không? | Có | ✅ |
-| 20 | Ô đã có đường dẫn mà tải lên ảnh khác thì lấy giá trị nào? | Hỏi có muốn thay thế đường dẫn không | ✅ |
+| 19 | Tải lên thành công có tự điền vào ô Đường dẫn hình ảnh không? | Có. BA/PO (23/12, rà soát): "Tải lên" kiểm tra đường dẫn đang có trong chính ô đó (#82) | ✅ |
+| 20 | Ô đã có đường dẫn mà tải lên ảnh khác thì lấy giá trị nào? | ~~Hỏi có muốn thay thế đường dẫn không~~. BA/PO (23/12, rà soát): theo đề xuất QA – **không hỏi**; ô giữ đường dẫn mới người dùng nhập (#82) | ✅ |
 | 21 | Định dạng file ảnh được chấp nhận? | ~~JPG, PNG~~ → BA chốt lại (#51): mọi link ảnh hợp lệ | ✅ |
 | 22 | Nhập chữ không phải link, link không lấy được ảnh, hoặc tải file không phải JPG/PNG thì thông báo lỗi là gì? | Thông báo "Đường dẫn ảnh không hợp lệ" (hiện chưa có upload file – #23) | ✅ |
 | 23 | Tải lên là chọn file từ máy hay kiểm tra URL đã nhập (#18 và #21 khác nhau)? Nút có bị vô hiệu hóa mặc định (chữ mờ) không? | Tải lên chỉ kiểm tra đường dẫn có hợp lệ không; hiện chưa cho upload file (trạng thái mặc định của nút: xem #48) | ✅ |
@@ -64,8 +64,8 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | 27 | Texthint trên màn hình khác SRS → theo bên nào? | Theo SRS | ✅ |
 | 28 | Nút Làm lại (không có trong SRS) đưa các trường về giá trị nào? | Loại hoa: "Hoa chia buồn"; Trạng thái: chọn nút "Hiển thị" | ✅ |
 | 29 | Làm lại có xóa trắng các ô nhập và các thông báo lỗi đang hiển thị không? | Có | ✅ |
-| 30 | Nút Quay lại về trang nào? Đã nhập dữ liệu chưa lưu thì có cảnh báo không? | Về trang danh sách hoa; có popup hỏi lưu thông tin | ✅ |
-| 31 | Đang nhập dở rồi tải lại trang hoặc đóng tab thì dữ liệu giữ hay mất? | Có popup hỏi lưu; chọn không thì không lưu | ✅ |
+| 30 | Nút Quay lại về trang nào? Đã nhập dữ liệu chưa lưu thì có cảnh báo không? | Về trang danh sách hoa; có popup hỏi lưu thông tin. BA/PO (23/12, rà soát): theo đề xuất QA – popup hỏi **có muốn thoát không** (như #80): đồng ý → về danh sách, không lưu; không → ở lại form, giữ dữ liệu | ✅ |
+| 31 | Đang nhập dở rồi tải lại trang hoặc đóng tab thì dữ liệu giữ hay mất? | Có popup hỏi lưu; chọn không thì không lưu. BA/PO (23/12, rà soát): popup hỏi **có muốn thoát không** (như #30); đồng ý thoát → không lưu | ✅ |
 | 32 | Thêm mới thành công thì ở lại hay chuyển trang? Nút Thêm mới có bị vô hiệu hóa khi đang gửi không? | Chuyển về trang danh sách hoa. ~~Nút Thêm mới không bị vô hiệu hóa~~ → BA chốt lại (#50): khóa nút khi đang xử lý | ✅ |
 | 33 | Nội dung, vị trí, thời gian tự ẩn của thông báo thành công? Nội dung popup hỏi lưu thông tin? | Thông báo tự ẩn sau 5 giây hoặc khi người dùng bấm tắt (nội dung, vị trí, popup: xem #49) | ✅ |
 | 34 | Nhiều trường cùng không hợp lệ thì báo lỗi tất cả hay chỉ trường đầu tiên? | Báo lỗi tất cả các trường | ✅ |
@@ -109,7 +109,7 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | 57 | Lưu thành công: nội dung thông báo? Ở lại danh sách hay chuyển trang? Hoa vừa sửa nằm ở vị trí nào trong danh sách? `ngay_d` có đổi không? | Hiện popup: biểu tượng ✓, tiêu đề "Tuyệt vời!", nội dung "Thông tin hoa đã được cập nhật thành công!", nút "ĐÓNG CỬA SỔ". Đóng popup → về danh sách hoa; hoa vừa sửa giữ vị trí, `ngay_d` không đổi (QA hiểu từ trả lời "không") | ✅ |
 | 58 | Bấm "Lưu thay đổi" khi không sửa gì thì báo gì, có ghi CSDL không? | Có: vẫn ghi CSDL và hiện popup cập nhật thành công | ✅ |
 | 59 | Sửa hoa đã bị xóa (ở tab khác / bởi quản trị viên khác) thì thông báo gì? | QA đề xuất (BA đồng ý): mở `/quan-tri/hoa/sua/[id]` của hoa không tồn tại → không hiện form, báo "Không tìm thấy sản phẩm" (hoặc 404); đang sửa mà hoa bị xóa ở tab khác, bấm Cập nhật → báo lỗi, không tạo bản ghi mới, về danh sách. Sửa 23/12: hoa không tồn tại chỉ hiển thị 404 → #87 | ✅ |
-| 60 | Sửa giá: đơn hàng cũ giữ `gia_ban` cũ? Giỏ hàng của thành viên đổi giá ngay hay chờ "Cập nhật giỏ hàng" (liên quan qa-log 01 #15)? | Giỏ hàng đổi giá ngay; đơn hàng cũ giữ `gia_ban` cũ (SRS CSDL `CT_DONDATHANG.gia_ban`) | ✅ |
+| 60 | Sửa giá: đơn hàng cũ giữ `gia_ban` cũ? Giỏ hàng của thành viên đổi giá ngay hay chờ "Cập nhật giỏ hàng" (liên quan qa-log 01 #15)? | Giỏ hàng đổi giá ngay (khi mở / tải lại giỏ; trang giỏ đang mở sẵn → qa-log 01 #13, #15); đơn hàng cũ giữ `gia_ban` cũ (SRS CSDL `CT_DONDATHANG.gia_ban`) | ✅ |
 
 ## C. Xóa sản phẩm hoa (SRS 4.3.4.3)
 
@@ -136,7 +136,7 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | 69 | (#67) Ô "Tìm kiếm tên hoa": khớp một phần hay toàn bộ tên? Có phân biệt chữ hoa / thường, có dấu / không dấu? Tìm khi bấm "Áp dụng" hay cả khi nhấn Enter? Ô trống + "Áp dụng" → toàn bộ danh sách? Không có kết quả thì hiển thị gì? | Khớp một phần tên; không phân biệt chữ hoa / thường và có dấu / không dấu; tìm khi bấm "Áp dụng" hoặc nhấn Enter; ô trống → toàn bộ danh sách; không có kết quả → danh sách rỗng | ✅ |
 | 70 | (#67) "Lọc theo loại" gồm "Tất cả loại hoa" + toàn bộ loại trong `loai_hoa`? Tìm kiếm và lọc có áp dụng đồng thời khi bấm "Áp dụng" không? | Có: "Tất cả loại hoa" + toàn bộ loại trong `loai_hoa`; tìm kiếm và lọc áp dụng đồng thời | ✅ |
 | 71 | (#67) Danh sách sắp xếp theo tiêu chí nào: `ma_hoa` giảm dần (hoa mới lên đầu – #44, hoa vừa sửa giữ vị trí – #57)? | Theo thời gian tạo (`ngay_d`), mới nhất lên đầu (QA hiểu chiều giảm dần theo #44); hoa vừa sửa giữ vị trí vì `ngay_d` không đổi (#57) | ✅ |
-| 72 | (#67) Danh sách có phân trang không? Bao nhiêu dòng mỗi trang? | Có phân trang, 20 sản phẩm / trang | ✅ |
+| 72 | (#67) Danh sách có phân trang không? Bao nhiêu dòng mỗi trang? | Có phân trang, 20 sản phẩm / trang. Danh sách chỉ có 1 trang → #97; dạng ở trang giữa → #98 | ✅ |
 | 73 | (#67) Danh sách quản trị có hiển thị hoa Ẩn không, cột Trạng thái của hoa Ẩn hiển thị thế nào? Giá hiển thị "450.000 đ" (ảnh màn hình) hay "450.000đ" (SRS Định dạng tiền tệ)? (srs-review #64) | Có hiển thị hoa Ẩn, cột Trạng thái hiển thị "Ẩn"; giá theo SRS: "450.000đ" (ảnh "450.000 đ" là sai lệch) | ✅ |
 | 74 | (#64) Xóa hoa là xóa cứng (SRS: `DELETE` bảng `hoa` và `ct_don_dat_hang`) hay xóa mềm (để hoa vẫn hiển thị làm mờ trong đơn hàng)? Sau khi xóa, QA kiểm tra CSDL thế nào? (srs-review #62) | Xóa mềm: cập nhật `isDelete = 1` (cột mới, mặc định 0), `trang_thai` giữ nguyên, không `DELETE` bảng `hoa` / `ct_don_dat_hang`. QA kiểm tra: `SELECT isDelete FROM hoa WHERE ma_hoa = …` = 1, `ct_don_dat_hang` vẫn còn dòng của hoa (BA/PO đổi 11/12, trước đó: `trang_thai = 0`) | ✅ |
 
@@ -149,7 +149,7 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 
 ## G. Trả lời BA 25/11 – Thêm và Sửa (áp dụng cho cả 2 chức năng)
 
-BA trả lời 15 câu (đánh số riêng 1 – 15). Câu khớp với câu đã chốt: 3 (#17), 11 (#55), 12 (#58) – không ghi thêm. Câu mâu thuẫn với câu đã chốt → ❓ (giữ quy tắc cũ trong TC, gắn `[Cần xác nhận BA/PO]`).
+BA trả lời 15 câu (đánh số riêng 1 – 15). Câu khớp với câu đã chốt: 3 (#17), 11 (#55), 12 (#58) – không ghi thêm. Câu mâu thuẫn với câu đã chốt được hỏi lại ở #82 – #88; BA/PO đã trả lời hết (23/12).
 
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
@@ -168,7 +168,7 @@ BA trả lời 15 câu (đánh số riêng 1 – 15). Câu khớp với câu đ�
 
 ## H. Hình ảnh – checklist trường hình ảnh (26/11, áp dụng cho Thêm và Sửa)
 
-SRS chỉ có `hoa.hinh_anh VARCHAR(500)` (Đường dẫn hình ảnh), không quy định định dạng, dung lượng, kích thước, link lỗi (srs-review #75). BA/PO (23/12) chốt chỉ kiểm tra link, không upload file; còn #94 (ảnh xem trước).
+SRS chỉ có `hoa.hinh_anh VARCHAR(500)` (Đường dẫn hình ảnh), không quy định định dạng, dung lượng, kích thước, link lỗi (srs-review #75). BA/PO (23/12) chốt chỉ kiểm tra link, không upload file; không có ảnh xem trước (#94).
 
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
@@ -180,3 +180,13 @@ SRS chỉ có `hoa.hinh_anh VARCHAR(500)` (Đường dẫn hình ảnh), không 
 | 94 | Form Thêm / Sửa có hiển thị ảnh xem trước (sau khi Tải lên, và ảnh đang có khi mở form Sửa) không? | BA/PO (23/12): theo đề xuất QA – **không** có ảnh xem trước (như module 15) | ✅ |
 | 95 | (#82) Upload file thì `hinh_anh` (VARCHAR(500)) lưu gì: URL file trên server, tên file hay đường dẫn tương đối? File lưu ở đâu? | BA/PO (23/12): **Không áp dụng** – không có upload file (#82); `hinh_anh` lưu đúng đường dẫn đã nhập | ✅ |
 | 96 | (#82) Nội dung và vị trí chính xác từng thông báo lỗi ảnh: sai định dạng, file đổi đuôi, file 0 byte, quá dung lượng, sai kích thước pixel, link lỗi / quá thời gian chờ? | BA/PO (23/12): chỉ còn lỗi link – "Đường dẫn ảnh không hợp lệ" (#22, #93) và "Đường dẫn ảnh vượt quá 500 ký tự" (#53). Lỗi file: không áp dụng | ✅ |
+
+## Bổ sung (23/12) – Rà soát mâu thuẫn toàn dự án
+
+| # | Câu hỏi | Trả lời | Trạng thái |
+|---|---|---|---|
+| 97 | (#72) Danh sách hoa chỉ có 1 trang (≤ 20 hoa): hiện hay ẩn thanh phân trang? | BA/PO (23/12, rà soát): theo đề xuất QA – **ẩn** (như qa-log 13 #47) | ✅ |
+| 98 | (#72) Đang ở trang giữa (VD trang 5 / 10) thì thanh phân trang hiện những số nào? | BA/PO (23/12, rà soát): theo đề xuất QA – `< 1 ... 4 5 6 ... 10 >` | ✅ |
+| 99 | Tìm ở `/tim-kiem` không có kết quả: FC_37 dùng nội dung nào? (srs-review #86) | BA/PO (23/12, rà soát): theo đề xuất QA – theo SRS 4.1.2: **"Không có sản phẩm nào khớp với từ khóa"** | ✅ |
+| 100 | (#67) Tiêu đề trang danh sách và mục menu là "Hoa" / "Quản Lý Hoa" (màn hình) hay "Quản lý sản phẩm hoa" (SRS)? (srs-review #138) | BA/PO (23/12, rà soát): theo đề xuất QA – theo **SRS**: "Quản lý sản phẩm hoa" (như qa-log 10 #24) | ✅ |
+| 101 | (#31, #80) Đang nhập dở ở form Thêm / Sửa mà bấm **Back của trình duyệt** thì sao? | BA/PO (23/12, rà soát): theo đề xuất QA – popup hỏi **có muốn thoát không** (như F5, #31): đồng ý → không lưu; không → ở lại form, giữ dữ liệu | ✅ |

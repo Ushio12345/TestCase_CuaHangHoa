@@ -123,7 +123,13 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | 57 | (#8) "Làm trắng form" có hộp thoại xác nhận trước khi xóa không? | BA/PO (02/12): **không** | ✅ |
 | 58 | (#9) Sau khi làm mới, mã hợp lệ là mã đang hiển thị (nhập `KS72W` → FC_13)? Mã ban đầu luôn là `KS72W`? | BA/PO (02/12): sau khi làm mới, chỉ **mã mới** hợp lệ → nhập `KS72W` (mã cũ) báo FC_13. Mã khi mở trang: `KS72W` (SRS 4.1.6) | ✅ |
 | 59 | (#10) Thành viên mở `/dang-ky` bị chuyển hướng về trang nào? Có thông báo không? | BA/PO (02/12): role nào chuyển về trang của role đó → Thành viên về **trang chủ `/`** | ✅ |
-| 60 | (#11) Quản trị viên đang đăng nhập phân hệ quản trị mở `/dang-ky`: hiện form như khách (02 #30) hay bị chuyển hướng (đi đâu)? | BA/PO (02/12): role nào chuyển về trang của role đó → Quản trị viên về **`/quan-tri/tong-quan`** (trang sau đăng nhập quản trị – SRS 4.2.1 B6) (srs-review #95) | ✅ |
+| 60 | (#11) Quản trị viên đang đăng nhập phân hệ quản trị mở `/dang-ky`: hiện form như khách (02 #30) hay bị chuyển hướng (đi đâu)? | BA/PO (02/12): role nào chuyển về trang của role đó → Quản trị viên về **`/quan-tri/tong-quan`** (trang sau đăng nhập quản trị – SRS 4.2.1 B6) (srs-review #95). **BA/PO (23/12, rà soát): hiện popup rồi chuyển về trang chủ `/` (thay `/quan-tri/tong-quan`)** | ✅ |
 | 61 | (#26) Họ chứa ký tự đặc biệt: báo FC_06 (như Tên – #31) hay thông báo khác? | BA/PO (02/12): **FC_06** | ✅ |
 | 62 | (#27) Họ: khoảng trắng đầu / cuối có tự cắt không (Tên: có – #32)? | BA/PO (02/12): **có cắt** | ✅ |
 | 63 | (#37) Trùng số điện thoại: thông báo gì? Kiểm tra khi bấm "Đăng ký" (như #6)? | BA/PO (02/12): **báo trùng** dưới ô, nội dung không cố định; kiểm tra khi rời ô và khi bấm "Đăng ký" (như #6) | ✅ |
+
+## Bổ sung (23/12) – Rà soát mâu thuẫn toàn dự án
+
+| # | Câu hỏi | Trả lời | Trạng thái |
+|---|---|---|---|
+| 64 | Ô Địa chỉ ở Đăng ký có loại ký tự đặc biệt như ô Địa chỉ nhận hoa ở Thanh toán (qa-log 07 #9) không? | BA/PO (23/12, rà soát): theo đề xuất QA – **có**: chữ có dấu, số, `, . / - #` hợp lệ; `@ $ % ^ * < >`, emoji, HTML bị loại bỏ, không báo lỗi | ✅ |

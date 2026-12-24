@@ -32,20 +32,20 @@ Quản trị viên xem danh sách tin tức và đăng tin mới (tiêu đề, �
 | Quy tắc | Giá trị |
 |---|---|
 | Nhãn, tên nút | Theo SRS: "Quản lý tin tức khuyến mãi", "Đăng tin tức", "Ảnh đại diện"; phần SRS không có theo ảnh màn hình (#2) |
-| Danh sách | 4 cột STT, Mã tin tức `#ma_tt`, Tiêu đề, Thao tác; `ngay_dang` giảm dần, trùng thì `ma_tt` giảm dần; 20 tin / trang, ≤ 20 ẩn thanh phân trang, STT liên tục; trống → một dòng báo trống; không real time (#6 – #13) |
+| Danh sách | 4 cột STT, Mã tin tức `#ma_tt`, Tiêu đề, Thao tác; `ngay_dang` giảm dần, trùng thì `ma_tt` giảm dần; 20 tin / trang, trang giữa `< 1 ... 4 5 6 ... 10 >` (#65), ≤ 20 ẩn thanh phân trang, STT liên tục; trống → một dòng báo trống; không real time (#6 – #13) |
 | Tiêu đề | Bắt buộc, 1 – 200 ký tự (chặn gõ, dán thì cắt); tự cắt khoảng trắng; ký tự đặc biệt, emoji được nhận; cho phép trùng (#14 – #18) |
 | Ảnh đại diện | Không bắt buộc; **chỉ kiểm tra link, không upload file**; mọi link ảnh hợp lệ; tối đa 500 ký tự; không xem trước, không giới hạn pixel (#19 – #22, #28 – #31) |
 | Link ảnh lỗi | Không phải link → không lưu, "Đường dẫn ảnh không hợp lệ"; 404 / không phải ảnh / quá 10 giây → bấm "UPLOAD" báo lỗi, không bấm mà đăng → vẫn lưu, trang khách hiện alt (#23 – #27) |
 | Nội dung | Bắt buộc, không giới hạn độ dài; **lưu dạng text**, chỉ giữ chữ và xuống dòng, không giữ định dạng từ thanh công cụ (#32 – #36) |
 | Báo lỗi | FC_35 "Tiêu đề và nội dung không được để trống" dưới ô bị trống, khi rời ô và khi bấm đăng; báo tất cả lỗi; giữ giá trị đã nhập (#37 – #40) |
 | Đăng thành công | Có thông báo, về danh sách, tin mới ở đầu; khóa nút khi xử lý, chỉ 1 tin (#41, #42, #46) |
-| Làm lại, rời form | "LÀM LẠI" xóa trắng, không hỏi; quay lại / F5 / đóng tab khi nhập dở → popup hỏi (#43 – #45) |
+| Làm lại, rời form | "LÀM LẠI" xóa trắng, không hỏi; quay lại / Back trình duyệt / F5 / đóng tab khi nhập dở → popup hỏi có muốn thoát không, đồng ý → không lưu (#43 – #45, #66) |
 | Lỗi hệ thống, hết phiên | Không lưu; 500 / mất mạng → thông báo lỗi, giữ dữ liệu; hết phiên → `/quan-tri/dang-nhap`; gọi `addNews` với dữ liệu sai → máy chủ chặn (#47 – #49) |
 | Trang khách | Thẻ: ảnh, ngày `dd/MM/yyyy`, tiêu đề, đoạn trích 3 dòng, "ĐỌC TIẾP →"; mới nhất trước; không phân trang; ảnh trống / lỗi → alt = tiêu đề (#50 – #59) |
 | Chi tiết tin | "ĐỌC TIẾP →" → `/tin-tuc/[ma_tt]`: tiêu đề, ngày đăng, ảnh, toàn bộ nội dung; không tồn tại / đã xóa / sai mã → 404 (#60 – #62) |
-| Phân quyền | Không có quyền quản trị gọi `addNews` → 401 (#63); Quản trị viên mở `/tin-tuc`, chi tiết tin → `/quan-tri/tong-quan` (#64, nhóm Ảnh hưởng) |
+| Phân quyền | Không có quyền quản trị gọi `addNews` → 401 (#63); Quản trị viên mở `/tin-tuc`, chi tiết tin → popup, về trang chủ `/` (#64, nhóm Ảnh hưởng) |
 
-**Trạng thái Q&A:** 64 câu – 64 ✅ · 0 ❓. Chi tiết: [qa-log.md](qa-log.md)
+**Trạng thái Q&A:** 66 câu – 66 ✅ · 0 ❓. Chi tiết: [qa-log.md](qa-log.md)
 
 ## Tài liệu
 
@@ -58,10 +58,10 @@ Quản trị viên xem danh sách tin tức và đăng tin mới (tiêu đề, �
 
 | Chức năng con | Function | Validation | UI | Phân quyền | Ảnh hưởng | Tổng |
 |---|---|---|---|---|---|---|
-| 15.1 Danh sách | 27 | – | 19 | 6 | 1 | 53 |
-| 15.2 Đăng tin tức | 38 | 35 | 30 | 5 | 5 | 113 |
+| 15.1 Danh sách | 28 | – | 19 | 6 | 1 | 54 |
+| 15.2 Đăng tin tức | 38 | 35 | 31 | 5 | 5 | 114 |
 | 15.3 Trang khách | 31 | – | 19 | 5 | 5 | 60 |
-| **Tổng** | **96** | **35** | **68** | **16** | **11** | **226** (HIGH 123 · MEDIUM 35 · LOW 68) |
+| **Tổng** | **97** | **35** | **69** | **16** | **11** | **228** (HIGH 124 · MEDIUM 35 · LOW 69) |
 
 - Test Design sinh cùng nguồn với Test Case (1 node ↔ 1 TC, ID ghi trong node); không có node `[Cần xác nhận BA/PO]`.
 - TC trùng module khác vẫn viết để phủ đủ case: 09 TC_28, TC_61, TC_62, TC_69, TC_70 · 10 TC_04, TC_41, TC_77 (Notes ghi "Trùng …").
@@ -72,7 +72,7 @@ Quản trị viên xem danh sách tin tức và đăng tin mới (tiêu đề, �
 
 | Lần chạy | Ngày | Pass | Fail | Untested | Ghi chú |
 |---|---|---|---|---|---|
-| R1 | – | – | – | 226 | Chưa thực thi |
+| R1 | – | – | – | 228 | Chưa thực thi |
 
 ## Bug phát hiện
 

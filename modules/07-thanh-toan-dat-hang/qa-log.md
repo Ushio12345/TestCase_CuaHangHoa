@@ -20,7 +20,7 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | 2 | Đường vào `/thanh-toan`: chỉ nút "Thực hiện thanh toán" ở `/gio-hang` hay cả gõ URL trực tiếp? Giỏ trống mà mở `/thanh-toan` → chặn thế nào? (srs-review #110) | BA/PO (02/12): **chỉ bấm "Thực hiện thanh toán"** ở `/gio-hang`. Gõ URL / giỏ trống → #30 | ✅ |
 | 3 | Trang thanh toán hiển thị những thông tin nào, theo thứ tự nào? Có sửa số lượng ở trang này không? (srs-review #110) | BA/PO (02/12): **đúng** như QA liệt kê – danh sách sản phẩm (ảnh, tên, đơn giá, số lượng, thành tiền), tổng tiền, thông tin người nhận (họ tên, số điện thoại), nút quay lại giỏ; **không** sửa số lượng | ✅ |
 | 4 | Có phí giao hàng / chọn phương thức thanh toán không? Tổng tiền = `sum(gia * sl_dat)`? (srs-review #110) | BA/PO (02/12): tổng tiền = `sum(gia * sl_dat)`; **không** có phí giao hàng. Phương thức thanh toán → #31 | ✅ |
-| 5 | Quản trị viên bấm "Thực hiện thanh toán" / mở `/thanh-toan` → bị chặn thế nào? (srs-review #116, #43) | BA/PO hỏi lại "SRS cho role nào?" – QA: SRS tác nhân chỉ Thành viên; ma trận: Quản trị viên **Từ chối** `/thanh-toan` và "Thực hiện đặt hàng", không nêu cách chặn. BA/PO (02/12): chỉ Thành viên – Quản trị viên bị chặn, **chuyển về trang chủ `/`** | ✅ |
+| 5 | Quản trị viên bấm "Thực hiện thanh toán" / mở `/thanh-toan` → bị chặn thế nào? (srs-review #116, #43) | BA/PO hỏi lại "SRS cho role nào?" – QA: SRS tác nhân chỉ Thành viên; ma trận: Quản trị viên **Từ chối** `/thanh-toan` và "Thực hiện đặt hàng", không nêu cách chặn. BA/PO (02/12): chỉ Thành viên – Quản trị viên bị chặn, **chuyển về trang chủ `/`**. BA/PO (23/12, rà soát): hiện **popup** trước khi chuyển | ✅ |
 | 6 | Phiên hết hạn rồi bấm "Xác nhận đặt hàng" → popup hết phiên rồi chuyển `/dang-nhap`? Giỏ và dữ liệu đã nhập có giữ? (srs-review #111; lỗi cố ý số 6) | BA/PO (02/12): **có** – popup hết phiên → `/dang-nhap`; **chỉ giữ giỏ hàng**, địa chỉ / ngày đã nhập không giữ | ✅ |
 
 ## B. Địa chỉ nhận hoa (`diaChiGiaoHang`)
@@ -85,3 +85,6 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 |---|---|---|---|
 | 38 | (#34) Popup "Xác nhận đơn hàng": tên các nút? | BA/PO (02/12, ảnh): biểu tượng "!", nút **"HỦY BỎ"** (nút đóng ở #34) và **"XÁC NHẬN"** | ✅ |
 | 39 | (#35) Màn hình thành công ghi "Floral Soul" – tên hệ thống trong SRS là Floral Charm: kiểm tra theo ảnh hay ghi lỗi? | BA/PO (02/12): Expected ghi **đúng tên cửa hàng "Floral Charm"**; "Floral Soul" là lỗi Dev → ghi lỗi khi thực thi | ✅ |
+| 40 | Nhấn **F5 khi đang nhập** ở trang thanh toán thì sao? | BA/PO (23/12, rà soát): theo đề xuất QA – ở lại `/thanh-toan`; địa chỉ và ngày giao về mặc định (#7, #14) | ✅ |
+| 41 | Nhấn **F5 ở màn hình "Đặt hàng thành công!"** thì sao? | BA/PO (23/12, rà soát): theo đề xuất QA – giỏ đã trống → popup "Không có sản phẩm trong giỏ…" → `/gio-hang` (như #30, #37) | ✅ |
+| 42 | (#34, #38) Nhấn **Esc** khi popup "Xác nhận đơn hàng" đang mở thì sao? | BA/PO (23/12, rà soát): theo đề xuất QA – **đóng popup** như nút "HỦY BỎ", ở lại trang thanh toán, không tạo đơn | ✅ |

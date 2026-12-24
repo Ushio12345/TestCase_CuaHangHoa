@@ -1,6 +1,6 @@
 # Xem chi tiết sản phẩm và thêm vào giỏ hàng
 
-> Nguồn: SRS v3 4.1.4, Ma trận phân quyền, Định dạng tiền tệ · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ. 35 câu qa-log đã chốt – không còn node `[Cần xác nhận BA/PO]`.
+> Nguồn: SRS v3 4.1.4, Ma trận phân quyền, Định dạng tiền tệ · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ. 39 câu qa-log đã chốt – không còn node `[Cần xác nhận BA/PO]`.
 > Mỗi node ứng với 1 TC (ID trong ngoặc). "Nội dung không cố định" = SRS chưa có mã, BA/PO yêu cầu thông báo phù hợp. Không có lỗi cố ý trong Phụ lục gắn với 4.1.4; TC_80 đối chiếu lỗi cố ý số 3.
 
 - Function
@@ -71,6 +71,8 @@
     - Popup thêm thành công (TC_54)
   - Behavior
     - Tab / Shift+Tab: focus (−) → ô SL → (+) → nút thêm; Enter thêm (TC_55)
+    - Bàn phím: Enter trong ô Số lượng → không thêm vào giỏ, giữ nguyên số (#38) (TC_84)
+    - Bàn phím: Esc trong ô Số lượng → không thêm vào giỏ, giữ nguyên số (#39) (TC_85)
     - Spam "Thêm vào giỏ hàng" 5 lần → SL cộng 5, badge 1 (TC_56)
     - Bấm (+) liên tục → dừng ở 99 (TC_57)
     - Hover nút (+), "Thêm vào giỏ hàng"; (−) disable không hiệu ứng (TC_58)
@@ -80,7 +82,6 @@
     - Zoom 50% – 200% → bố cục không vỡ (TC_62)
     - Đang xử lý thêm → nút khóa, bấm thêm không cộng thêm (TC_63)
     - Kéo thả: không áp dụng (trang không có thao tác kéo thả)
-    - Bàn phím Esc / Enter trong ô Số lượng: SRS / BA/PO không quy định – không viết TC
   - Responsive
     - Tablet 768px (TC_64)
     - Mobile 375px (TC_65)
@@ -102,5 +103,7 @@
     - Admin đổi giá khi đang mở → thêm với giá mới, "Giá đã được cập nhật" (TC_77)
     - Khách thêm rồi đăng nhập → gộp giỏ (sản phẩm khác) (TC_78)
     - Khách thêm rồi đăng nhập → gộp giỏ (sản phẩm trùng cộng SL) (TC_79)
+    - Khách thêm rồi đăng nhập → sản phẩm trùng cộng lại vượt 99 → lấy 99, thông báo (#36) (TC_82)
+    - Khách thêm rồi đăng nhập → vượt 20 sản phẩm → giữ giỏ tài khoản, thêm đến đủ 20, thông báo (#37) (TC_83)
     - Đang xem /hoa/[id] → đăng nhập → quay lại /hoa/[id] (TC_80)
     - Thành viên thêm vào giỏ → Thanh toán (TC_81)

@@ -11,7 +11,7 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | 1 | Có giới hạn số lượng tối đa cho 1 sản phẩm trong giỏ không? | Có, tối đa **99**. Khi đạt 99 thì nút (+) bị disable | ✅ |
 | 2 | Có cho nhập trực tiếp số lượng từ bàn phím không? | Có | ✅ |
 | 3 | Spam thêm vào giỏ nhiều lần thì hệ thống cho tăng hay chặn? | Tăng bình thường tới max (99) thì dừng | ✅ |
-| 4 | Thêm cùng sản phẩm (cộng dồn) vượt max thì xử lý thế nào? | Vẫn thông báo thêm vào giỏ thành công, nhưng số lượng trong giỏ không tăng | ✅ |
+| 4 | Thêm cùng sản phẩm (cộng dồn) vượt max thì xử lý thế nào? | BA/PO (23/12, rà soát): theo đề xuất QA – **không thêm**, hiện thông báo vượt số lượng tối đa (nội dung không cố định), số lượng giữ 99 – thống nhất với qa-log 04 #35 (trước đó: vẫn báo thành công nhưng không tăng) | ✅ |
 | 5 | Số lượng đang là 1, bấm (−) thì disable nút hay xóa sản phẩm? | Cập nhật số lượng = 0 rồi tự động xóa sản phẩm khỏi giỏ | ✅ |
 | 6 | SRS cho giảm về 0 và số âm, nhưng web chặn cứng ở 1? | Theo SRS và câu trả lời số 5 | ✅ |
 | 7 | Nhập số lượng 0, số âm, trên 99, để trống, chữ, số thập phân thì xử lý thế nào? | BA/PO (23/12): theo đề xuất QA – 0, số âm, chữ, ký tự đặc biệt, số thập phân, khoảng trắng → **không nhập được**; để trống → về **1**; trên 99 → về **1** (như qa-log 04 #11 – #15) | ✅ |
@@ -30,9 +30,9 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
-| 13 | Nút (+)/(−) đã tự tính lại tiền, vậy nút "Cập nhật giỏ hàng" dùng để làm gì? | Cập nhật lại giá khi giá thay đổi mà người dùng không biết (ví dụ khuyến mãi bất chợt) | ✅ |
+| 13 | Nút (+)/(−) đã tự tính lại tiền, vậy nút "Cập nhật giỏ hàng" dùng để làm gì? | Cập nhật lại giá khi giá thay đổi mà người dùng không biết (ví dụ khuyến mãi bất chợt). BA/PO (23/12, rà soát): dùng khi trang giỏ **đang mở sẵn**; mở / tải lại giỏ thì đã thấy giá mới | ✅ |
 | 14 | Sản phẩm đã trong giỏ bị ẩn thì xử lý thế nào? | BA/PO (10/12, sửa câu trả lời cũ "ẩn khỏi giỏ"; khớp qa-log 07 #25): **vẫn hiện nhưng làm mờ**, không tính vào tổng tiền; bấm thanh toán → **yêu cầu xóa sản phẩm khỏi giỏ** | ✅ |
-| 15 | Giá đã đổi nhưng chưa bấm "Cập nhật giỏ hàng" thì giỏ và trang thanh toán dùng giá nào? | BA/PO (10/12, theo qa-log 07 #24, #33): hiện popup **"Giá đã được cập nhật"** và dùng **giá mới** | ✅ |
+| 15 | Giá đã đổi nhưng chưa bấm "Cập nhật giỏ hàng" thì giỏ và trang thanh toán dùng giá nào? | BA/PO (10/12, theo qa-log 07 #24, #33): hiện popup **"Giá đã được cập nhật"** và dùng **giá mới**. BA/PO (23/12, rà soát): áp dụng khi trang giỏ đang mở sẵn lúc giá đổi | ✅ |
 | 16 | Sản phẩm bị ẩn rồi hiện lại, hoặc bị Admin xóa, thì giỏ xử lý thế nào? | Hiện lại – BA/PO (10/12, theo qa-log 12 #79): sản phẩm dùng lại bình thường trong giỏ (hết làm mờ, tính tiền lại). Bị xóa – BA/PO (10/12, theo qa-log 12 #64, 07 #25): khi thanh toán **yêu cầu xóa sản phẩm khỏi giỏ** | ✅ |
 
 ## 4. Lưu giỏ hàng và đăng nhập
@@ -69,3 +69,10 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | 29 | Thành viên A gọi API xem / sửa giỏ hàng của Thành viên B thì xử lý thế nào? | BA/PO (23/12): theo đề xuất QA – **từ chối**, giỏ của B không đổi | ✅ |
 | 30 | Phân trang giỏ hàng gồm những nút nào? | BA/PO (23/12): theo đề xuất QA – dạng `< 1 2 >`; `<` disable ở trang đầu, `>` disable ở trang cuối | ✅ |
 | 31 | Giỏ hàng trống thì nút "Thực hiện thanh toán" ẩn hay disable? | BA/PO (23/12): theo đề xuất QA – **ẩn** | ✅ |
+
+## Bổ sung (23/12) – Rà soát mâu thuẫn toàn dự án
+
+| # | Câu hỏi | Trả lời | Trạng thái |
+|---|---|---|---|
+| 32 | (#19) Đăng nhập gộp giỏ, cùng 1 sản phẩm cộng lại **vượt 99** (VD 60 + 50) thì số lượng là bao nhiêu? | BA/PO (23/12, rà soát): theo đề xuất QA – lấy **99**, hiện thông báo vượt số lượng tối đa | ✅ |
+| 33 | (#8, #19) Đăng nhập gộp giỏ, tổng **vượt 20 sản phẩm** khác nhau thì giữ sản phẩm nào? | BA/PO (23/12, rà soát): theo đề xuất QA – giữ toàn bộ giỏ tài khoản, thêm sản phẩm từ giỏ khách đến **đủ 20**, hiện thông báo giỏ đầy | ✅ |

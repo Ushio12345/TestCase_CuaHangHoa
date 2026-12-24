@@ -2,7 +2,7 @@
 
 - Danh sách sản phẩm hoa (`/quan-tri/hoa`) – QA đề xuất theo ảnh màn hình (qa-log #67)
   - Function
-    - Bấm "Hoa" ở sidebar → mở danh sách, bảng gồm toàn bộ hoa
+    - Bấm "Quản lý sản phẩm hoa" ở sidebar (qa-log #100) → mở danh sách, bảng gồm toàn bộ hoa
     - Hoa "Ẩn" vẫn hiển thị trong danh sách, cột Trạng thái "Ẩn" (qa-log #73)
     - Sắp xếp theo thời gian tạo (ngay_d) giảm dần – hoa mới lên đầu (qa-log #44, #71)
     - Tìm kiếm tên hoa (qa-log #69)
@@ -17,15 +17,16 @@
       - Chọn "Tất cả loại hoa" → hiển thị toàn bộ hoa
       - Tìm kiếm và lọc cùng lúc → hoa thỏa cả 2 điều kiện
     - Phân trang 20 hoa / trang (qa-log #72)
-      - Đúng 20 hoa (max) → 1 trang, không có trang 2
+      - Đúng 20 hoa (max) → 1 trang, ẩn thanh phân trang (qa-log #97)
       - 21 hoa (max + 1) → trang 1: 20 hoa, trang 2: 1 hoa
+      - Đang ở trang 5 / 10 → dạng `< 1 ... 4 5 6 ... 10 >` (qa-log #98)
   - Validation
     - Ô Tìm kiếm tên hoa
       - Để trống, bấm "Áp dụng" → hiển thị toàn bộ hoa (qa-log #69)
       - Nhập ký tự đặc biệt (' OR '1'='1) → không lỗi hệ thống, không trả về toàn bộ hoa, danh sách rỗng (qa-log #69)
   - UI
     - Giao diện mặc định
-      - Tiêu đề "Quản Lý Hoa", nút "Thêm hoa mới", mục "Hoa" ở sidebar được đánh dấu
+      - Tiêu đề "Quản lý sản phẩm hoa", nút "Thêm hoa mới", mục "Quản lý sản phẩm hoa" ở sidebar được đánh dấu (qa-log #100)
       - Bộ lọc mặc định: ô tìm kiếm trống, gợi ý "Nhập tên hoa để tìm...", Lọc theo loại "Tất cả loại hoa", nút "Áp dụng"
       - Bảng 5 cột: Sản phẩm (ảnh, tên, "MÃ: #id"), Loại, Giá bán, Trạng thái, Thao tác (sửa, xóa)
       - Giá bán dạng "450.000đ" theo SRS (qa-log #73)
@@ -78,9 +79,7 @@
       - Bấm Thêm mới nhiều lần liên tiếp → chỉ tạo 1 bản ghi trong bảng hoa
     - Tải lên ảnh
       - Nhập URL ảnh JPG / PNG, bấm Tải lên → kiểm tra hợp lệ, lấy được ảnh, tự điền ô Đường dẫn hình ảnh
-      - Ô đã có đường dẫn, tải lên ảnh khác → hỏi có thay thế không
-        - Chọn Đồng ý → thay bằng đường dẫn mới
-        - Chọn Không → giữ đường dẫn cũ
+      - Ô đã có đường dẫn, nhập đường dẫn khác rồi bấm Tải lên → không hỏi thay thế, ô giữ đường dẫn mới (qa-log #20)
       - URL không lấy được ảnh, bấm Tải lên → "Đường dẫn ảnh không hợp lệ" (qa-log #83)
       - URL trỏ tới ảnh không phải JPG / PNG (.gif, .webp) → chấp nhận (qa-log #82)
       - Không có chức năng chọn file từ máy (chỉ kiểm tra đường dẫn) (qa-log #82)
@@ -98,9 +97,9 @@
       - Từ danh sách hoa bấm "Thêm hoa mới" → mở /quan-tri/hoa/them
       - Nhập trực tiếp URL /quan-tri/hoa/them (đã đăng nhập quản trị) → mở form
       - Bấm Quay lại khi chưa nhập dữ liệu → về danh sách hoa
-      - Bấm Quay lại khi đã nhập dữ liệu → popup hỏi lưu thông tin
-        - Chọn Có → lưu thông tin
-        - Chọn Không → không lưu, về danh sách hoa
+      - Bấm Quay lại khi đã nhập dữ liệu → popup hỏi có muốn thoát không (qa-log #30)
+        - Đồng ý thoát → về danh sách hoa, không lưu
+        - Không thoát → ở lại form, giữ dữ liệu đang nhập
       - Phiên quản trị hết hạn rồi bấm Thêm mới → chuyển về /quan-tri/dang-nhap, dữ liệu đã nhập bị mất, không tạo bản ghi
   - Validation
     - Tên hoa
@@ -196,8 +195,7 @@
         - Thông báo thêm thành công đóng được bằng nút tắt
         - Nội dung thông báo thành công theo màn hình: đúng chính tả, đúng ý thêm thành công
         - Tắt thông báo thành công → chuyển sang trang danh sách sản phẩm
-        - Popup hỏi lưu thông tin: nội dung theo màn hình, đúng chính tả, đúng ý
-        - Popup hỏi thay thế đường dẫn ảnh
+        - Popup hỏi có muốn thoát không: nội dung theo màn hình, đúng chính tả, đúng ý
       - Layout
         - Sidebar quản trị bên trái, mục "Quản lý sản phẩm hoa" được đánh dấu
         - Form nhập liệu
@@ -222,12 +220,12 @@
       - Bàn phím
         - Enter trong ô nhập 1 dòng → gửi form
         - Enter trong ô Mô tả → xuống dòng
-        - Esc đóng popup hỏi lưu / popup hỏi thay thế đường dẫn
+        - Esc đóng popup hỏi có muốn thoát không
         - Copy / paste vào các ô nhập (quy tắc paste từng trường: xem Validation)
       - Trình duyệt
-        - F5 khi đang nhập → popup hỏi lưu, chọn Không → không lưu
-        - Đóng tab khi đang nhập → popup hỏi lưu, chọn Không → không lưu
-        - Back khi đang nhập
+        - F5 khi đang nhập → popup hỏi có muốn thoát không, đồng ý → không lưu
+        - Đóng tab khi đang nhập → popup hỏi có muốn thoát không, đồng ý → không lưu
+        - Back khi đang nhập → popup hỏi có muốn thoát không: đồng ý → không lưu; không → ở lại form (qa-log #101)
         - F5 khi đang xử lý (sau khi bấm Thêm mới)
         - Mở "Thêm hoa mới" trong tab mới
       - Cửa sổ
@@ -312,7 +310,7 @@
       - Không sửa gì, bấm "Cập nhật thông tin" → vẫn ghi CSDL, hiện popup thành công (qa-log #58)
       - Bấm "ĐÓNG CỬA SỔ" → về danh sách hoa, hoa vừa sửa giữ vị trí, ngay_d không đổi (qa-log #57) (qa-log #88)
     - Tải lên, Làm lại, Quay lại (giống Thêm – qa-log #55, #56)
-      - Ô đã có đường dẫn, Tải lên ảnh khác → hỏi thay thế, chọn Đồng ý → thay đường dẫn
+      - Ô đã có đường dẫn, nhập đường dẫn khác rồi bấm Tải lên → không hỏi thay thế, ô giữ đường dẫn mới (qa-log #20)
       - Làm lại → xóa trắng ô nhập, Loại hoa "Hoa chia buồn", Trạng thái "Hiển thị"; CSDL không đổi
       - Quay lại khi chưa sửa → về danh sách hoa
       - Quay lại khi đã sửa → popup hỏi có muốn thoát không (qa-log #80)
@@ -352,7 +350,8 @@
       - Tab / Shift+Tab: thứ tự focus theo bố cục form, có viền focus
       - Spam click "Cập nhật thông tin" → nút bị khóa khi đang xử lý, chỉ cập nhật 1 lần
       - Enter trong ô nhập 1 dòng → gửi form
-      - F5 khi đã sửa dữ liệu → popup hỏi lưu, chọn Không → không lưu
+      - F5 khi đã sửa dữ liệu → popup hỏi có muốn thoát không, đồng ý → không lưu
+      - Back khi đã sửa dữ liệu → popup hỏi có muốn thoát không: đồng ý → không lưu; không → ở lại form (qa-log #101)
       - Zoom 50% – 200% → bố cục không vỡ
       - Có loading khi bấm "Cập nhật thông tin"
     - Responsive

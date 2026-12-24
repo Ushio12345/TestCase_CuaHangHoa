@@ -31,20 +31,20 @@ Quản trị viên nhập Tên đăng nhập và Mật khẩu để vào phân h
 | Sai thông tin | FC_15 "Tên đăng nhập hoặc mật khẩu không đúng" trên form, xóa 2 ô (#10, #19, #24); tài khoản Thành viên cũng FC_15 (#7) |
 | Hai ô nhập | Cắt khoảng trắng đầu / cuối, phân biệt hoa / thường (#16, #17, #21, #22) |
 | Độ dài | Tên đăng nhập tối đa 50, chặn gõ và dán quá 50; Mật khẩu không giới hạn (#15, #20, #27) |
-| Khóa | FC_15 kèm số lần sai (x/5); sai 5 lần → popup khóa 15 phút (#8, #28). Đăng nhập đúng → bộ đếm về 0; đếm theo tài khoản, cả tên không tồn tại và để trống (#29 – #31) |
-| Phiên | 30 ngày (#3); hết phiên → `/quan-tri/dang-nhap` (SRS v3 4.2.2) |
+| Khóa | FC_15 kèm số lần sai (x/5); sai 5 lần → popup khóa 15 phút (#8, #28). Đăng nhập đúng → bộ đếm về 0; đếm theo tài khoản, cả tên không tồn tại và để trống Mật khẩu (#29 – #31); để trống Tên đăng nhập không tính (#35) |
+| Phiên | 30 ngày tính từ lần đăng nhập, không gia hạn (#3, #36); hết phiên → `/quan-tri/dang-nhap` (SRS v3 4.2.2) |
 | Chuyển trang | Đăng nhập xong luôn về `/quan-tri/tong-quan`; đã đăng nhập mở trang đăng nhập → `/quan-tri/tong-quan` (#4, #5) |
 | Chưa đăng nhập quản trị | Mở `/quan-tri/*` → `/quan-tri/dang-nhap` (SRS ma trận quyền); không hiện menu, thống kê, tên quản trị viên (#12) |
 | Thành viên mở trang đăng nhập quản trị | Hiện form (#6) |
 | Đăng xuất | Nút ở cuối sidebar, có hộp thoại xác nhận → `/quan-tri/dang-nhap` (#2, #26) |
-| Phiên quản trị / Thành viên | Lấy theo lần đăng nhập cuối: đăng nhập quản trị thì Thành viên bị đăng xuất (#32), và ngược lại (#34) |
+| Phiên quản trị / Thành viên | Lấy theo lần đăng nhập cuối: đăng nhập quản trị thì Thành viên bị đăng xuất (#32), và ngược lại – đăng nhập Thành viên bằng ô đăng nhập ở trang chủ, cố ý cho phép (#34, #37) |
 | API quản trị | Không có `admin_token` → 401 (#33) |
 | Giao diện | Nhãn, gợi ý, nút theo SRS (#13); có nút hiện / ẩn mật khẩu (#25) |
-| Quản trị viên mở `/dang-ky`, `/dang-nhap` | Chuyển về `/quan-tri/tong-quan` (qa-log 05 #60, qa-log 06 #10) |
+| Quản trị viên mở `/dang-ky`, `/dang-nhap` | Popup, về trang chủ `/` (qa-log 05 #60, qa-log 06 #10) |
 | Tài khoản quản trị nhập ở `/dang-nhap` | FC_15 (qa-log 06 #23) |
 | Phiên quản trị hết hạn khi đang nhập liệu | Chuyển về trang đăng nhập, mất dữ liệu đã nhập (qa-log 12 #41) |
 
-**Trạng thái Q&A:** 34 câu – 34 ✅. Chi tiết: [qa-log.md](qa-log.md)
+**Trạng thái Q&A:** 37 câu – 37 ✅. Chi tiết: [qa-log.md](qa-log.md)
 
 ## Tài liệu
 
@@ -61,14 +61,14 @@ Quản trị viên nhập Tên đăng nhập và Mật khẩu để vào phân h
 | FUNCTION – Đăng nhập quản trị thành công | 4 |
 | FUNCTION – Đăng nhập thất bại khi thiếu thông tin | 3 |
 | FUNCTION – Đăng nhập thất bại khi sai thông tin | 6 |
-| FUNCTION – Khóa tài khoản 15 phút khi đăng nhập sai 5 lần | 9 |
+| FUNCTION – Khóa tài khoản 15 phút khi đăng nhập sai 5 lần | 10 |
 | FUNCTION – Đăng xuất quản trị | 3 |
-| FUNCTION – Hết phiên quản trị | 2 |
+| FUNCTION – Hết phiên quản trị | 3 |
 | VALIDATION – Tên đăng nhập · Mật khẩu | 7 · 5 |
 | UI – Giao diện mặc định · Behavior · Responsive | 6 · 11 · 2 |
 | PHÂN QUYỀN – Truy cập trang quản trị và trang đăng nhập quản trị theo từng tác nhân | 8 |
 | ẢNH HƯỞNG – Chức năng liên quan sau khi đăng nhập / đăng xuất quản trị | 8 |
-| **Tổng** | **76** (HIGH 45 · MEDIUM 12 · LOW 19) |
+| **Tổng** | **78** (HIGH 47 · MEDIUM 12 · LOW 19) |
 
 Test Design sinh cùng nguồn với Test Case (1 node ↔ 1 TC, ID ghi trong node). Mật khẩu chỉ ghi theo vai trò, không ghi giá trị. Dự kiến Failed khi thực thi: nhãn / tên nút khác SRS (#13), trang đăng nhập hiện menu và tên quản trị viên khi chưa đăng nhập (#12).
 
@@ -76,7 +76,7 @@ Test Design sinh cùng nguồn với Test Case (1 node ↔ 1 TC, ID ghi trong no
 
 | Lần chạy | Ngày | Pass | Fail | Untested | Ghi chú |
 |---|---|---|---|---|---|
-| R1 | – | – | – | 76 | Chưa thực thi |
+| R1 | – | – | – | 78 | Chưa thực thi |
 
 ## Bug phát hiện
 

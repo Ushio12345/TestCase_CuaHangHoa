@@ -48,6 +48,7 @@
       - Giá sản phẩm không đổi → dữ liệu giữ nguyên
       - Giá sản phẩm tăng → cập nhật đơn giá, thành tiền, tổng tiền
       - Giá sản phẩm giảm (khuyến mãi) → cập nhật đơn giá, thành tiền, tổng tiền
+      - Tải lại trang giỏ sau khi giá thay đổi → hiển thị giá mới ngay (qa-log #13, #15)
       - Chưa bấm cập nhật, bấm "Thực hiện thanh toán" → popup "Giá đã được cập nhật", dùng giá mới
     - Tiền
       - Tính tổng tiền khi giỏ hàng đang có 1 sản phẩm
@@ -74,6 +75,8 @@
     - Đăng nhập cùng tài khoản trên trình duyệt khác → thấy cùng giỏ
     - Tài khoản A đăng xuất, tài khoản B đăng nhập cùng trình duyệt → không thấy giỏ của A
     - Guest thêm sản phẩm rồi đăng nhập → gộp vào giỏ tài khoản
+      - Cùng 1 sản phẩm cộng lại vượt 99 → lấy 99, hiện thông báo (qa-log #32)
+      - Tổng vượt 20 sản phẩm khác nhau → giữ giỏ tài khoản, thêm từ giỏ khách đến đủ 20, hiện thông báo (qa-log #33)
     - Guest đăng nhập khi đang ở giỏ hàng → giữ nguyên ở trang giỏ hàng
     - Mở 2 tab, thay đổi ở 1 tab → tab còn lại không tự đồng bộ, tải lại trang mới thấy
 - Validation
@@ -217,13 +220,13 @@
     - Cập nhật giỏ hàng
     - Thanh toán
     - Đặt hàng thành công → xoá giỏ hàng
-    - Phiên đăng nhập hết hạn khi đang ở giỏ → chặn thanh toán (đối chiếu lỗi cố ý số 6)
+    - Phiên đăng nhập hết hạn khi đang ở giỏ → popup hết phiên → /dang-nhap, chặn thanh toán (đối chiếu lỗi cố ý số 6)
     - Không xem / sửa được giỏ của Member khác (giao diện và API) → bị từ chối, giỏ của Member khác không đổi
   - Admin
     - Thêm sản phẩm vào giỏ
     - Xem giỏ hàng
     - Cập nhật giỏ hàng
-    - Chặn thanh toán → chuyển về trang chủ / (qa-log 07 #5)
+    - Chặn thanh toán → popup, chuyển về trang chủ / (qa-log 07 #5)
     - Chặn đặt hàng
 - Ảnh hưởng
   - Danh sách hoa / Tìm kiếm hoa
@@ -235,8 +238,8 @@
     - Popup thêm sản phẩm vào giỏ thành công
       - Nội dung, vị trí, màu sắc
       - Thời gian mất
-    - Cộng dồn vượt 99 → báo thành công nhưng số lượng không tăng
-    - Spam "Thêm vào giỏ hàng" → tăng tới 99 thì dừng
+    - Cộng dồn vượt 99 → không thêm, hiện thông báo vượt số lượng tối đa (qa-log #4)
+    - Spam "Thêm vào giỏ hàng" → tăng tới 99 thì dừng, hiện thông báo vượt số lượng tối đa
   - Giỏ hàng
     - Sản phẩm bị ẩn trước khi thêm vào giỏ
     - Thông tin sản phẩm bị thay đổi sau khi thêm vào giỏ

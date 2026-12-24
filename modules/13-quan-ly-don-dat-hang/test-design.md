@@ -1,7 +1,7 @@
 # Quản lý đơn đặt hàng
 
 > Nguồn: SRS v3 – Quản lý đơn đặt hàng (Xác nhận giao đơn hàng, Xóa đơn hàng, ảnh "Trang quản lý đơn đặt hàng"), sơ đồ trạng thái, bảng `don_dat_hang` / `ct_don_dat_hang`, ma trận phân quyền, FC_33, BR-03 · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ.
-> Mỗi node có ID ứng với 1 TC trong [test-cases.xlsx](test-cases.xlsx). Node `[Cần xác nhận BA/PO]` chưa có TC, chờ trả lời qa-log.
+> Mỗi node có ID ứng với 1 TC trong [test-cases.xlsx](test-cases.xlsx). Không còn node `[Cần xác nhận BA/PO]`.
 > TC trùng với module khác vẫn được viết (Notes ghi "Trùng <module> TC_xx").
 > Checklist form: không áp dụng (module không có ô nhập). Checklist trường ảnh: chỉ áp dụng phần hiển thị ảnh hoa ở chi tiết đơn (ảnh lỗi / trống → alt tên hoa, qa-log #36).
 > Lỗi cố ý: số 9 (đơn không có chi tiết – DS_10, XOA_09, CT_15), số 11 (`/api/orders` – DS_56). Số 7 không liệt kê `updateOrderStatus`, `deleteOrder` → test theo ma trận (401).
@@ -33,6 +33,7 @@
       - Bấm ">" ở trang 1 → trang 2 (DS_20)
       - Bấm "<" ở trang 2 → trang 1 (DS_21)
       - Nhiều trang → thanh phân trang dạng < 1 2 3 ... cuối > (DS_22)
+      - Đang ở trang 5 / 10 → < 1 ... 4 5 6 ... 10 > (DS_60)
       - Trang 1 → nút "<" disable, nút ">" bật (DS_23)
       - Trang cuối → nút ">" disable, nút "<" bật (DS_24)
       - Trang giữa → nút "<" và ">" đều bật (DS_25)
@@ -168,7 +169,7 @@
       - Đóng popup FC_33 → ở lại danh sách, đơn vẫn "Chưa giao" (XOA_17)
     - Xóa đơn hàng thất bại
       - Lỗi giữa 2 lệnh DELETE → rollback, đơn và chi tiết còn nguyên, thông báo lỗi (XOA_18)
-      - Đơn đã bị xóa ở tab khác → lỗi "Không tìm thấy sản phẩm" (XOA_19)
+      - Đơn đã bị xóa ở tab khác → lỗi "Không tìm thấy đơn hàng" (XOA_19)
       - Server trả lỗi 500 → popup báo lỗi, đơn còn (XOA_20)
       - Mất mạng khi xóa → popup báo lỗi, đơn còn (XOA_21)
       - Phiên quản trị hết khi xóa → về trang đăng nhập, không xóa (XOA_22)

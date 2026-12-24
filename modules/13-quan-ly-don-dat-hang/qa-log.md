@@ -61,7 +61,7 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | 28 | Thông báo xóa thành công? | BA/PO (14/12): **"Đã xoá thành công"** | ✅ |
 | 29 | Sau khi xóa, danh sách cập nhật ngay? | BA/PO (14/12): Dòng **biến mất ngay**, không cần tải lại | ✅ |
 | 30 | Lỗi giữa 2 lệnh DELETE → rollback? (srs-review #153) | BA/PO (14/12): **Rollback**, đơn và chi tiết giữ nguyên, thông báo lỗi | ✅ |
-| 31 | Đơn đã bị xóa ở tab khác, bấm xóa ở tab cũ thì sao? | BA/PO (14/12): Hiển thị lỗi **"Không tìm thấy sản phẩm"** | ✅ |
+| 31 | Đơn đã bị xóa ở tab khác, bấm xóa ở tab cũ thì sao? | BA/PO (14/12): Hiển thị lỗi "Không tìm thấy sản phẩm". BA/PO (23/12, rà soát): theo đề xuất QA – sửa thành **"Không tìm thấy đơn hàng"** | ✅ |
 | 32 | Lỗi hệ thống (500, mất mạng) khi xóa? | BA/PO (14/12): **Popup báo lỗi**, đơn vẫn còn | ✅ |
 | 33 | Gọi trực tiếp `deleteOrder` cho đơn chưa giao → máy chủ có chặn FC_33? (srs-review #152) | BA/PO (14/12): **Có** chặn | ✅ |
 | 34 | Gọi trực tiếp `deleteOrder` với `ma_dh` không tồn tại / không phải số? | BA/PO (14/12): **Báo lỗi**, không xóa gì | ✅ |
@@ -71,7 +71,7 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
 | 35 | Hoa đã xóa (làm mờ) có tính vào tổng tiền đơn không? | BA/PO (14/12): **Có** tính (`gia_ban × sl_dat`) | ✅ |
-| 36 | Ảnh hoa lỗi / trống trong chi tiết đơn hiển thị gì? | BA/PO (14/12): Hiển thị **alt tên hoa** (khác srs-review #70 "ảnh mặc định" – srs-review #154) | ✅ |
+| 36 | Ảnh hoa lỗi / trống trong chi tiết đơn hiển thị gì? | BA/PO (14/12): Hiển thị **alt tên hoa** (khớp srs-review #70: alt = tên hoa; srs-review #154) | ✅ |
 
 ## Bổ sung (14/12) – phát sinh khi viết Test Design
 
@@ -121,3 +121,9 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
 | 51 | (#25) Hộp thoại xác nhận xóa: tên nút xác nhận và nút hủy là gì? | BA/PO (14/12): theo đề xuất QA → **"Xác nhận xóa"** / **"Đóng"** (giống popup xác nhận giao – #37, #48) | ✅ |
+
+## Bổ sung (23/12) – Rà soát mâu thuẫn toàn dự án
+
+| # | Câu hỏi | Trả lời | Trạng thái |
+|---|---|---|---|
+| 52 | (#10, #40) Đang ở trang giữa (VD trang 5 / 10) thì thanh phân trang hiện những số nào? | BA/PO (23/12, rà soát): theo đề xuất QA – `< 1 ... 4 5 6 ... 10 >` | ✅ |

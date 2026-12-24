@@ -86,8 +86,8 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | 41 | Thông báo đăng thành công? (srs-review #44) | BA/PO (23/12): theo đề xuất QA – **có thông báo**, nội dung không cố định | ✅ |
 | 42 | Sau khi đăng thành công thì ở lại form hay chuyển trang? | BA/PO (23/12): theo đề xuất QA – **về danh sách tin tức**, tin mới ở đầu | ✅ |
 | 43 | Nút "LÀM LẠI" làm gì? | BA/PO (23/12): theo đề xuất QA – **xóa trắng 3 ô và thông báo lỗi**, không hỏi lại | ✅ |
-| 44 | Bấm nút quay lại khi đã nhập dở? | BA/PO (23/12): theo đề xuất QA – hiện **popup hỏi lưu thông tin** (như 12 #30); chưa nhập gì → về danh sách, không hỏi | ✅ |
-| 45 | F5 / đóng tab khi đã nhập dở? | BA/PO (23/12): theo đề xuất QA – hiện **popup hỏi**, chọn không thì mất dữ liệu (như 12 #31) | ✅ |
+| 44 | Bấm nút quay lại khi đã nhập dở? | BA/PO (23/12): theo đề xuất QA – hiện popup hỏi lưu thông tin (như 12 #30); chưa nhập gì → về danh sách, không hỏi. BA/PO (23/12, rà soát): theo đề xuất QA – popup hỏi **có muốn thoát không**: đồng ý → về danh sách, không lưu; không → ở lại form, giữ dữ liệu | ✅ |
+| 45 | F5 / đóng tab khi đã nhập dở? | BA/PO (23/12): theo đề xuất QA – hiện **popup hỏi**, đồng ý thoát thì mất dữ liệu (như 12 #31, #44) | ✅ |
 | 46 | Bấm đăng nhiều lần liên tục? | BA/PO (23/12): theo đề xuất QA – **khóa nút** khi đang xử lý, chỉ tạo 1 tin (như 12 #50) | ✅ |
 | 47 | Lỗi hệ thống (500, mất mạng) khi đăng? (srs-review #171) | BA/PO (23/12): theo đề xuất QA – **thông báo lỗi**, không lưu, giữ dữ liệu đã nhập | ✅ |
 | 48 | Hết phiên quản trị khi đang nhập rồi bấm đăng? | BA/PO (23/12): theo đề xuất QA – **không lưu**, chuyển về `/quan-tri/dang-nhap` | ✅ |
@@ -116,4 +116,11 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | # | Câu hỏi | Trả lời | Trạng thái |
 |---|---|---|---|
 | 63 | Khách vãng lai / Thành viên gọi trực tiếp `addNews`? (lỗi cố ý số 7) | BA/PO (23/12): theo đề xuất QA – trả lỗi **401**, không tạo tin | ✅ |
-| 64 | Tài khoản quản trị mở `/tin-tuc`, trang chi tiết tin thì sao? (srs-review #172) | BA/PO (23/12): **không vào được** trang khách → chuyển về `/quan-tri/tong-quan` (như 05 #60, 06 #10). Case đặt ở nhóm Ảnh hưởng của module 15; module 02, 04 giữ nguyên | ✅ |
+| 64 | Tài khoản quản trị mở `/tin-tuc`, trang chi tiết tin thì sao? (srs-review #172) | BA/PO (23/12): **không vào được** trang khách (như 05 #60, 06 #10). BA/PO (23/12, rà soát): hiện **popup** rồi chuyển về **trang chủ `/`** (thay `/quan-tri/tong-quan`). Kiểm tra tin hiển thị ở trang khách bằng Khách vãng lai hoặc Thành viên. Case đặt ở nhóm Ảnh hưởng của module 15; module 02, 04 giữ nguyên | ✅ |
+
+## Bổ sung (23/12) – Rà soát mâu thuẫn toàn dự án
+
+| # | Câu hỏi | Trả lời | Trạng thái |
+|---|---|---|---|
+| 65 | (#8) Đang ở trang giữa (VD trang 5 / 10) thì thanh phân trang hiện những số nào? | BA/PO (23/12, rà soát): theo đề xuất QA – `< 1 ... 4 5 6 ... 10 >` | ✅ |
+| 66 | (#44, #45) Đang nhập dở ở form Đăng tin mà bấm **Back của trình duyệt** thì sao? | BA/PO (23/12, rà soát): theo đề xuất QA – popup hỏi **có muốn thoát không** (như F5, #45): đồng ý → không lưu; không → ở lại form, giữ dữ liệu | ✅ |

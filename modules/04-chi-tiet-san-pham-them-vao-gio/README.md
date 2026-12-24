@@ -33,17 +33,17 @@ Người dùng bấm tên hoặc ảnh một sản phẩm hoa để mở trang c
 | Ảnh trống / lỗi | alt = tên hoa (#6; qa-log 02 #25) |
 | Loại hoa | Danh mục tô sáng loại của hoa; không có loại → không tô, ghi "Không rõ" (#7, #28) |
 | 404 | Hoa Ẩn, hoa đã xóa, `id` không tồn tại / chữ / 0 / âm (SRS v3 4.1.4; #8; qa-log 12 #66) |
-| Số lượng | Nút (−) / (+) và gõ tay; mặc định 1; 1 – 99; (−) disable ở 1, (+) disable ở 99; chặn trống / 0 / âm / chữ / ký tự đặc biệt / thập phân / khoảng trắng (gõ và dán); lọt qua hoặc nhập 100 → 1; thêm xong về 1 (#10 – #15, #30; qa-log 01 #1) |
+| Số lượng | Nút (−) / (+) và gõ tay; mặc định 1; 1 – 99; (−) disable ở 1, (+) disable ở 99; chặn trống / 0 / âm / chữ / ký tự đặc biệt / thập phân / khoảng trắng (gõ và dán); lọt qua hoặc nhập 100 → 1; thêm xong về 1; Enter / Esc trong ô → không thêm vào giỏ, giữ nguyên số (#38, #39) (#10 – #15, #30; qa-log 01 #1) |
 | Thêm thành công | Mọi lần thêm → popup "Thành công" – `Đã thêm "<tên hoa>" vào giỏ hàng!`; ở lại trang chi tiết (#17, #18, #32) |
 | Badge giỏ hàng | Số sản phẩm khác nhau (#16; qa-log 01 #24) |
 | Vượt 99 | Cộng dồn vượt 99 (VD giỏ 98 + 5, giỏ 99 + 1) → không thêm, thông báo phù hợp (#35) |
 | Giỏ đầy | Tối đa 20 sản phẩm khác nhau; thêm sản phẩm thứ 21 → "Giỏ hàng đã đầy. Vui lòng xoá bớt sản phẩm để tiếp tục."; thêm sản phẩm đã có → cộng dồn (#20, #33; qa-log 01 #8) |
 | Lưu giỏ hàng | Khách vãng lai, Quản trị viên: Local Storage; Thành viên: theo tài khoản (#19, #29; qa-log 01 #17) |
-| Đăng nhập | Khách thêm rồi đăng nhập → giỏ khách gộp vào giỏ tài khoản (#23) |
+| Đăng nhập | Khách thêm rồi đăng nhập → giỏ khách gộp vào giỏ tài khoản (#23); cùng hoa vượt 99 → lấy 99, vượt 20 sản phẩm → giữ giỏ tài khoản, thêm đến đủ 20, đều hiện thông báo (#36, #37) |
 | Hoa thay đổi khi đang xem | Bị ẩn / xóa → không thêm, thông báo phù hợp; đổi giá → thêm giá mới, "Giá đã được cập nhật" (#21, #22) |
 | Nút trên thẻ | Thêm 1 / lần; chọn số lượng chỉ ở trang chi tiết và giỏ hàng (#24) |
 
-**Trạng thái Q&A:** 35 câu – 33 ✅ · 2 ⤵.
+**Trạng thái Q&A:** 39 câu – 37 ✅ · 2 ⤵.
 
 Chi tiết câu hỏi và trả lời: [qa-log.md](qa-log.md)
 
@@ -67,17 +67,17 @@ Chi tiết câu hỏi và trả lời: [qa-log.md](qa-log.md)
 | VALIDATION – Kiểm tra ô Số lượng | 13 |
 | VALIDATION – Kiểm tra tham số mã hoa trên URL | 3 |
 | UI – Giao diện mặc định | 5 |
-| UI – Behavior | 9 |
+| UI – Behavior | 11 |
 | UI – Responsive | 2 |
 | PHÂN QUYỀN – Xem chi tiết và thêm vào giỏ theo từng tác nhân | 5 |
-| ẢNH HƯỞNG – Chức năng liên quan khi thêm vào giỏ và khi dữ liệu hoa thay đổi | 11 |
-| **Tổng** | **81** (HIGH 49 · MEDIUM 16 · LOW 16) |
+| ẢNH HƯỞNG – Chức năng liên quan khi thêm vào giỏ và khi dữ liệu hoa thay đổi | 13 |
+| **Tổng** | **85** (HIGH 51 · MEDIUM 16 · LOW 18) |
 
 ## Kết quả thực thi
 
 | Lần chạy | Ngày | Pass | Fail | Untested | Ghi chú |
 |---|---|---|---|---|---|
-| R1 | – | – | – | 81 | Chưa thực thi |
+| R1 | – | – | – | 85 | Chưa thực thi |
 
 ## Bug phát hiện
 

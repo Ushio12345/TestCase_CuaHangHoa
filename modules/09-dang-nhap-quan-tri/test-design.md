@@ -1,7 +1,7 @@
 # Đăng nhập quản trị
 
 > Nguồn: SRS v3 4.2.1, 4.2.2, ma trận phân quyền, Phụ lục (FC_14, FC_15) · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ.
-> Mỗi node ứng với 1 TC (ID trong ngoặc). 34 câu qa-log đã chốt – không còn node `[Cần xác nhận BA/PO]`.
+> Mỗi node ứng với 1 TC (ID trong ngoặc). 37 câu qa-log đã chốt – không còn node `[Cần xác nhận BA/PO]`.
 
 - Function
   - Vào màn hình Đăng nhập quản trị
@@ -33,12 +33,14 @@
     - Đang khóa ở trình duyệt A → trình duyệt B cũng bị khóa (TC_22)
     - Tên đăng nhập không tồn tại sai 5 lần → khóa (TC_23)
     - Để trống Mật khẩu được tính vào số lần sai (TC_24)
+    - Để trống Tên đăng nhập → không tính vào số lần sai (TC_77)
   - Đăng xuất quản trị
     - Bấm "Đăng xuất" → hộp thoại xác nhận (TC_25)
     - Xác nhận đăng xuất → /quan-tri/dang-nhap (TC_26)
     - Hủy trên hộp thoại → vẫn đăng nhập (TC_27)
   - Hết phiên quản trị
     - admin_token hết hạn → tải trang quản trị bị chuyển về /quan-tri/dang-nhap (TC_28)
+    - Đang sử dụng → thời hạn 30 ngày không được gia hạn (TC_78)
     - Hết phiên khi đang nhập Thêm hoa → bấm Thêm mới → về trang đăng nhập, mất dữ liệu (TC_29)
 - Validation
   - Kiểm tra ô Tên đăng nhập
@@ -96,5 +98,5 @@
     - Thành viên đang đăng nhập → đăng nhập quản trị thành công (TC_72)
     - Đăng nhập quản trị → phiên Thành viên bị đăng xuất (lấy lần đăng nhập cuối) (TC_73)
     - Quản trị viên mở trang chủ → khung bên phải là ô đăng nhập (coi như chưa đăng nhập) (TC_74)
-    - Quản trị viên mở /dang-nhap, /dang-ky → /quan-tri/tong-quan (TC_75)
+    - Quản trị viên mở /dang-nhap, /dang-ky → popup, về trang chủ / (TC_75)
     - Quản trị viên đăng nhập Thành viên ở trang chủ → phiên quản trị bị đăng xuất (TC_76)

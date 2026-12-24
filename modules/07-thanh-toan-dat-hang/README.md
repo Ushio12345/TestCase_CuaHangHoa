@@ -6,14 +6,14 @@
 
 Thành viên đã đăng nhập, giỏ hàng có sản phẩm, bấm "Thực hiện thanh toán" ở trang giỏ hàng để mở `/thanh-toan`, kiểm tra / sửa Địa chỉ nhận hoa, chọn Ngày giao hàng mong muốn rồi bấm "Xác nhận đặt hàng" → popup "Xác nhận đơn hàng" → "XÁC NHẬN"; hệ thống lưu đơn `don_dat_hang` và từng sản phẩm vào `ct_don_dat_hang`, xóa giỏ hàng và hiển thị màn hình "Đặt hàng thành công!". (SRS v3 – Thanh toán và đặt hàng, mục Thành viên; qa-log #32 – #39)
 
-- **Tác nhân:** Thành viên. Khách vãng lai bị chuyển về `/dang-nhap`; Quản trị viên bị chuyển về trang chủ `/` (SRS v3 ma trận quyền; qa-log #5)
+- **Tác nhân:** Thành viên. Khách vãng lai bị chuyển về `/dang-nhap`; Quản trị viên → popup, về trang chủ `/` (SRS v3 ma trận quyền; qa-log #5)
 - **Chức năng liên quan:** Quản lý giỏ hàng (01), Xác nhận giao đơn hàng (SRS v3); ảnh hưởng: Giỏ hàng (01), Thêm vào giỏ (04), Đăng nhập (06), Cập nhật thông tin cá nhân (08), Thống kê tổng quan (10), Quản lý sản phẩm hoa (12), Quản lý đơn hàng (13), Quản lý thành viên (14) (qa-log #29)
 
 ## Phân tích 5W1H
 
 | Câu hỏi | Nội dung | Nguồn |
 |---|---|---|
-| Who | Người dùng: chỉ Thành viên được thanh toán, đặt hàng; Khách vãng lai → `/dang-nhap`, đăng nhập xong → `/gio-hang`; Quản trị viên → trang chủ `/` · Dev phụ trách: không theo dõi | SRS v3 ma trận quyền · qa-log #1, #5, #36 |
+| Who | Người dùng: chỉ Thành viên được thanh toán, đặt hàng; Khách vãng lai → `/dang-nhap`, đăng nhập xong → `/gio-hang`; Quản trị viên → popup, về trang chủ `/` · Dev phụ trách: không theo dõi | SRS v3 ma trận quyền · qa-log #1, #5, #36 |
 | What | Tạo đơn hàng từ giỏ; đầu vào: Địa chỉ nhận hoa (điền sẵn từ tài khoản, 1 – 200 ký tự), Ngày giao hàng mong muốn (mặc định hôm nay, chỉ chọn lịch), giỏ hàng; đầu ra: popup "Xác nhận đơn hàng", bản ghi `don_dat_hang` (`ma_kh`, `ngay_dh`, `noi_giao`, `hien_trang = 0`) + `ct_don_dat_hang` (`gia_ban`, `sl_dat`), màn hình "Đặt hàng thành công!", giỏ trống, lỗi FC_30 / FC_31 / FC_32; dữ liệu test: Thành viên A / B, Hoa A – E (hiển thị, sẽ ẩn, sẽ xóa, sẽ đổi giá), SP1 – SP20, tài khoản quản trị | SRS v3 Thanh toán, bảng `don_dat_hang`, `ct_don_dat_hang` · qa-log #2 – #39 |
 | Where | Web; Chrome desktop – https://training-web-flower-sale.vercel.app/thanh-toan; tablet 768px, mobile 375px (DevTools) | docs/test-plan.md |
 | When | Có build test, go-live: không theo dõi | qa-log #1 |
@@ -38,7 +38,7 @@ Thành viên đã đăng nhập, giỏ hàng có sản phẩm, bấm "Thực hi�
 | Lỗi | Hết phiên → popup → `/dang-nhap`, giữ giỏ, không giữ form (#6); lỗi lưu chi tiết → không tạo đơn, giữ giỏ (#27; lỗi cố ý số 9); Thành viên bị xóa → đăng xuất ngay (qa-log 06 #11) |
 | Lịch sử đơn | Thành viên không có trang lịch sử đơn (#28) |
 
-**Trạng thái Q&A:** 39 câu – 39 ✅.
+**Trạng thái Q&A:** 42 câu – 42 ✅.
 
 Chi tiết câu hỏi và trả lời: [qa-log.md](qa-log.md)
 
@@ -63,17 +63,17 @@ Chi tiết câu hỏi và trả lời: [qa-log.md](qa-log.md)
 | VALIDATION – Kiểm tra ô Địa chỉ nhận hoa | 16 |
 | VALIDATION – Kiểm tra ô Ngày giao hàng mong muốn | 7 |
 | UI – Giao diện mặc định | 6 |
-| UI – Behavior | 9 |
+| UI – Behavior | 12 |
 | UI – Responsive | 2 |
 | PHÂN QUYỀN – Truy cập trang thanh toán và đặt hàng theo từng tác nhân | 8 |
 | ẢNH HƯỞNG – Chức năng liên quan sau khi đặt hàng và khi dữ liệu thay đổi | 9 |
-| **Tổng** | **91** (HIGH 51 · MEDIUM 23 · LOW 17) |
+| **Tổng** | **94** (HIGH 51 · MEDIUM 23 · LOW 20) |
 
 ## Kết quả thực thi
 
 | Lần chạy | Ngày | Pass | Fail | Untested | Ghi chú |
 |---|---|---|---|---|---|
-| R1 | – | – | – | 91 | Chưa thực thi |
+| R1 | – | – | – | 94 | Chưa thực thi |
 
 ## Bug phát hiện
 

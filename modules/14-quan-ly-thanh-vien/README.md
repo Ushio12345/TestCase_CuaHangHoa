@@ -33,7 +33,7 @@ Quản trị viên xem danh sách thành viên, tìm theo tên đăng nhập, xe
 |---|---|
 | Nhãn, tên nút | Theo SRS: "Quản lý thành viên", "Xóa"; phần SRS không có theo ảnh: "XEM", "TÌM" (#2) |
 | Cột danh sách | STT, Tên khách hàng (`ho_kh ten_kh` + "MÃ KH: `ma_kh`"), Tên đăng nhập, Thao tác; không có SĐT, email, địa chỉ; họ tên dài → 1 dòng, cắt `...` (#5, #6, #12) |
-| Thứ tự, phân trang | `ma_kh` tăng dần; 20 thành viên / trang, `< 1 2 3 ... cuối >`, ≤ 20 ẩn thanh phân trang; STT chạy liên tục qua các trang; trống → một dòng báo trống; không real time (#7 – #9, #11, #13) |
+| Thứ tự, phân trang | `ma_kh` tăng dần; 20 thành viên / trang, `< 1 2 3 ... cuối >`, trang giữa `< 1 ... 4 5 6 ... 10 >` (#54), ≤ 20 ẩn thanh phân trang; STT chạy liên tục qua các trang; trống → một dòng báo trống; không real time (#7 – #9, #11, #13) |
 | Nhãn "n KHÁCH HÀNG" | Tổng số thành viên trong CSDL; khi tìm = số kết quả (#10) |
 | Tìm kiếm | Chỉ theo `ten_dn`, khớp một phần, không phân biệt hoa / thường, có dấu / không dấu; tự cắt khoảng trắng đầu / cuối; tối đa 50 ký tự (chặn gõ); ký tự đặc biệt như ký tự thường; ô trống → toàn bộ; Enter = "TÌM"; giữ từ khóa, F5 → toàn bộ; kết quả về trang 1 (#14 – #26) |
 | Xem chi tiết | Trang riêng, chỉ xem: mã KH, họ, tên, tên đăng nhập, SĐT, email, địa chỉ, giới tính; không có mật khẩu (kể cả trong phản hồi), không có lịch sử đơn; nút "Trở về"; không tồn tại / đã xóa / sai mã → 404 (#27 – #33) |
@@ -43,7 +43,7 @@ Quản trị viên xem danh sách thành viên, tìm theo tên đăng nhập, xe
 | Sau khi xóa | Thành viên đang đăng nhập bị đăng xuất (qa-log 06 #11, #36); tên đăng nhập, email, SĐT đăng ký lại được; giỏ hàng xóa theo (#40 – #42, #53) |
 | Phân quyền | Không có quyền quản trị → trang chuyển về `/quan-tri/dang-nhap`; gọi `deleteMember` → 401 (SRS ma trận, #49) |
 
-**Trạng thái Q&A:** 53 câu – 53 ✅ · 0 ❓. Chi tiết: [qa-log.md](qa-log.md)
+**Trạng thái Q&A:** 54 câu – 54 ✅ · 0 ❓. Chi tiết: [qa-log.md](qa-log.md)
 
 ## Tài liệu
 
@@ -56,11 +56,11 @@ Quản trị viên xem danh sách thành viên, tìm theo tên đăng nhập, xe
 
 | Chức năng con | Function | Validation | UI | Phân quyền | Ảnh hưởng | Tổng |
 |---|---|---|---|---|---|---|
-| 14.1 Danh sách | 30 | – | 16 | 7 | 4 | 57 |
+| 14.1 Danh sách | 31 | – | 16 | 7 | 4 | 58 |
 | 14.2 Tìm kiếm | 20 | 18 | 12 | 2 | 2 | 54 |
 | 14.3 Xem chi tiết | 15 | – | 14 | 6 | 2 | 37 |
 | 14.4 Xóa thành viên | 24 | 6 | 16 | 4 | 13 | 63 |
-| **Tổng** | **89** | **24** | **58** | **19** | **21** | **211** (HIGH 129 · MEDIUM 24 · LOW 58) |
+| **Tổng** | **90** | **24** | **58** | **19** | **21** | **212** (HIGH 130 · MEDIUM 24 · LOW 58) |
 
 - Test Design sinh cùng nguồn với Test Case (1 node ↔ 1 TC, ID ghi trong node); không còn node `[Cần xác nhận BA/PO]`.
 - TC trùng module khác vẫn viết để phủ đủ case: 05 TC_123 · 06 TC_38, TC_39 · 07 TC_82, TC_89 · 08 TC_44, TC_115 · 09 TC_28, TC_61, TC_62, TC_69, TC_70 · 10 TC_04, TC_66, TC_67 · 13 GIAO_45, XOA_48, XOA_49 (Notes ghi "Trùng …").
@@ -70,7 +70,7 @@ Quản trị viên xem danh sách thành viên, tìm theo tên đăng nhập, xe
 
 | Lần chạy | Ngày | Pass | Fail | Untested | Ghi chú |
 |---|---|---|---|---|---|
-| R1 | – | – | – | 211 | Chưa thực thi |
+| R1 | – | – | – | 212 | Chưa thực thi |
 
 ## Bug phát hiện
 

@@ -1,6 +1,6 @@
 # Thanh toán và đặt hàng
 
-> Nguồn: SRS v3 Thanh toán và đặt hàng (bảng trường, luồng B1 – B6), Ma trận phân quyền, bảng `don_dat_hang` / `ct_don_dat_hang`, Danh sách thông báo FC_30 – FC_34, Định dạng tiền tệ · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ. 39 câu qa-log đã chốt – không còn node `[Cần xác nhận BA/PO]`.
+> Nguồn: SRS v3 Thanh toán và đặt hàng (bảng trường, luồng B1 – B6), Ma trận phân quyền, bảng `don_dat_hang` / `ct_don_dat_hang`, Danh sách thông báo FC_30 – FC_34, Định dạng tiền tệ · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ. 42 câu qa-log đã chốt – không còn node `[Cần xác nhận BA/PO]`.
 > Mỗi node ứng với 1 TC (ID trong ngoặc). "Nội dung không cố định" = SRS chưa có mã, BA/PO yêu cầu thông báo phù hợp. Đối chiếu lỗi cố ý số 1 (SL 0 / âm), 3 (chuyển trang sau đăng nhập), 5 (`/tai-khoan`), 6 (hết phiên / gửi không mã xác thực), 9 (không dùng giao dịch), 11 (`/api/orders`).
 
 - Function
@@ -35,7 +35,7 @@
     - Địa chỉ không hợp lệ (dán 250 ký tự) → cắt còn 200 hoặc FC_31 (TC_23)
     - Nhiều trường sai (địa chỉ trống + ngày quá khứ) → lỗi dưới cả 2 ô (TC_24)
   - Giỏ hàng thay đổi trong lúc thanh toán
-    - Giá hoa đổi → popup "Giá đã được cập nhật", tổng tiền và gia_ban theo giá mới (TC_25)
+    - Giá hoa đổi khi giỏ hàng đang mở sẵn → popup "Giá đã được cập nhật", tổng tiền và gia_ban theo giá mới (TC_25)
     - Hoa bị ẩn khi đang ở trang thanh toán → làm mờ, không tính tiền; xác nhận → chặn, yêu cầu xóa (TC_26)
     - Hoa bị xóa khi đang ở trang thanh toán → làm mờ, không tính tiền; xác nhận → chặn, yêu cầu xóa (TC_27)
     - Giỏ có hoa bị ẩn → bấm "Thực hiện thanh toán" ở giỏ → chặn, yêu cầu xóa (TC_28)
@@ -87,10 +87,12 @@
     - Kéo chọn text trong ô địa chỉ (TC_67)
     - Giỏ 20 sản phẩm → cuộn mượt; bấm xác nhận khi có lỗi → cuộn tới ô lỗi đầu tiên (TC_68)
     - Enter trong ô địa chỉ → xuống dòng, không gửi form (TC_69)
+    - Esc khi popup "Xác nhận đơn hàng" đang mở → đóng popup, không tạo đơn (#42) (TC_94)
     - Back từ /thanh-toan → /gio-hang, giỏ giữ nguyên (TC_70)
+    - F5 khi đang nhập → ở lại /thanh-toan, địa chỉ và ngày về mặc định (#40) (TC_92)
+    - F5 ở màn hình "Đặt hàng thành công!" → popup giỏ trống → /gio-hang (#41) (TC_93)
     - Zoom 50% – 200% → bố cục không vỡ (TC_71)
     - Đang xử lý sau "XÁC NHẬN" → loading, nút khóa (TC_72)
-    - F5 khi đang nhập / sau khi đặt, Esc khi popup đang mở: SRS / BA/PO không quy định – không viết TC
     - Kéo thả file: không áp dụng (form không có upload)
   - Responsive
     - Tablet 768px (TC_73)
@@ -101,10 +103,10 @@
     - Khách vãng lai bị chuyển từ /thanh-toan → đăng nhập xong → /gio-hang (TC_76)
     - Khách vãng lai gửi đơn trực tiếp (không mã xác thực) → bị từ chối, không tạo đơn (TC_77)
     - Thành viên → đặt hàng được, đơn gắn đúng ma_kh (TC_78)
-    - Quản trị viên bấm "Thực hiện thanh toán" → chuyển trang chủ / (TC_79)
-    - Quản trị viên gõ URL /thanh-toan → chuyển trang chủ / (TC_80)
+    - Quản trị viên bấm "Thực hiện thanh toán" → popup, chuyển trang chủ / (TC_79)
+    - Quản trị viên gõ URL /thanh-toan → popup, chuyển trang chủ / (TC_80)
     - Thành viên A gọi /api/orders không userId → chỉ thấy đơn của A (TC_81)
-    - Thành viên bị xóa khi đang ở trang thanh toán → đăng xuất ngay, không tạo đơn (TC_82)
+    - Thành viên bị xóa khi đang ở trang thanh toán → đăng xuất ngay, popup, 5 giây → /dang-nhap, không tạo đơn (TC_82)
 - Ảnh hưởng
   - Chức năng liên quan sau khi đặt hàng và khi dữ liệu thay đổi
     - Giỏ hàng (01): sau đặt hiển thị giỏ trống (TC_83)

@@ -43,6 +43,7 @@
   - Phân trang kết quả (#10, #37 – #42)
     - 10 kết quả (max 1 trang) → hiển thị đủ 10, không có thanh phân trang
     - 11 kết quả (max + 1) → thanh phân trang "1 2", trang 1 có 10, trang 2 có 1
+    - Đang ở trang 5 / 10 → `< 1 ... 4 5 6 ... 10 >` (#50)
     - 21 kết quả → 3 trang (10 / 10 / 1)
     - Bấm số trang "2" → hiển thị kết quả 11 – 20 theo đúng thứ tự, URL không có tham số trang (#39)
     - Ở trang 1 → nút `<` disable; ở trang cuối → nút `>` disable (#38, #41)
@@ -56,6 +57,7 @@
     - Mở trực tiếp URL `?loai=N` (N tồn tại) → kết quả của loại N
   - Danh mục bên trái (#18)
     - Chọn Loại hoa → Danh mục tô sáng loại đã chọn
+    - Sau khi tìm (ô Loại hoa về "Tất cả các loài") → Danh mục tô sáng "Tất cả các loại hoa" (#51)
     - Bấm một loại ở Danh mục → chuyển sang `/hoa?loai=N`
   - Thẻ kết quả (#11, #12)
     - Bấm "Chi tiết" → `/hoa/[ma_hoa]` của hoa đó (#12)
@@ -121,7 +123,6 @@
     - Mô tả > 20 ký tự → 20 ký tự đầu + "…"; hover không có tooltip (#11)
     - Ảnh lỗi / trống → alt = tên hoa (#11; qa-log 02 #25)
     - Thanh phân trang dạng `< 1 2 3 >`, trang hiện tại được đánh dấu (#41)
-    - Không có kết quả: "Kết quả (0)" + FC_37 dưới khung tìm kiếm (#9, #43)
     - Lỗi ký tự không hợp lệ hiển thị ngay dưới ô nhập (#44, #45)
   - Behavior
     - Tab / Shift+Tab: Tên sản phẩm → Mô tả → Loại hoa → "Tìm kiếm" (Enter trên nút "Tìm kiếm" đang focus: xem Function › phím Enter)
@@ -139,7 +140,7 @@
 - Phân quyền
   - Khách vãng lai → vào trang và tìm được (SRS v3 4.1.3)
   - Thành viên đã đăng nhập → vào trang và tìm được (SRS v3 4.1.3)
-  - Quản trị viên (đã đăng nhập trang quản trị) mở `/tim-kiem-nang-cao` → chuyển về `/quan-tri/tong-quan` (#17)
+  - Quản trị viên (đã đăng nhập trang quản trị) mở `/tim-kiem-nang-cao` → popup, chuyển về trang chủ `/` (#17)
   - Cả 3 tác nhân: hoa Ẩn khớp tiêu chí không xuất hiện (qa-log 12 #45)
 - Ảnh hưởng (#15)
   - Quản lý sản phẩm hoa

@@ -25,6 +25,7 @@ Quản trị viên xem các chỉ số tổng quan của hệ thống: Tổng do
 
 | Quy tắc | Giá trị |
 |---|---|
+| Tên menu | Theo SRS: "Quản lý loại hoa", "Quản lý sản phẩm hoa", "Quản lý đơn đặt hàng", "Quản lý thành viên", "Quản lý tin tức khuyến mãi" (#24) |
 | Tên thẻ | Theo SRS: Tổng doanh thu, Tổng số đơn hàng, Tổng số hoa, Tổng số khách hàng (#5) |
 | Tổng doanh thu | `SUM(gia_ban * sl_dat)` của đơn đã giao (`hien_trang = 1`) (#9, #10) |
 | Tổng số đơn hàng | Cả đơn chưa giao và đã giao (#12) |
@@ -40,7 +41,7 @@ Quản trị viên xem các chỉ số tổng quan của hệ thống: Tổng do
 | Định dạng tiền | `150.000đ` (SRS Định dạng tiền tệ) |
 | Phân quyền | Không có `admin_token` / hết hạn → `/quan-tri/dang-nhap` (SRS); API → 401 (qa-log 09 #33) |
 
-**Trạng thái Q&A:** 23 câu – 23 ✅. Chi tiết: [qa-log.md](qa-log.md)
+**Trạng thái Q&A:** 24 câu – 24 ✅. Chi tiết: [qa-log.md](qa-log.md)
 
 ## Tài liệu
 
@@ -69,7 +70,7 @@ Quản trị viên xem các chỉ số tổng quan của hệ thống: Tổng do
 
 - Không có TC Validation vì chức năng không có ô nhập.
 - Test Design sinh cùng nguồn với Test Case (1 node ↔ 1 TC, ID ghi trong node).
-- Dự kiến Failed khi thực thi: tên thẻ trên màn hình khác SRS (#5); "Tổng Số Loại Hoa", "Số Tin Tức" hiện `--` (#21, #22).
+- Dự kiến Failed khi thực thi: tên thẻ, tên menu trên màn hình khác SRS (#5, #24); "Tổng Số Loại Hoa", "Số Tin Tức" hiện `--` (#21, #22).
 
 ## Kết quả thực thi
 

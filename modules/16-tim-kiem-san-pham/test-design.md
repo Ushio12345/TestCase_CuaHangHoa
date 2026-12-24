@@ -1,0 +1,134 @@
+# Tìm kiếm sản phẩm hoa
+
+Số trong ngoặc: `#N` = câu trong [qa-log.md](qa-log.md); `TC_NN` = test case trong [test-cases.xlsx](test-cases.xlsx).
+
+- Function
+  - Tìm kiếm thành công từ trang /tim-kiem và khối "Tìm Kiếm Nhanh"
+    - `/tim-kiem`: nhập từ khóa, nhấn Enter → trang kết quả (SRS B1, B2; #2) – TC_01
+    - `/tim-kiem`: nhập từ khóa, bấm "Tìm kiếm" → trang kết quả (#2) – TC_02
+    - "Tìm Kiếm Nhanh": nhấn Enter → trang kết quả (#2) – TC_03
+    - "Tìm Kiếm Nhanh": bấm "TÌM" → trang kết quả (#2, #12) – TC_04
+    - Đang ở trang kết quả (chưa lọc), tìm từ khóa khác → kết quả của từ khóa mới – TC_05
+    - `/tim-kiem`: tìm xong, mở lại trang → ô trống (#11) – TC_06
+    - "Tìm Kiếm Nhanh": tìm xong ô trống, từ khóa ở tiêu đề (#19) – TC_07
+    - Link "Tìm Kiếm Nâng Cao" trong khối → `/tim-kiem-nang-cao` – TC_08
+  - Quy tắc khớp từ khóa với tên hoa
+    - Khớp một phần tên (#4) – TC_09
+    - Khớp toàn bộ tên (#4) – TC_10
+    - Nhiều từ → khớp cả cụm, đúng thứ tự (#6) – TC_11
+    - Không phân biệt hoa / thường (SRS; #5) – TC_12
+    - Phân biệt có dấu / không dấu: "hong" không ra "Hồng" (#5) – TC_13
+    - "Tìm Kiếm Nhanh": không phân biệt hoa / thường, có phân biệt dấu (#13) – TC_14
+    - "Tìm Kiếm Nhanh": nhiều từ → khớp cả cụm, đúng thứ tự (#14) – TC_15
+    - Hoa có loại khớp nhưng tên không khớp → không ra (#3) – TC_16
+    - Hoa có mô tả khớp nhưng tên không khớp → không ra (#3) – TC_17
+    - Hoa Ẩn khớp từ khóa → không ra (qa-log 12 #45) – TC_18
+    - Hoa đã xóa khớp từ khóa → không ra (qa-log 12 #74) – TC_19
+  - Không có hoa nào khớp từ khóa
+    - Từ khóa không khớp hoa nào → FC_37 thay lưới (#20, #21) – TC_20
+    - Từ khóa chỉ khớp hoa Ẩn → FC_37 (#20; qa-log 12 #45) – TC_21
+    - Link "Khám phá tất cả các loài hoa →" → `/hoa` (#21) – TC_22
+  - Tìm bằng "Từ khóa phổ biến"
+    - Bấm "Hoa hồng" → tìm `hồng` (#26) – TC_23
+    - Bấm "Hoa cưới", "Hoa sinh nhật", "Hoa lan" → tìm `cưới`, `sinh nhật`, `lan` (#26) – TC_24
+  - Danh sách kết quả và sắp xếp
+    - Thẻ kết quả khớp CSDL: ảnh, loại, tên, giá `150.000đ` (qa-log 02 #6, #10) – TC_25
+    - Dòng đếm = tổng số hoa khớp, không phải số thẻ trên trang (qa-log 02 #8) – TC_26
+    - Thứ tự mặc định "Mới nhất": `ngay_d` giảm dần, trùng → tên A → Z (qa-log 02 #20, #27) – TC_27
+    - Đổi sắp xếp "Giá tăng dần" / "Giá giảm dần" → giữ từ khóa (#24) – TC_28
+    - Bấm ảnh / tên thẻ → `/hoa/[ma_hoa]` (qa-log 02 #6) – TC_29
+    - Icon giỏ, "THÊM VÀO GIỎ" trên thẻ → badge tăng (qa-log 02 #6) – TC_30
+  - Phân trang kết quả (10 sản phẩm / trang)
+    - 10 kết quả (max 1 trang) → không có phân trang (#22) – TC_31
+    - 11 kết quả (max + 1) → 2 trang, 10 + 1 (#22) – TC_32
+    - Bấm số trang → đúng hoa của trang, giữ từ khóa (#22, #24) – TC_33
+    - Trang đầu `<` disable, trang cuối `>` disable (#22) – TC_34
+    - Đang ở trang 5 / 10 → `< 1 ... 4 5 6 ... 10 >` (#22) – TC_35
+  - Kết hợp từ khóa với loại hoa và khoảng giá (AND)
+    - Từ khóa + loại hoa (#23) – TC_36
+    - Từ khóa + khoảng giá (#23) – TC_37
+    - Từ khóa + loại hoa + khoảng giá (#23) – TC_38
+    - Không có hoa nào thỏa tất cả điều kiện → FC_37 (#20, #23) – TC_39
+    - Đang lọc loại hoa, tìm từ khóa → giữ loại hoa, lọc theo cả hai (#30) – TC_103
+    - Đang lọc khoảng giá, tìm từ khóa → giữ khoảng giá, lọc theo cả hai (#30) – TC_104
+    - Đang lọc từ khóa cũ + loại + giá, tìm từ khóa mới → thay từ khóa, giữ loại và giá (#30) – TC_105
+    - Từ khóa + loại, bấm "Tất cả các loại hoa" → chỉ bỏ loại, giữ từ khóa (#29) – TC_106
+    - Từ khóa + loại + giá, bấm "Tất cả các loại hoa" → chỉ bỏ loại, giữ từ khóa và giá (#29) – TC_107
+    - Bấm lại loại hoa đang chọn → bỏ chọn loại, giữ từ khóa (#31) – TC_108
+    - Bấm lại khoảng giá đang chọn → bỏ chọn khoảng giá, giữ từ khóa (#32) – TC_109
+  - Tải lại trang và mở kết quả bằng URL
+    - F5 → giữ từ khóa, kiểu sắp xếp, kết quả (#24) – TC_40
+    - F5 khi đang lọc từ khóa + loại + giá → giữ tất cả (#23, #24) – TC_41
+    - URL `/hoa?keyword=` rỗng → toàn bộ hoa như `/hoa` (#25) – TC_42
+- Validation
+  - Kiểm tra ô từ khóa ở trang /tim-kiem
+    - Để trống → ở lại trang, không tìm, không thông báo (#10) – TC_43
+    - 1 dấu cách → vẫn tìm, ra hoa có tên chứa dấu cách (#7) – TC_44
+    - Khoảng trắng đầu / cuối → không cắt (#7) – TC_45
+    - 2 dấu cách ở giữa → không gộp (#7) – TC_46
+    - 1 ký tự (không có độ dài tối thiểu) (#8) – TC_47
+    - 199 ký tự (max − 1) → nhập đủ, tìm (#8) – TC_48
+    - 200 ký tự (max) → nhập đủ, tìm (#8) – TC_49
+    - Gõ ký tự thứ 201 (max + 1) → chặn (#8) – TC_50
+    - Dán 201 ký tự → chỉ nhận 200 (#8) – TC_51
+    - Từ khóa là số → tìm được (#9) – TC_52
+    - `%` → báo lỗi dưới ô, không tìm (#9) – TC_53
+    - `_` → báo lỗi dưới ô, không tìm (#9) – TC_54
+    - `'` → báo lỗi dưới ô, không tìm (#9) – TC_55
+    - `<script>alert(1)</script>` → báo lỗi dưới ô, không tìm (#9) – TC_56
+    - `🌹` → báo lỗi dưới ô, không tìm (#9) – TC_57
+    - `hồng@` → báo lỗi dưới ô, không tìm (#9) – TC_58
+    - `' OR '1'='1` → báo lỗi dưới ô, không ra toàn bộ hoa (#9; đối chiếu lỗi cố ý số 10) – TC_59
+  - Kiểm tra ô từ khóa ở khối "Tìm Kiếm Nhanh"
+    - Để trống → ở lại trang, không tìm, không thông báo (#18) – TC_60
+    - 1 dấu cách → vẫn tìm, ra hoa có tên chứa dấu cách (#15) – TC_61
+    - Khoảng trắng đầu / cuối → không cắt (#15) – TC_62
+    - 200 ký tự (max) → nhập đủ, tìm (#16) – TC_63
+    - Gõ ký tự thứ 201 (max + 1) → chặn (#16) – TC_64
+    - Dán 201 ký tự → chỉ nhận 200 (#16) – TC_65
+    - `%`, `_`, `'`, `<script>`, emoji → báo lỗi dưới ô, không tìm (#17) – TC_66
+    - `' OR '1'='1` → báo lỗi dưới ô, không ra toàn bộ hoa (#17; đối chiếu lỗi cố ý số 10) – TC_67
+  - Kiểm tra tham số keyword trên URL
+    - URL `keyword=' OR '1'='1` → không ra toàn bộ hoa (SRS FC_37; đối chiếu lỗi cố ý số 10) – TC_68
+- UI
+  - Giao diện mặc định
+    - Trang `/tim-kiem`: tiêu đề, dòng giới thiệu, ô từ khóa, nút, từ khóa phổ biến – TC_69
+    - Ô từ khóa `/tim-kiem`: nhập / sửa / xóa được, có viền khi focus – TC_70
+    - Khối "Tìm Kiếm Nhanh": tiêu đề, ô, nút "TÌM", link – TC_71
+    - Trang kết quả: tiêu đề, dòng đếm, ô Sắp xếp – TC_72
+    - Khung FC_37: nằm trong vùng lưới, link bấm được – TC_73
+    - Lỗi ký tự không hợp lệ hiện ngay dưới ô, không vỡ khung – TC_74
+    - Từ khóa 200 ký tự ở tiêu đề kết quả → không tràn khung – TC_75
+    - Tên hoa 20 ký tự → 1 dòng, cắt "…", có tooltip (qa-log 02 #7, #21) – TC_76
+    - Hoa không có ảnh / ảnh lỗi → alt = tên hoa (qa-log 02 #25) – TC_77
+  - Behavior
+    - Tab / Shift+Tab ở `/tim-kiem`; Enter trên nút đang focus – TC_78
+    - Tab ở khối "Tìm Kiếm Nhanh" – TC_79
+    - Click nhiều lần nút tìm → 1 trang kết quả, không trùng thẻ – TC_80
+    - Hover nút, từ khóa phổ biến, thẻ, link – TC_81
+    - Kéo thả: kéo chọn chữ trong ô, kéo ảnh thẻ – TC_82
+    - Cuộn trang kết quả – TC_83
+    - Bàn phím: copy / paste từ khóa – TC_84
+    - Trình duyệt: Back / Forward, mở thẻ ở tab mới – TC_85
+    - Cửa sổ: zoom 50 – 200 %, thu nhỏ – TC_86
+    - Chờ xử lý: mạng chậm – TC_87
+  - Responsive
+    - Tablet 768px: trang `/tim-kiem` – TC_88
+    - Tablet 768px: trang kết quả – TC_89
+    - Mobile 375px: trang `/tim-kiem` – TC_90
+    - Mobile 375px: trang kết quả – TC_91
+- Phân quyền
+  - Tìm kiếm theo từng tác nhân
+    - Khách vãng lai → tìm được, không thấy hoa Ẩn (ma trận SRS) – TC_92
+    - Thành viên → tìm được, vẫn đăng nhập, không thấy hoa Ẩn (ma trận SRS) – TC_93
+    - Quản trị viên → tìm được, trang khách coi như chưa đăng nhập, không thấy hoa Ẩn (#27) – TC_94
+- Ảnh hưởng
+  - Dữ liệu hoa và loại hoa thay đổi ở trang quản trị (#28)
+    - Thêm hoa Hiển thị khớp từ khóa → có trong kết quả, dòng đếm + 1 – TC_95
+    - Thêm hoa Ẩn khớp từ khóa → không có trong kết quả – TC_96
+    - Sửa tên hoa → tìm theo tên mới ra, tên cũ không ra – TC_97
+    - Chuyển hoa sang Ẩn → mất khỏi kết quả – TC_98
+    - Chuyển hoa Ẩn sang Hiển thị → có trong kết quả – TC_99
+    - Xóa hoa duy nhất khớp từ khóa → FC_37 – TC_100
+    - Đổi giá hoa → thẻ hiển thị giá mới, đúng thứ tự giá – TC_101
+    - Đổi tên loại hoa → thẻ hiển thị tên loại mới, danh sách không đổi – TC_102

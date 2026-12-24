@@ -1,9 +1,9 @@
 # Cập nhật thông tin cá nhân
 
-> Nguồn: SRS v3 – Cập nhật thông tin cá nhân, Phụ lục; qa-log 08 #1 – #63. R = Họ, Tên, SĐT, Email, Địa chỉ (+ Giới tính luôn có giá trị); O = Mật khẩu mới (không sửa → giữ mật khẩu cũ – #55).
+> Nguồn: SRS v3 – Cập nhật thông tin cá nhân, Phụ lục; qa-log 08 #1 – #66. R = Họ, Tên, SĐT, Email, Địa chỉ (+ Giới tính luôn có giá trị); O = Mật khẩu mới (không sửa → giữ mật khẩu cũ – #55).
 
 - Function
-  > Mọi node thất bại khi bấm cập nhật: lỗi dưới ô → sau đó ô về dữ liệu cũ, xóa lỗi (#63)
+  > Mọi node thất bại khi bấm cập nhật: lỗi dưới ô → sau 3 giây ô về dữ liệu cũ, xóa lỗi (#63, #64)
   - Xem thông tin thành viên (`/thanh-vien`)
     - Bấm 👤 trên header → `/thanh-vien`, hiển thị đủ 7 thông tin đúng dữ liệu tài khoản (#2; qa-log 06 #28)
     - Bấm "Quản lý tài khoản" ở khung phải → `/thanh-vien` (qa-log 06 #28)
@@ -53,11 +53,11 @@
       - Địa chỉ 201 ký tự → FC_12 (#49)
       - Mật khẩu mới 10 ký tự → FC_41 (#21)
     - Nhiều trường không hợp lệ cùng lúc → lỗi dưới từng ô, cuộn đến ô lỗi đầu tiên (#10)
-    - Bấm cập nhật khi có ô sai → hiện lỗi dưới ô, sau đó các ô hiện lại dữ liệu cũ, xóa lỗi (#58, #63)
+    - Bấm cập nhật khi có ô sai → hiện lỗi dưới ô, sau 3 giây các ô hiện lại dữ liệu cũ, xóa lỗi (#58, #63, #64)
   - Hủy bỏ
     - Sửa dữ liệu rồi bấm "HỦY BỎ" → `/thanh-vien` dữ liệu cũ, không lưu, không hỏi xác nhận (#9)
   - Ngoại lệ
-    - Hết phiên khi đang sửa, bấm "Cập nhật thông tin" → popup → `/dang-nhap`, không lưu; đăng nhập xong → `/` (#13, #54)
+    - Hết phiên khi đang sửa, bấm "Cập nhật thông tin" → popup → `/dang-nhap`, không lưu; đăng nhập xong → quay lại form sửa `/thanh-vien?edit=true` (#13, #54, #66)
     - Tài khoản bị Quản trị viên xóa khi đang sửa → popup, sau 5 giây `/dang-nhap`, không lưu (#16)
 - Validation
   - Họ (1 – 50, không chữ số, không ký tự đặc biệt)
@@ -96,6 +96,7 @@
     - Chỉ khoảng trắng → FC_11 (#50)
     - Khoảng trắng đầu / cuối → cắt khi lưu (#50)
     - Nhấn Enter trong ô → không xuống dòng (#51)
+    - Ký tự `, . / - #` → hợp lệ; `@ $ % ^ * < >` → không nhập được, không báo lỗi (#65)
     - Dán 250 ký tự → FC_12, không lưu (#49)
   - Mật khẩu mới (11 – 30)
     - 12 ký tự (min + 1) và 29 ký tự (max − 1) → hợp lệ
@@ -131,13 +132,13 @@
   - Khách vãng lai
     - Bấm 👤 → `/dang-nhap` (#15)
     - Gõ URL `/thanh-vien` → `/dang-nhap` (#15)
-    - Gõ URL `/thanh-vien?edit=true` → `/dang-nhap`; đăng nhập xong → `/` (#54)
+    - Gõ URL `/thanh-vien?edit=true` → `/dang-nhap`; đăng nhập xong → quay lại `/thanh-vien?edit=true` (#54)
     - Gọi `updateUser` không có mã xác thực → từ chối, không cập nhật (SRS B4)
   - Thành viên
     - Chỉ xem / sửa thông tin của chính mình (dữ liệu theo tài khoản đăng nhập)
     - Sửa request gửi `ten_dn` của Thành viên B → chỉ cập nhật tài khoản theo mã xác thực, B không đổi (SRS B4 – `WHERE ten_dn` từ mã xác thực)
   - Quản trị viên
-    - Mở `/thanh-vien` → chuyển `/quan-tri/tong-quan` (#14)
+    - Mở `/thanh-vien` → popup, chuyển về trang chủ `/` (#14)
 - Ảnh hưởng
   - Đăng nhập (06)
     - Mật khẩu mới → đăng nhập thành công (#25)

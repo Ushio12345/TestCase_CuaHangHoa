@@ -8,9 +8,9 @@ Quản trị viên xem danh sách, thêm mới, sửa và xóa sản phẩm hoa.
 
 | Sheet | Chức năng con | SRS | Trạng thái |
 |---|---|---|---|
-| 12.1 Danh sách hoa | Danh sách sản phẩm hoa (`/quan-tri/hoa`) | Không có mục chức năng (chỉ ảnh màn hình) | ✅ Test Design + Test Case (29 TC), chưa thực thi |
-| 12.2 Thêm hoa | Thêm hoa mới (`/quan-tri/hoa/them`) | 4.3.4.1 | ✅ Test Design + Test Case (166 TC), chưa thực thi |
-| 12.3 Sửa hoa | Sửa sản phẩm hoa (`/quan-tri/hoa/sua/[ma_hoa]`) | 4.3.4.2 | ✅ Test Design + Test Case (77 TC), chưa thực thi |
+| 12.1 Danh sách hoa | Danh sách sản phẩm hoa (`/quan-tri/hoa`) | Không có mục chức năng (chỉ ảnh màn hình) | ✅ Test Design + Test Case (30 TC), chưa thực thi |
+| 12.2 Thêm hoa | Thêm hoa mới (`/quan-tri/hoa/them`) | 4.3.4.1 | ✅ Test Design + Test Case (164 TC), chưa thực thi |
+| 12.3 Sửa hoa | Sửa sản phẩm hoa (`/quan-tri/hoa/sua/[ma_hoa]`) | 4.3.4.2 | ✅ Test Design + Test Case (78 TC), chưa thực thi |
 | 12.4 Xóa hoa | Xóa sản phẩm hoa | 4.3.4.3 | ✅ Test Design + Test Case (23 TC), chưa thực thi |
 
 - **Tác nhân:** Quản trị viên (Khách vãng lai, Thành viên bị từ chối – lỗi 401)
@@ -28,7 +28,7 @@ Quản trị viên xem danh sách, thêm mới, sửa và xóa sản phẩm hoa.
 | Để trống | Mã theo bảng trường: Tên hoa FC_16, Giá FC_20, Mô tả FC_23 (chỉ khoảng trắng cũng tính là trống) |
 | Loại hoa, Trạng thái | Bắt buộc; Loại hoa mặc định là giá trị đầu tiên trong danh sách |
 | Nút Làm lại | Xóa trắng ô nhập và thông báo lỗi; Loại hoa → "Hoa chia buồn"; Trạng thái → "Hiển thị" |
-| Quay lại / tải lại trang / đóng tab khi đang nhập | Popup hỏi lưu thông tin (Sửa – Quay lại: popup hỏi có muốn thoát, #80) |
+| Quay lại / Back trình duyệt / tải lại trang / đóng tab khi đang nhập | Popup hỏi có muốn thoát không: đồng ý → không lưu; không → ở lại form, giữ dữ liệu (Thêm và Sửa; #30, #31, #80, #101) |
 | Paste vượt giới hạn | Tên hoa > 20, Mô tả > 250 ký tự → tự cắt về đúng giới hạn (BA chốt lại 25/11, #78) |
 | Thêm thành công | Chuyển về danh sách hoa, hoa mới hiển thị đầu tiên; thông báo tự ẩn sau 5 giây hoặc bấm tắt; bấm liên tục chỉ tạo 1 bản ghi |
 | Phiên quản trị hết hạn | Chuyển về trang đăng nhập, mất dữ liệu đã nhập |
@@ -46,15 +46,15 @@ Quản trị viên xem danh sách, thêm mới, sửa và xóa sản phẩm hoa.
 | Sửa thành công | Popup "Tuyệt vời!" – "Thông tin hoa đã được cập nhật thành công!", nút "ĐÓNG CỬA SỔ" → về danh sách; hoa giữ vị trí, `ngay_d` không đổi; không sửa gì vẫn ghi CSDL và hiện popup |
 | Sửa – ngoại lệ | Hoa không tồn tại → 404; hoa bị xóa khi đang sửa → báo lỗi, không lưu (#87) |
 | Sửa – hoa Ẩn | Sửa được hoa đang Ẩn; đổi Ẩn → Hiển thị → hiện lại trong giỏ hàng và trang chủ (#79) |
-| Sửa – ảnh hưởng | Giỏ hàng đổi giá ngay; đơn hàng cũ giữ `gia_ban` cũ |
+| Sửa – ảnh hưởng | Mở / tải lại giỏ hàng → giá mới (giỏ đang mở sẵn: qa-log 01 #13, #15); đơn hàng cũ giữ `gia_ban` cũ |
 | Xóa | Nút Xóa trên từng dòng; hộp thoại "Bạn có thực sự muốn xóa sản phẩm này không?" (Đồng ý xóa / Huỷ), Esc / bấm ra ngoài không đóng; thành công → "Đã xoá thành công"; xóa mềm: `isDelete = 1`, không `DELETE`, hoa không còn trong danh sách (hoa Ẩn: `trang_thai = 0`, `isDelete = 0`) (#74, #76) |
 | Xóa – ảnh hưởng | Hoa đã trong đơn hàng vẫn xóa được, hiển thị làm mờ trong đơn; trong giỏ → khi thanh toán yêu cầu xóa khỏi giỏ; `/hoa/[id]` → 404; Xóa loại hoa không tính hoa đã xóa; FC_26 tạm bỏ qua |
-| Danh sách | Thuộc module 12 (SRS chỉ có ảnh màn hình); hiển thị cả hoa Ẩn (cột Trạng thái "Ẩn"); sắp xếp theo thời gian tạo (`ngay_d`), mới nhất lên đầu; 20 hoa / trang; giá dạng "450.000đ" |
+| Danh sách | Thuộc module 12 (SRS chỉ có ảnh màn hình); hiển thị cả hoa Ẩn (cột Trạng thái "Ẩn"); sắp xếp theo thời gian tạo (`ngay_d`), mới nhất lên đầu; 20 hoa / trang, ≤ 20 ẩn thanh phân trang, trang giữa `< 1 ... 4 5 6 ... 10 >` (#97, #98); giá dạng "450.000đ" |
 | Danh sách – tìm kiếm, lọc | Tìm theo một phần tên, không phân biệt chữ hoa / thường và có dấu / không dấu; bấm "Áp dụng" hoặc Enter; ô trống → toàn bộ; không có kết quả → danh sách rỗng. Lọc: "Tất cả loại hoa" + các loại trong `loai_hoa`; tìm và lọc áp dụng cùng lúc |
 
-**Trạng thái Q&A:** 96 câu – 96 ✅.
+**Trạng thái Q&A:** 101 câu – 101 ✅.
 
-Chi tiết câu hỏi và trả lời: [qa-log.md](qa-log.md) (96 câu: 96 ✅).
+Chi tiết câu hỏi và trả lời: [qa-log.md](qa-log.md) (99 câu: 99 ✅).
 
 ## Tài liệu
 
@@ -63,23 +63,23 @@ Chi tiết câu hỏi và trả lời: [qa-log.md](qa-log.md) (96 câu: 96 ✅).
 | Test Design (mindmap) | [test-design.md](test-design.md) | – |
 | Test Case | Google Sheets: [12.1 Danh sách hoa](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1750116678#gid=1750116678) · [12.2 Thêm hoa](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1250044123#gid=1250044123) · [12.3 Sửa hoa](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1967646398#gid=1967646398) · [12.4 Xóa hoa](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1782277388#gid=1782277388) | [test-cases.xlsx](test-cases.xlsx) |
 
-> Test Design 312 node lá, Test Case 295 TC: Thêm 166 · Sửa 77 · Xóa 23 · Danh sách 29. 23/12: thêm lại 5 TC từng chờ BA/PO (THEM_51, 159, 165 · SUA_36, 77) và thêm 2 TC dán giá `150.000` (THEM_177, SUA_78). 12 TC upload file bỏ hẳn, không dùng lại ID (THEM_166–176, SUA_74 – #82); XOA_24 đã test ở module 11. Ô Test Case xuống dòng theo `1.` / `-` / `+` (không nối bằng `;`). Mọi node lá có ≥ 1 TC (trừ node ghi chú: "R + 1 O trùng", "Mô tả không có giá trị sai", "FC_26 tạm bỏ qua").
+> Test Design 312 node lá, Test Case 295 TC: Thêm 164 · Sửa 78 · Xóa 23 · Danh sách 30. 23/12: thêm lại 5 TC từng chờ BA/PO (THEM_51, 159, 165 · SUA_36, 77) và thêm 2 TC dán giá `150.000` (THEM_177, SUA_78). 12 TC upload file bỏ hẳn, không dùng lại ID (THEM_166–176, SUA_74 – #82); rà soát 23/12 bỏ THEM_26, THEM_108 (không còn popup hỏi thay thế đường dẫn), thêm DS_30; XOA_24 đã test ở module 11. Ô Test Case xuống dòng theo `1.` / `-` / `+` (không nối bằng `;`). Mọi node lá có ≥ 1 TC (trừ node ghi chú: "R + 1 O trùng", "Mô tả không có giá trị sai", "FC_26 tạm bỏ qua").
 
 ## Thống kê Test Case
 
 File [test-cases.xlsx](test-cases.xlsx): mỗi chức năng con 1 sheet, ID có tiền tố riêng (`DS_` · `THEM_` · `SUA_` · `XOA_`); sheet `Tổng hợp` gom cả 4 sheet.
 
-### 12.1 Danh sách hoa – Danh sách sản phẩm hoa (`DS_01…DS_29`)
+### 12.1 Danh sách hoa – Danh sách sản phẩm hoa (`DS_01…DS_30`)
 
 | Kịch bản chính | Số TC |
 |---|---|
-| FUNCTION – Xem, tìm kiếm và lọc danh sách sản phẩm hoa | 14 |
+| FUNCTION – Xem, tìm kiếm và lọc danh sách sản phẩm hoa | 15 |
 | VALIDATION – Kiểm tra validate ô Tìm kiếm tên hoa | 2 |
 | UI – Giao diện mặc định | 5 |
 | UI – Behavior | 4 |
 | UI – Responsive | 2 |
 | PHÂN QUYỀN – Khách vãng lai và Thành viên bị chặn khi xem danh sách sản phẩm hoa | 2 |
-| **Tổng** | **29** (HIGH 16 · MEDIUM 2 · LOW 11) |
+| **Tổng** | **30** (HIGH 17 · MEDIUM 2 · LOW 11) |
 
 ### 12.2 Thêm hoa – Thêm hoa mới (`THEM_01…THEM_177`)
 
@@ -87,7 +87,7 @@ File [test-cases.xlsx](test-cases.xlsx): mỗi chức năng con 1 sheet, ID có 
 |---|---|
 | FUNCTION – Thêm hoa mới thành công khi nhập dữ liệu hợp lệ | 11 |
 | FUNCTION – Thêm hoa mới thất bại khi thiếu trường bắt buộc hoặc có trường không hợp lệ | 12 |
-| FUNCTION – Kiểm tra đường dẫn ảnh bằng nút Tải lên | 12 |
+| FUNCTION – Kiểm tra đường dẫn ảnh bằng nút Tải lên | 11 |
 | FUNCTION – Làm lại form Thêm hoa mới | 3 |
 | FUNCTION – Điều hướng vào và ra màn hình Thêm hoa mới | 6 |
 | VALIDATION – Kiểm tra validate trường Tên hoa | 17 |
@@ -96,7 +96,7 @@ File [test-cases.xlsx](test-cases.xlsx): mỗi chức năng con 1 sheet, ID có 
 | VALIDATION – Kiểm tra validate trường Trạng thái hiển thị | 2 |
 | VALIDATION – Kiểm tra validate trường Mô tả | 11 |
 | VALIDATION – Kiểm tra validate trường Đường dẫn hình ảnh | 8 |
-| UI – Giao diện mặc định | 17 |
+| UI – Giao diện mặc định | 16 |
 | UI – Behavior | 25 |
 | UI – Responsive | 2 |
 | PHÂN QUYỀN – Quản trị viên được truy cập và thêm hoa mới | 1 |
@@ -109,9 +109,9 @@ File [test-cases.xlsx](test-cases.xlsx): mỗi chức năng con 1 sheet, ID có 
 | ẢNH HƯỞNG – Quản lý loại hoa sau khi thêm mới hoa | 1 |
 | ẢNH HƯỞNG – Thống kê tổng quan sau khi thêm mới hoa | 2 |
 | ẢNH HƯỞNG – Sửa sản phẩm hoa sau khi thêm mới | 1 |
-| **Tổng** | **166** (HIGH 66 · MEDIUM 56 · LOW 44) |
+| **Tổng** | **164** (HIGH 65 · MEDIUM 56 · LOW 43) |
 
-### 12.3 Sửa hoa – Sửa sản phẩm hoa (`SUA_01…SUA_78`)
+### 12.3 Sửa hoa – Sửa sản phẩm hoa (`SUA_01…SUA_79`)
 
 | Kịch bản chính | Số TC |
 |---|---|
@@ -122,13 +122,13 @@ File [test-cases.xlsx](test-cases.xlsx): mỗi chức năng con 1 sheet, ID có 
 | FUNCTION – Ngoại lệ khi cập nhật sản phẩm hoa | 2 |
 | VALIDATION – Kiểm tra validate các trường khi sửa sản phẩm hoa | 11 |
 | UI – Giao diện mặc định | 5 |
-| UI – Behavior | 6 |
+| UI – Behavior | 7 |
 | UI – Responsive | 2 |
 | PHÂN QUYỀN – Khách vãng lai và Thành viên bị chặn khi sửa sản phẩm hoa | 4 |
 | ẢNH HƯỞNG – Trang khách hàng và tìm kiếm sau khi sửa hoa | 6 |
 | ẢNH HƯỞNG – Giỏ hàng và đơn hàng sau khi sửa hoa | 4 |
 | ẢNH HƯỞNG – Thống kê và Quản lý loại hoa sau khi sửa hoa | 2 |
-| **Tổng** | **77** (HIGH 53 · MEDIUM 11 · LOW 13) |
+| **Tổng** | **78** (HIGH 53 · MEDIUM 11 · LOW 14) |
 
 ### 12.4 Xóa hoa – Xóa sản phẩm hoa (`XOA_01…XOA_24`)
 
@@ -144,15 +144,15 @@ File [test-cases.xlsx](test-cases.xlsx): mỗi chức năng con 1 sheet, ID có 
 | ẢNH HƯỞNG – Thống kê và Quản lý loại hoa sau khi xóa hoa | 2 |
 | **Tổng** | **23** (HIGH 16 · MEDIUM 0 · LOW 7) |
 
-**Cả module: 288 TC** (HIGH 149 · MEDIUM 64 · LOW 75).
+**Cả module: 295 TC** (HIGH 151 · MEDIUM 69 · LOW 75).
 
 ## Kết quả thực thi
 
 | Lần chạy | Chức năng con | Ngày | Pass | Fail | Untested | Ghi chú |
 |---|---|---|---|---|---|---|
-| R1 | 12.1 Danh sách hoa | – | – | – | 29 | Chưa thực thi |
-| R1 | 12.2 Thêm hoa | – | – | – | 162 | Chưa thực thi |
-| R1 | 12.3 Sửa hoa | – | – | – | 74 | Chưa thực thi |
+| R1 | 12.1 Danh sách hoa | – | – | – | 30 | Chưa thực thi |
+| R1 | 12.2 Thêm hoa | – | – | – | 164 | Chưa thực thi |
+| R1 | 12.3 Sửa hoa | – | – | – | 78 | Chưa thực thi |
 | R1 | 12.4 Xóa hoa | – | – | – | 23 | Chưa thực thi |
 
 ## Bug phát hiện

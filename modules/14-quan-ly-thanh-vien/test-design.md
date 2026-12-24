@@ -35,6 +35,7 @@
       - Trang giữa → nút "<" và ">" đều bật (DS_22)
       - 60 thành viên = 3 trang → < 1 2 3 >, không có "..." (DS_23)
       - 101 thành viên = 6 trang → < 1 2 3 ... 6 > (DS_24)
+      - Đang ở trang 5 / 10 → < 1 ... 4 5 6 ... 10 > (DS_58)
     - Nhãn số khách hàng
       - Nhãn "n KHÁCH HÀNG" = tổng số thành viên trong CSDL, không phải số dòng của trang (DS_25)
       - 0 thành viên → "0 KHÁCH HÀNG" (DS_26)

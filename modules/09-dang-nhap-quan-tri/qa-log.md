@@ -61,3 +61,11 @@ Câu hỏi làm rõ yêu cầu gửi BA/PO trong quá trình phân tích SRS và
 | 32 | (#14) Thành viên đang đăng nhập rồi đăng nhập quản trị trong cùng trình duyệt: phiên Thành viên còn giữ hay bị đăng xuất? | BA/PO (10/12): **Không giữ** phiên Thành viên – chỉ lấy theo lần đăng nhập cuối | ✅ |
 | 33 | Khách vãng lai / Thành viên gọi trực tiếp API `GET /api/admin/stats` (không có `admin_token`): trả lỗi 401? (SRS ma trận chỉ nêu 401 cho thêm / sửa / xóa) | BA/PO (10/12): **Có** – trả lỗi 401 | ✅ |
 | 34 | (#32) Quản trị viên đang đăng nhập rồi đăng nhập tài khoản Thành viên (ô đăng nhập trang chủ) trong cùng trình duyệt: phiên quản trị còn giữ hay bị đăng xuất? | BA/PO (10/12): **Bị đăng xuất** | ✅ |
+
+## Bổ sung (23/12) – Rà soát mâu thuẫn toàn dự án
+
+| # | Câu hỏi | Trả lời | Trạng thái |
+|---|---|---|---|
+| 35 | (#30, #31) Để trống **Tên đăng nhập** thì tính lần sai cho tài khoản nào? | BA/PO (23/12, rà soát): theo đề xuất QA – **không tính**; chỉ tính khi để trống Mật khẩu (như qa-log 06 #46) | ✅ |
+| 36 | (#3) Phiên quản trị 30 ngày có được gia hạn khi đang sử dụng không? | BA/PO (23/12, rà soát): theo đề xuất QA – **không**, tính từ lần đăng nhập (như qa-log 06 #48) | ✅ |
+| 37 | (#34) Quản trị viên bị chặn ở `/dang-nhap` (qa-log 06 #10) nhưng vẫn đăng nhập Thành viên được bằng ô đăng nhập ở trang chủ: có cố ý không? | BA/PO (23/12, rà soát): theo đề xuất QA – **cố ý**, giữ cả hai quy tắc | ✅ |
