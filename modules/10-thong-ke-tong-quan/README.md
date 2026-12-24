@@ -45,10 +45,10 @@ Quản trị viên xem các chỉ số tổng quan của hệ thống: Tổng do
 
 ## Tài liệu
 
-| Tài liệu | File |
-|---|---|
-| Test Design (mindmap) | [test-design.md](test-design.md) |
-| Test Case | [test-cases.xlsx](test-cases.xlsx) |
+| Tài liệu | Xem online | File |
+| --- | --- | --- |
+| Test Design (mindmap) | [test-design.md](test-design.md) | – |
+| Test Case | Google Sheets: [10 Thống kê tổng quan](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1270559254#gid=1270559254) | [test-cases.xlsx](test-cases.xlsx) |
 
 ## Thống kê Test Case
 

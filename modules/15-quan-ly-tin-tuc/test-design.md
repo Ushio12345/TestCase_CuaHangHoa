@@ -5,7 +5,7 @@
 > Phạm vi (qa-log #4): Danh sách · Đăng tin tức · Trang khách. **Không test** Tìm kiếm, Sửa, Xóa: ô tìm, nút "SỬA", "XÓA" chỉ kiểm tra hiển thị.
 > Ảnh đại diện chỉ kiểm tra link, không upload file (#20) → các case file từ máy (dung lượng, đổi đuôi file) của checklist hình ảnh không áp dụng. Nội dung lưu dạng text, không viết case chèn mã (#34).
 > Lỗi cố ý: số 7 (`addNews` không kiểm tra quyền quản trị) → đối chiếu ở Phân quyền của Đăng tin tức.
-> TC trùng với module khác vẫn được viết (Notes ghi "Trùng <module> TC_xx").
+> TC trùng với module khác vẫn được viết.
 
 - Danh sách tin tức
   - Function

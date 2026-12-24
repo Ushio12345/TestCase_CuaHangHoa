@@ -48,10 +48,10 @@ Quản trị viên nhập Tên đăng nhập và Mật khẩu để vào phân h
 
 ## Tài liệu
 
-| Tài liệu | File |
-|---|---|
-| Test Design (mindmap) | [test-design.md](test-design.md) |
-| Test Case | [test-cases.xlsx](test-cases.xlsx) |
+| Tài liệu | Xem online | File |
+| --- | --- | --- |
+| Test Design (mindmap) | [test-design.md](test-design.md) | – |
+| Test Case | Google Sheets: [09 Đăng nhập quản trị](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1299121613#gid=1299121613) | [test-cases.xlsx](test-cases.xlsx) |
 
 ## Thống kê Test Case
 

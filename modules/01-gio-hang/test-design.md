@@ -65,7 +65,7 @@
     - Bấm "Thực hiện thanh toán"
       - Đã đăng nhập → /thanh-toan
       - Chưa đăng nhập → /dang-nhap
-        - Đăng nhập xong → về /gio-hang (qa-log 07 #36)
+        - Đăng nhập xong → về /gio-hang (qa-log 07 #36; đối chiếu lỗi cố ý số 3)
       - Giỏ hàng trống → ẩn nút
       - Giỏ hàng trống, mở thẳng /thanh-toan → popup báo không có sản phẩm, về /gio-hang (qa-log 07 #30, #37)
       - Số lượng bị sửa thành 0, -1, 100 → không đặt được hàng (qa-log 07 #26)
@@ -77,7 +77,7 @@
     - Guest thêm sản phẩm rồi đăng nhập → gộp vào giỏ tài khoản
       - Cùng 1 sản phẩm cộng lại vượt 99 → lấy 99, hiện thông báo (qa-log #32)
       - Tổng vượt 20 sản phẩm khác nhau → giữ giỏ tài khoản, thêm từ giỏ khách đến đủ 20, hiện thông báo (qa-log #33)
-    - Guest đăng nhập khi đang ở giỏ hàng → giữ nguyên ở trang giỏ hàng
+    - Guest đăng nhập khi đang ở giỏ hàng → giữ nguyên ở trang giỏ hàng (đối chiếu lỗi cố ý số 3)
     - Mở 2 tab, thay đổi ở 1 tab → tab còn lại không tự đồng bộ, tải lại trang mới thấy
 - Validation
   - Số lượng

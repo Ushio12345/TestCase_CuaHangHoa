@@ -50,10 +50,10 @@ Quản trị viên xem, thêm, sửa, xóa loại hoa (danh mục của sản ph
 
 ## Tài liệu
 
-| Tài liệu | File |
-|---|---|
-| Test Design (mindmap) | [test-design.md](test-design.md) |
-| Test Case | [test-cases.xlsx](test-cases.xlsx) |
+| Tài liệu | Xem online | File |
+| --- | --- | --- |
+| Test Design (mindmap) | [test-design.md](test-design.md) | – |
+| Test Case | Google Sheets: [11.1 Danh sách](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1748198579#gid=1748198579) · [11.2 Thêm loại hoa](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=607874887#gid=607874887) · [11.3 Sửa loại hoa](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=403594896#gid=403594896) · [11.4 Xóa loại hoa](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=992192858#gid=992192858) | [test-cases.xlsx](test-cases.xlsx) |
 
 ## Thống kê Test Case
 

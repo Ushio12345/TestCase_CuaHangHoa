@@ -37,7 +37,7 @@ Chi tiết câu hỏi và trả lời: [qa-log.md](qa-log.md)
 | Tài liệu | Xem online | File |
 |---|---|---|
 | Test Design (mindmap) | [test-design.md](test-design.md) | [test-design.xmind](test-design.xmind) |
-| Test Case | [Google Sheets](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=746828903#gid=746828903) | [test-cases.xlsx](test-cases.xlsx) |
+| Test Case | Google Sheets: [01 Giỏ hàng](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1998051205#gid=1998051205) | [test-cases.xlsx](test-cases.xlsx) |
 
 <!-- Sau khi export ảnh mindmap từ XMind (File → Export → PNG), bỏ comment dòng dưới -->
 <!-- ![Test Design – Giỏ hàng](test-design.png) -->

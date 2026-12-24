@@ -23,7 +23,7 @@
   - Validation
     - Ô Tìm kiếm tên hoa
       - Để trống, bấm "Áp dụng" → hiển thị toàn bộ hoa (qa-log #69)
-      - Nhập ký tự đặc biệt (' OR '1'='1) → không lỗi hệ thống, không trả về toàn bộ hoa, danh sách rỗng (qa-log #69)
+      - Nhập ký tự đặc biệt (' OR '1'='1) → không lỗi hệ thống, không trả về toàn bộ hoa, danh sách rỗng (qa-log #69; đối chiếu lỗi cố ý số 10)
   - UI
     - Giao diện mặc định
       - Tiêu đề "Quản lý sản phẩm hoa", nút "Thêm hoa mới", mục "Quản lý sản phẩm hoa" ở sidebar được đánh dấu (qa-log #100)

@@ -51,10 +51,10 @@ Chi tiết câu hỏi và trả lời: [qa-log.md](qa-log.md).
 
 ## Tài liệu
 
-| Tài liệu | File |
-|---|---|
-| Test Design (mindmap) | [test-design.md](test-design.md) |
-| Test Case | [test-cases.xlsx](test-cases.xlsx) – sheet `Test Case` (`TC_01…TC_125`), `Tổng hợp`, `Test Data & Hướng dẫn` |
+| Tài liệu | Xem online | File |
+| --- | --- | --- |
+| Test Design (mindmap) | [test-design.md](test-design.md) | – |
+| Test Case | Google Sheets: [03 Tìm kiếm nâng cao](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1466891570#gid=1466891570) | [test-cases.xlsx](test-cases.xlsx) – sheet `Test Case` (`TC_01…TC_125`), `Tổng hợp`, `Test Data & Hướng dẫn` |
 
 ## Thống kê Test Case
 

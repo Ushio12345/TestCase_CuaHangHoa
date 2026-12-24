@@ -2,7 +2,7 @@
 
 > Nguồn: SRS v3 – Quản lý đơn đặt hàng (Xác nhận giao đơn hàng, Xóa đơn hàng, ảnh "Trang quản lý đơn đặt hàng"), sơ đồ trạng thái, bảng `don_dat_hang` / `ct_don_dat_hang`, ma trận phân quyền, FC_33, BR-03 · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ.
 > Mỗi node có ID ứng với 1 TC trong [test-cases.xlsx](test-cases.xlsx). Không còn node `[Cần xác nhận BA/PO]`.
-> TC trùng với module khác vẫn được viết (Notes ghi "Trùng <module> TC_xx").
+> TC trùng với module khác vẫn được viết.
 > Checklist form: không áp dụng (module không có ô nhập). Checklist trường ảnh: chỉ áp dụng phần hiển thị ảnh hoa ở chi tiết đơn (ảnh lỗi / trống → alt tên hoa, qa-log #36).
 > Lỗi cố ý: số 9 (đơn không có chi tiết – DS_10, XOA_09, CT_15), số 11 (`/api/orders` – DS_56). Số 7 không liệt kê `updateOrderStatus`, `deleteOrder` → test theo ma trận (401).
 

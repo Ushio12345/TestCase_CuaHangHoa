@@ -47,10 +47,10 @@ Quản trị viên xem danh sách thành viên, tìm theo tên đăng nhập, xe
 
 ## Tài liệu
 
-| Tài liệu | File |
-|---|---|
-| Test Design (mindmap) | [test-design.md](test-design.md) |
-| Test Case | [test-cases.xlsx](test-cases.xlsx) |
+| Tài liệu | Xem online | File |
+| --- | --- | --- |
+| Test Design (mindmap) | [test-design.md](test-design.md) | – |
+| Test Case | Google Sheets: [14.1 Danh sách](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=566829866#gid=566829866) · [14.2 Tìm kiếm](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1180608973#gid=1180608973) · [14.3 Xem chi tiết](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1222428504#gid=1222428504) · [14.4 Xóa thành viên](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=143095201#gid=143095201) | [test-cases.xlsx](test-cases.xlsx) |
 
 ## Thống kê Test Case
 
@@ -63,7 +63,7 @@ Quản trị viên xem danh sách thành viên, tìm theo tên đăng nhập, xe
 | **Tổng** | **90** | **24** | **58** | **19** | **21** | **212** (HIGH 130 · MEDIUM 24 · LOW 58) |
 
 - Test Design sinh cùng nguồn với Test Case (1 node ↔ 1 TC, ID ghi trong node); không còn node `[Cần xác nhận BA/PO]`.
-- TC trùng module khác vẫn viết để phủ đủ case: 05 TC_123 · 06 TC_38, TC_39 · 07 TC_82, TC_89 · 08 TC_44, TC_115 · 09 TC_28, TC_61, TC_62, TC_69, TC_70 · 10 TC_04, TC_66, TC_67 · 13 GIAO_45, XOA_48, XOA_49 (Notes ghi "Trùng …").
+- TC trùng module khác vẫn viết để phủ đủ case: 05 TC_123 · 06 TC_38, TC_39 · 07 TC_82, TC_89 · 08 TC_44, TC_115 · 09 TC_28, TC_61, TC_62, TC_69, TC_70 · 10 TC_04, TC_66, TC_67 · 13 GIAO_45, XOA_48, XOA_49.
 - Dự kiến Failed khi thực thi: tiêu đề, menu, nút xóa khác SRS (#2, srs-review #138, #157).
 
 ## Kết quả thực thi

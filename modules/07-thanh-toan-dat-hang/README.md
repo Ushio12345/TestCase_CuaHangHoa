@@ -47,7 +47,7 @@ Chi tiết câu hỏi và trả lời: [qa-log.md](qa-log.md)
 | Tài liệu | Xem online | File |
 |---|---|---|
 | Test Design (mindmap) | [test-design.md](test-design.md) | – |
-| Test Case | Google Sheets: [Thanh toán & đặt hàng](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=558817042#gid=558817042) | [test-cases.xlsx](test-cases.xlsx) |
+| Test Case | Google Sheets: [07 Thanh toán & đặt hàng](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=30028786#gid=30028786) | [test-cases.xlsx](test-cases.xlsx) |
 
 ## Thống kê Test Case
 

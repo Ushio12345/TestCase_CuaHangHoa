@@ -130,7 +130,7 @@
       - `loai=-1` → FC_36
       - `loai=abc` → FC_36
       - `loai=` (rỗng) → FC_36
-      - `loai=' OR '1'='1` → FC_36, không lỗi hệ thống, không trả về toàn bộ hoa
+      - `loai=' OR '1'='1` → FC_36, không lỗi hệ thống, không trả về toàn bộ hoa (đối chiếu lỗi cố ý số 10)
     - Tham số `gia` không hợp lệ (qa-log #43)
       - `gia=abc` → FC_36
       - `gia=200000-100000` (giá đầu > giá cuối) → FC_36

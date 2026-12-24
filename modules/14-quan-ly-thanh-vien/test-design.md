@@ -2,7 +2,7 @@
 
 > Nguồn: SRS v3 – Quản lý thành viên (Xóa thành viên khách hàng, ảnh "Trang quản lý thành viên"), bảng `khach_hang`, bảng sự kiện, ma trận phân quyền, FC_34, BR-04 · [qa-log.md](qa-log.md) (#n) · qa-log module khác ghi rõ.
 > Mỗi node có ID ứng với 1 TC trong [test-cases.xlsx](test-cases.xlsx). Không còn node `[Cần xác nhận BA/PO]`.
-> TC trùng với module khác vẫn được viết (Notes ghi "Trùng <module> TC_xx").
+> TC trùng với module khác vẫn được viết.
 > Checklist form và checklist trường ảnh: không áp dụng (không có form Thêm / Sửa, không có ảnh). Ô tìm kiếm test ở Validation của 14.2.
 > Lỗi cố ý: không lỗi nào chạm trực tiếp. Số 7 không liệt kê `deleteMember` → test theo qa-log #49 (401). Số 10 (SQL injection) thuộc `/api/products`, ô tìm thành viên vẫn test cùng dạng chuỗi.
 

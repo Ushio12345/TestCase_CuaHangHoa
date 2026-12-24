@@ -45,10 +45,10 @@ Quản trị viên xem danh sách đơn đặt hàng, xem chi tiết đơn, xác
 
 ## Tài liệu
 
-| Tài liệu | File |
-|---|---|
-| Test Design (mindmap) | [test-design.md](test-design.md) |
-| Test Case | [test-cases.xlsx](test-cases.xlsx) |
+| Tài liệu | Xem online | File |
+| --- | --- | --- |
+| Test Design (mindmap) | [test-design.md](test-design.md) | – |
+| Test Case | Google Sheets: [13.1 Danh sách](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=369879460#gid=369879460) · [13.2 Xác nhận giao](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=987881464#gid=987881464) · [13.3 Xóa đơn hàng](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1422109148#gid=1422109148) · [13.4 Chi tiết đơn hàng](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=32952702#gid=32952702) | [test-cases.xlsx](test-cases.xlsx) |
 
 ## Thống kê Test Case
 
@@ -61,7 +61,7 @@ Quản trị viên xem danh sách đơn đặt hàng, xem chi tiết đơn, xác
 | **Tổng** | **89** | **14** | **56** | **15** | **18** | **192** (HIGH 122 · MEDIUM 14 · LOW 56) |
 
 - Test Design sinh cùng nguồn với Test Case (1 node ↔ 1 TC, ID ghi trong node); Không còn node `[Cần xác nhận BA/PO]`.
-- TC trùng module khác vẫn viết để phủ đủ case: 07 TC_81, TC_85 – TC_88 · 09 TC_28, TC_61, TC_62 · 10 TC_27, TC_63 – TC_65, TC_73 (Notes ghi "Trùng …").
+- TC trùng module khác vẫn viết để phủ đủ case: 07 TC_81, TC_85 – TC_88 · 09 TC_28, TC_61, TC_62 · 10 TC_27, TC_63 – TC_65, TC_73.
 - Dự kiến Failed khi thực thi: tiêu đề / menu khác SRS (#2, srs-review #149); `/api/orders` lộ đơn người khác (lỗi cố ý số 11).
 
 ## Kết quả thực thi

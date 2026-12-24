@@ -49,10 +49,10 @@ Quản trị viên xem danh sách tin tức và đăng tin mới (tiêu đề, �
 
 ## Tài liệu
 
-| Tài liệu | File |
-|---|---|
-| Test Design (mindmap) | [test-design.md](test-design.md) |
-| Test Case | [test-cases.xlsx](test-cases.xlsx) |
+| Tài liệu | Xem online | File |
+| --- | --- | --- |
+| Test Design (mindmap) | [test-design.md](test-design.md) | – |
+| Test Case | Google Sheets: [15.1 Danh sách](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1811785227#gid=1811785227) · [15.2 Đăng tin tức](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1930187725#gid=1930187725) · [15.3 Trang khách](https://docs.google.com/spreadsheets/d/1KgZI0jVNESa4P1WYLJnznRT4CGR7Mzlww-tiGYN7k_E/edit?gid=1804339692#gid=1804339692) | [test-cases.xlsx](test-cases.xlsx) |
 
 ## Thống kê Test Case
 
@@ -64,7 +64,7 @@ Quản trị viên xem danh sách tin tức và đăng tin mới (tiêu đề, �
 | **Tổng** | **97** | **35** | **69** | **16** | **11** | **228** (HIGH 124 · MEDIUM 35 · LOW 69) |
 
 - Test Design sinh cùng nguồn với Test Case (1 node ↔ 1 TC, ID ghi trong node); không có node `[Cần xác nhận BA/PO]`.
-- TC trùng module khác vẫn viết để phủ đủ case: 09 TC_28, TC_61, TC_62, TC_69, TC_70 · 10 TC_04, TC_41, TC_77 (Notes ghi "Trùng …").
+- TC trùng module khác vẫn viết để phủ đủ case: 09 TC_28, TC_61, TC_62, TC_69, TC_70 · 10 TC_04, TC_41, TC_77.
 - Dự kiến Failed khi thực thi (10 TC): nhãn, tên nút khác SRS (DS_28, DS_29, DANG_75, DANG_77); "Số Tin Tức" hiển thị `--` (DS_53); gọi `addNews` không có quyền quản trị – lỗi cố ý số 7 (DANG_106, DANG_107); ngày đăng, thứ tự tin cùng ngày ở trang khách (KH_04, KH_14); "ĐỌC TIẾP →" không bấm được (KH_17).
 - Module 02, 04 vẫn ghi Quản trị viên xem được `/`, `/hoa`, `/hoa/[id]` (srs-review #172); quy tắc #64 chỉ áp dụng cho trang tin tức.
 
